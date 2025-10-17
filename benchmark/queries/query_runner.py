@@ -103,26 +103,37 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         Returns:
             Tuple of (response_text, response_time, success)
         """
-        # NOTE: This is a placeholder for Claude Code piping
-        # In a real implementation, you would pipe to Claude via stdin
-        # For now, we'll simulate by writing to a temp file and returning a mock response
-
-        # This would be the actual command:
-        # echo "$prompt" | claude
-
-        # For demonstration, we'll return a structured response
         start_time = time.time()
 
         try:
-            # TODO: Implement actual piping to Claude Code
-            # For now, return a placeholder
-            response = "[This would be Claude's response]\n\nTo implement: echo \"$prompt\" | claude"
+            # Pipe prompt to Claude via stdin
+            process = subprocess.Popen(
+                ['claude'],  # Assumes 'claude' CLI is in PATH
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True
+            )
+
+            # Send prompt and get response
+            stdout, stderr = process.communicate(input=prompt, timeout=timeout)
             response_time = time.time() - start_time
-            success = True
+
+            if process.returncode == 0:
+                response = stdout.strip()
+                success = True
+            else:
+                response = f"[ERROR: Claude returned code {process.returncode}]\n{stderr}"
+                success = False
 
         except subprocess.TimeoutExpired:
-            response = "[TIMEOUT]"
+            process.kill()
+            response = "[TIMEOUT: Query exceeded time limit]"
             response_time = timeout
+            success = False
+        except FileNotFoundError:
+            response = "[ERROR: 'claude' command not found. Is Claude CLI installed?]"
+            response_time = time.time() - start_time
             success = False
         except Exception as e:
             response = f"[ERROR: {str(e)}]"
