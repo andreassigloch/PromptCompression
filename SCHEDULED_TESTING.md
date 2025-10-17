@@ -86,18 +86,34 @@ python3 visualize_results.py --results-dir path/to/results
 ### Full 24-Hour Test Cycle
 
 ```bash
-# Step 1: Start scheduled testing (run in background or screen/tmux session)
+# IMPORTANT: Activate virtual environment first!
+source venv/bin/activate
+
+# Step 1: Start scheduled testing in background
 nohup python3 run_scheduled_benchmark.py > benchmark_log.txt 2>&1 &
 
-# Step 2: Monitor progress
+# You'll see output like: [1] 46100
+# Note this process ID in case you need to stop it later
+
+# Step 2: Monitor progress in real-time
 tail -f benchmark_log.txt
+
+# Press Ctrl+C to exit tail (doesn't stop the background process)
 
 # Step 3: After completion (24 hours), generate visualizations
 python3 visualize_results.py
 
 # Step 4: View results
 open benchmark/results/charts/aggregated_summary.md
+
+# Optional: Stop the background process if needed
+# kill <process_id>  # e.g., kill 46100
 ```
+
+**Common Mistakes to Avoid:**
+- ❌ `python3 nohup python3 run_scheduled...` (extra python3)
+- ❌ Running without activating venv first
+- ✅ `nohup python3 run_scheduled...` (correct)
 
 ### Quick Test (3 iterations for validation)
 
