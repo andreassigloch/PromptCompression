@@ -116,20 +116,22 @@ All formats should:
 - Include minimal but sufficient context (desc, file location if applicable)
 - Optimize for LLM parsing patterns
 
-### Example Minimal JSON Format
-```json
-{
-  "nodes": [
-    {"id": "ParseInput.FUNC.001", "desc": "Parses user input", "file": "src/parser.py:42"},
-    {"id": "ValidateData.FUNC.001", "desc": "Validates parsed data"},
-    {"id": "ParseInput.REQ.001", "desc": "System must parse input"}
-  ],
-  "edges": [
-    ["ParseInput.FUNC.001", "ValidateData.FUNC.001", "flow", "parsed data"],
-    ["ParseInput.FUNC.001", "ParseInput.REQ.001", "satisfy"]
-  ]
-}
+### Example Format E (Compact - Recommended)
 ```
+## Nodes
+FN:ParseInput.001|FN:ValidateData.001
+RQ:ParseInput.001
+
+## Edges
+FN:ParseInput.001 -fl-> FN:ValidateData.001 (parsed data)
+FN:ParseInput.001 -sf-> RQ:ParseInput.001
+```
+
+**Format E Benefits:**
+- ASCII-only operators (no Unicode encoding issues)
+- 26-45 tokens/node (most efficient)
+- Simple, consistent edge format: `-type->`
+- Best LLM performance (87.5% success rate, fastest response time)
 
 ## Python Development
 

@@ -9,165 +9,163 @@ TS:UnitTest.004|TS:IntegrationTest.004|TS:SystemTest.004|TS:PerformanceTest.004|
 MD:NavigationModule.004|MD:EnergyModule.004|MD:SafetyModule.004|MD:ComfortModule.004|MD:ConnectivityModule.004|MD:DiagnosticsModule.002|MD:StorageModule.002|MD:ClimateModule.002|MD:PowertrainModule.002|MD:SensorModule.002|MD:ActuatorModule.002|MD:ControlModule.002|MD:NavigationModule1.002|MD:EnergyModule1.002|MD:SafetyModule1.002
 SC:UserCredentials.004|SC:SessionData.004|SC:VehicleState.002|SC:NavigationRoute.002|SC:EnergyMetrics.002|SC:SensorReadings.002|SC:ControlCommands.002
 
-## Flows
-AC:UrbanDriver.006 → FN:NavReceiveDestination.006 (Destination input)
-AC:UrbanDriver.006 → FN:EnergyMonitorUsage.006 (Driving behavior)
-AC:UrbanDriver.006 → FN:CargoConfigureSpace.006 (Storage request)
-AC:UrbanDriver.006 → FN:WeathrRegulateClimate.006 (Comfort settings)
-AC:UrbanDriver.006 → FN:HighwayMaintainSpeed.006 (Speed request)
-AC:UrbanDriver.006 → FN:DashReceiveInput.006 (User commands)
-AC:UrbanDriver.006 → FN:CityConnectServices.006 (Service request)
-AC:UrbanInfrastructure.006 → FN:NavCalculateRoute.006 (Traffic data)
-AC:UrbanInfrastructure.006 → FN:ParkIdentifySpaces.006 (Parking data)
-AC:UrbanInfrastructure.006 → FN:CityExchangeData.006 (Urban data)
-AC:EnvironmentalSystems.006 → FN:EnergyReportStatus.006 (System status)
-AC:EnvironmentalSystems.006 → FN:DistMonitorCapacity.006 (Energy data)
-AC:UrbanCommuter.006 → FN:DistOptimizeRange.006 (Commute request)
-AC:WeatherProtectionSystem.006 → FN:WeathrProtectOccupants.006 (System status)
-AC:CargoManagementSystem.006 → FN:CargoSecureItems.006 (Cargo status)
-AC:PowertrainSystem.006 → AC:UrbanCommuter.006 (Range assurance)
-AC:PowertrainSystem.006 → FN:HighwayManageSafety.006 (Speed data)
-FN:NavReceiveDestination.006 → FN:NavCalculateRoute.006 (Location data)
-FN:NavCalculateRoute.006 → FN:NavProvideDirections.006 (Route plan)
-FN:NavProvideDirections.006 → AC:Passenger.006 (Navigation guidance)
-FN:ParkIdentifySpaces.006 → FN:ParkAssistManeuver.006 (Space location)
-FN:ParkAssistManeuver.006 → AC:UrbanDriver.006 (Parking guidance)
-FN:EnergyMonitorUsage.006 → FN:EnergyOptimizeDrive.006 (Usage metrics)
-FN:EnergyOptimizeDrive.006 → AC:EnvironmentalSystems.006 (Efficiency commands)
-FN:EnergyReportStatus.006 → AC:UrbanDriver.006 (Efficiency report)
-FN:CargoConfigureSpace.006 → AC:CargoManagementSystem.006 (Layout command)
-FN:CargoSecureItems.006 → AC:UrbanDriver.006 (Secured confirmation)
-FN:WeathrRegulateClimate.006 → AC:WeatherProtectionSystem.006 (Climate commands)
-FN:WeathrProtectOccupants.006 → AC:Passenger.006 (Comfort environment)
-FN:HighwayMaintainSpeed.006 → AC:PowertrainSystem.006 (Power command)
-FN:HighwayManageSafety.006 → AC:UrbanDriver.006 (Safety status)
-FN:DistOptimizeRange.006 → AC:EnvironmentalSystems.006 (Efficiency mode)
-FN:DistMonitorCapacity.006 → AC:PowertrainSystem.006 (Range parameters)
-FN:DashDisplayInfo.006 → AC:UrbanDriver.006 (Vehicle info)
-FN:DashDisplayInfo.006 → FN:DashAlertMaintenance.006 (System status)
-FN:DashReceiveInput.006 → FN:DashDisplayInfo.006 (Display request)
-FN:DashAlertMaintenance.006 → AC:MaintenancePersonnel.006 (Service alert)
-FN:CityConnectServices.006 → AC:UrbanInfrastructure.006 (Access request)
-FN:CityExchangeData.006 → AC:UrbanDriver.006 (Service info)
-
-## Links
-FN:DashDisplayInfo.006 --sf→ RQ:SystemAnalysis.006
-SY:UrbanMobilityVehicle.006 --sf→ RQ:SystemAnalysis.006
-FN:NavReceiveDestination.006 --sf→ RQ:SystemAnalysis.006
-FN:ParkAssistManeuver.006 --sf→ RQ:SystemAnalysis.006
-FN:EnergyOptimizeDrive.006 --sf→ RQ:SystemAnalysis.006
-FN:CargoSecureItems.006 --sf→ RQ:SystemAnalysis.006
-FN:WeathrProtectOccupants.006 --sf→ RQ:SystemAnalysis.006
-FN:HighwayManageSafety.006 --sf→ RQ:SystemAnalysis.006
-FN:DistMonitorCapacity.006 --sf→ RQ:SystemAnalysis.006
-FN:CityExchangeData.006 --sf→ RQ:SystemAnalysis.006
-FN:DashReceiveInput.006 --sf→ RQ:SystemAnalysis.006
-FN:EnergyMonitorUsage.006 --sf→ RQ:SystemAnalysis.006
-FN:DashAlertMaintenance.006 --sf→ RQ:SystemAnalysis.006
-FN:DistOptimizeRange.006 --sf→ RQ:SystemAnalysis.006
-FN:ParkIdentifySpaces.006 --sf→ RQ:SystemAnalysis.006
-FN:CityConnectServices.006 --sf→ RQ:SystemAnalysis.006
-FN:NavCalculateRoute.006 --sf→ RQ:SystemAnalysis.006
-FN:WeathrRegulateClimate.006 --sf→ RQ:SystemAnalysis.006
-FN:CargoConfigureSpace.006 --sf→ RQ:SystemAnalysis.006
-FN:NavProvideDirections.006 --sf→ RQ:SystemAnalysis.006
-FN:EnergyReportStatus.006 --sf→ RQ:SystemAnalysis.006
-FN:HighwayMaintainSpeed.006 --sf→ RQ:SystemAnalysis.006
-RQ:ReliabilityRequirement1.004 --vf→ TS:UnitTest.004
-RQ:SafetyRequirement4.002 --vf→ TS:IntegrationTest.004
-RQ:SafetyRequirement3.002 --vf→ TS:SystemTest.004
-RQ:ScalabilityRequirement2.002 --vf→ TS:PerformanceTest.004
-RQ:PerformanceRequirement4.002 --vf→ TS:SafetyTest.004
-RQ:ComplianceRequirement.004 --vf→ TS:RegressionTest.004
-RQ:EfficiencyRequirement3.002 --vf→ TS:AcceptanceTest.004
-RQ:SecurityRequirement3.002 --vf→ TS:StressTest.004
-RQ:MaintainabilityRequirement.010 --vf→ TS:UnitTest1.004
-RQ:UsabilityRequirement4.002 --vf→ TS:IntegrationTest1.004
-RQ:EfficiencyRequirement.004 --vf→ TS:SystemTest1.004
-RQ:SafetyRequirement2.002 --vf→ TS:PerformanceTest1.004
-RQ:ComplianceRequirement3.002 --vf→ TS:SafetyTest1.004
-RQ:ScalabilityRequirement4.002 --vf→ TS:RegressionTest1.004
-RQ:ReliabilityRequirement3.002 --vf→ TS:AcceptanceTest1.004
-RQ:SafetyRequirement1.004 --vf→ TS:StressTest1.004
-RQ:ReliabilityRequirement2.002 --vf→ TS:UnitTest2.004
-RQ:ComplianceRequirement2.002 --vf→ TS:IntegrationTest2.004
-RQ:AccuracyRequirement3.002 --vf→ TS:SystemTest2.004
-RQ:SecurityRequirement2.002 --vf→ TS:PerformanceTest2.004
-RQ:EfficiencyRequirement1.004 --vf→ TS:SafetyTest2.004
-RQ:SecurityRequirement1.004 --vf→ TS:RegressionTest2.004
-RQ:UsabilityRequirement1.004 --vf→ TS:AcceptanceTest2.004
-RQ:UsabilityRequirement2.002 --vf→ TS:StressTest2.002
-RQ:SystemAnalysis.006 --vf→ TS:UnitTest3.002
-RQ:AccuracyRequirement2.002 --vf→ TS:IntegrationTest3.002
-RQ:ScalabilityRequirement.004 --vf→ TS:SystemTest3.002
-RQ:AccuracyRequirement.004 --vf→ TS:PerformanceTest3.002
-RQ:UsabilityRequirement3.002 --vf→ TS:SafetyTest3.002
-RQ:SafetyRequirement.004 --vf→ TS:RegressionTest3.002
-RQ:ReliabilityRequirement4.002 --vf→ TS:AcceptanceTest3.002
-RQ:EfficiencyRequirement4.002 --vf→ TS:StressTest3.002
-RQ:MaintainabilityRequirement4.014 --vf→ TS:UnitTest4.002
-RQ:PerformanceRequirement.004 --vf→ TS:IntegrationTest4.002
-RQ:MaintainabilityRequirement3.013 --vf→ TS:SystemTest4.002
-RQ:MaintainabilityRequirement1.011 --vf→ TS:PerformanceTest4.002
-RQ:AccuracyRequirement4.002 --vf→ TS:SafetyTest4.002
-RQ:PerformanceRequirement1.004 --vf→ TS:RegressionTest4.002
-RQ:EfficiencyRequirement2.002 --vf→ TS:AcceptanceTest4.002
-RQ:MaintainabilityRequirement2.012 --vf→ TS:StressTest4.002
-RQ:ComplianceRequirement1.004 --vf→ TS:UnitTest5.002
-RQ:PerformanceRequirement3.002 --vf→ TS:IntegrationTest5.002
-RQ:SecurityRequirement4.002 --vf→ TS:SystemTest5.002
-RQ:PerformanceRequirement2.002 --vf→ TS:PerformanceTest5.002
-RQ:AccuracyRequirement1.004 --vf→ TS:SafetyTest5.002
-RQ:ScalabilityRequirement3.002 --vf→ TS:RegressionTest5.002
-RQ:UsabilityRequirement.004 --vf→ TS:AcceptanceTest5.002
-RQ:SecurityRequirement.004 --vf→ TS:StressTest5.002
-RQ:ComplianceRequirement4.002 --vf→ TS:UnitTest6.002
-RQ:ScalabilityRequirement1.004 --vf→ TS:IntegrationTest6.002
-RQ:ReliabilityRequirement.004 --vf→ TS:SystemTest6.002
-RQ:SystemAnalysis.006 --vf→ TS:PerformanceTest6.002
-RQ:PerformanceRequirement.004 --vf→ TS:SafetyTest6.002
-RQ:ReliabilityRequirement.004 --vf→ TS:RegressionTest6.002
-RQ:SafetyRequirement.004 --vf→ TS:AcceptanceTest6.002
-RQ:EfficiencyRequirement.004 --vf→ TS:StressTest6.002
-RQ:UsabilityRequirement.004 --vf→ TS:UnitTest7.002
-RQ:MaintainabilityRequirement.010 --vf→ TS:IntegrationTest7.002
-RQ:ScalabilityRequirement.004 --vf→ TS:SystemTest7.002
-RQ:SecurityRequirement.004 --vf→ TS:PerformanceTest7.002
-RQ:ComplianceRequirement.004 --vf→ TS:SafetyTest7.002
-RQ:AccuracyRequirement.004 --vf→ TS:RegressionTest7.002
-RQ:PerformanceRequirement1.004 --vf→ TS:AcceptanceTest7.002
-RQ:ReliabilityRequirement1.004 --vf→ TS:StressTest7.002
-RQ:SafetyRequirement1.004 --vf→ TS:UnitTest8.002
-RQ:EfficiencyRequirement1.004 --vf→ TS:IntegrationTest8.002
-RQ:UsabilityRequirement1.004 --vf→ TS:SystemTest8.002
-RQ:MaintainabilityRequirement1.011 --vf→ TS:PerformanceTest8.002
-RQ:ScalabilityRequirement1.004 --vf→ TS:SafetyTest8.002
-RQ:SecurityRequirement1.004 --vf→ TS:RegressionTest8.002
-RQ:ComplianceRequirement1.004 --vf→ TS:AcceptanceTest8.002
-RQ:AccuracyRequirement1.004 --vf→ TS:StressTest8.002
-RQ:PerformanceRequirement2.002 --vf→ TS:UnitTest9.002
-RQ:ReliabilityRequirement2.002 --vf→ TS:IntegrationTest9.002
-RQ:SafetyRequirement2.002 --vf→ TS:SystemTest9.002
-RQ:EfficiencyRequirement2.002 --vf→ TS:PerformanceTest9.002
-RQ:UsabilityRequirement2.002 --vf→ TS:SafetyTest9.002
-RQ:MaintainabilityRequirement2.012 --vf→ TS:RegressionTest9.002
-MD:StorageModule.002 --al→ [FN:DashReceiveInput.006, FN:EnergyMonitorUsage.006, FN:DashAlertMaintenance.006, FN:CargoSecureItems.006, FN:DistOptimizeRange.006, FN:DistMonitorCapacity.006, FN:NavCalculateRoute.006, FN:CargoConfigureSpace.006, FN:NavProvideDirections.006, FN:WeathrProtectOccupants.006, FN:HighwayManageSafety.006, FN:EnergyReportStatus.006, FN:HighwayMaintainSpeed.006, FN:EnergyOptimizeDrive.006, FN:CityExchangeData.006, FN:ParkAssistManeuver.006, FN:ParkIdentifySpaces.006, FN:CityConnectServices.006, FN:WeathrRegulateClimate.006, FN:DashDisplayInfo.006, FN:NavReceiveDestination.006]
-SY:UrbanMobilityVehicle.006 --cp→ [UC:AccessMobilityDashboard.006, UC:EnjoyAllWeatherProtection.006, UC:IntegrateWithCityServices.006, UC:MaintainHighwaySpeeds.006, UC:NavigateUrbanEnvironment.006, ...+19]
-UC:AccessMobilityDashboard.006 --cp→ [AC:UrbanDriver.006, AC:MaintenancePersonnel.006, FC:DashboardOperation.006]
-FC:DashboardOperation.006 --cp→ [FN:DashReceiveInput.006, FN:DashDisplayInfo.006, FN:DashAlertMaintenance.006, AC:UrbanDriver.006, AC:MaintenancePersonnel.006]
-UC:EnjoyAllWeatherProtection.006 --cp→ [AC:Passenger.006, AC:WeatherProtectionSystem.006, FC:WeatherProtection.006, AC:UrbanDriver.006]
-FC:WeatherProtection.006 --cp→ [FN:WeathrRegulateClimate.006, FN:WeathrProtectOccupants.006, AC:UrbanDriver.006, AC:Passenger.006, AC:WeatherProtectionSystem.006]
-UC:IntegrateWithCityServices.006 --cp→ [AC:UrbanInfrastructure.006, FC:CityIntegration.006, AC:UrbanDriver.006]
-FC:CityIntegration.006 --cp→ [FN:CityConnectServices.006, FN:CityExchangeData.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
-UC:MaintainHighwaySpeeds.006 --cp→ [AC:PowertrainSystem.006, FC:HighwayOperation.006, AC:UrbanDriver.006]
-FC:HighwayOperation.006 --cp→ [FN:HighwayMaintainSpeed.006, FN:HighwayManageSafety.006, AC:UrbanDriver.006, AC:PowertrainSystem.006]
-UC:NavigateUrbanEnvironment.006 --cp→ [FC:UrbanNavigation.006, AC:UrbanDriver.006, AC:Passenger.006, AC:UrbanInfrastructure.006]
-FC:UrbanNavigation.006 --cp→ [FN:NavReceiveDestination.006, FN:NavCalculateRoute.006, FN:NavProvideDirections.006, AC:UrbanDriver.006, AC:Passenger.006, ...+1]
-UC:OptimizeEnergyUsage.006 --cp→ [AC:EnvironmentalSystems.006, FC:EnergyOptimization.006, AC:UrbanDriver.006]
-FC:EnergyOptimization.006 --cp→ [FN:EnergyMonitorUsage.006, FN:EnergyOptimizeDrive.006, FN:EnergyReportStatus.006, AC:UrbanDriver.006, AC:EnvironmentalSystems.006]
-UC:ParkInLimitedSpaces.006 --cp→ [FC:CompactParking.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
-FC:CompactParking.006 --cp→ [FN:ParkIdentifySpaces.006, FN:ParkAssistManeuver.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
-UC:TransportEverydayItems.006 --cp→ [AC:CargoManagementSystem.006, FC:CargoManagement.006, AC:UrbanDriver.006]
-FC:CargoManagement.006 --cp→ [FN:CargoConfigureSpace.006, FN:CargoSecureItems.006, AC:UrbanDriver.006, AC:CargoManagementSystem.006]
-UC:TravelExtendedDistance.006 --cp→ [AC:UrbanCommuter.006, FC:ExtendedTravel.006, AC:EnvironmentalSystems.006, AC:PowertrainSystem.006]
-FC:ExtendedTravel.006 --cp→ [FN:DistMonitorCapacity.006, FN:DistOptimizeRange.006, AC:EnvironmentalSystems.006, AC:UrbanCommuter.006, AC:PowertrainSystem.006]
+## Edges
+FN:DashDisplayInfo.006 -sf-> RQ:SystemAnalysis.006
+SY:UrbanMobilityVehicle.006 -sf-> RQ:SystemAnalysis.006
+AC:UrbanDriver.006 -fl-> FN:NavReceiveDestination.006 (Destination input)
+AC:UrbanDriver.006 -fl-> FN:EnergyMonitorUsage.006 (Driving behavior)
+AC:UrbanDriver.006 -fl-> FN:CargoConfigureSpace.006 (Storage request)
+AC:UrbanDriver.006 -fl-> FN:WeathrRegulateClimate.006 (Comfort settings)
+AC:UrbanDriver.006 -fl-> FN:HighwayMaintainSpeed.006 (Speed request)
+AC:UrbanDriver.006 -fl-> FN:DashReceiveInput.006 (User commands)
+AC:UrbanDriver.006 -fl-> FN:CityConnectServices.006 (Service request)
+AC:UrbanInfrastructure.006 -fl-> FN:NavCalculateRoute.006 (Traffic data)
+AC:UrbanInfrastructure.006 -fl-> FN:ParkIdentifySpaces.006 (Parking data)
+AC:UrbanInfrastructure.006 -fl-> FN:CityExchangeData.006 (Urban data)
+AC:EnvironmentalSystems.006 -fl-> FN:EnergyReportStatus.006 (System status)
+AC:EnvironmentalSystems.006 -fl-> FN:DistMonitorCapacity.006 (Energy data)
+AC:UrbanCommuter.006 -fl-> FN:DistOptimizeRange.006 (Commute request)
+AC:WeatherProtectionSystem.006 -fl-> FN:WeathrProtectOccupants.006 (System status)
+AC:CargoManagementSystem.006 -fl-> FN:CargoSecureItems.006 (Cargo status)
+AC:PowertrainSystem.006 -fl-> AC:UrbanCommuter.006 (Range assurance)
+AC:PowertrainSystem.006 -fl-> FN:HighwayManageSafety.006 (Speed data)
+FN:NavReceiveDestination.006 -fl-> FN:NavCalculateRoute.006 (Location data)
+FN:NavReceiveDestination.006 -sf-> RQ:SystemAnalysis.006
+FN:NavCalculateRoute.006 -fl-> FN:NavProvideDirections.006 (Route plan)
+FN:NavProvideDirections.006 -fl-> AC:Passenger.006 (Navigation guidance)
+FN:ParkIdentifySpaces.006 -fl-> FN:ParkAssistManeuver.006 (Space location)
+FN:ParkAssistManeuver.006 -fl-> AC:UrbanDriver.006 (Parking guidance)
+FN:ParkAssistManeuver.006 -sf-> RQ:SystemAnalysis.006
+FN:EnergyMonitorUsage.006 -fl-> FN:EnergyOptimizeDrive.006 (Usage metrics)
+FN:EnergyOptimizeDrive.006 -fl-> AC:EnvironmentalSystems.006 (Efficiency commands)
+FN:EnergyOptimizeDrive.006 -sf-> RQ:SystemAnalysis.006
+FN:EnergyReportStatus.006 -fl-> AC:UrbanDriver.006 (Efficiency report)
+FN:CargoConfigureSpace.006 -fl-> AC:CargoManagementSystem.006 (Layout command)
+FN:CargoSecureItems.006 -fl-> AC:UrbanDriver.006 (Secured confirmation)
+FN:CargoSecureItems.006 -sf-> RQ:SystemAnalysis.006
+FN:WeathrRegulateClimate.006 -fl-> AC:WeatherProtectionSystem.006 (Climate commands)
+FN:WeathrProtectOccupants.006 -fl-> AC:Passenger.006 (Comfort environment)
+FN:WeathrProtectOccupants.006 -sf-> RQ:SystemAnalysis.006
+FN:HighwayMaintainSpeed.006 -fl-> AC:PowertrainSystem.006 (Power command)
+FN:HighwayManageSafety.006 -fl-> AC:UrbanDriver.006 (Safety status)
+FN:HighwayManageSafety.006 -sf-> RQ:SystemAnalysis.006
+FN:DistOptimizeRange.006 -fl-> AC:EnvironmentalSystems.006 (Efficiency mode)
+FN:DistMonitorCapacity.006 -fl-> AC:PowertrainSystem.006 (Range parameters)
+FN:DistMonitorCapacity.006 -sf-> RQ:SystemAnalysis.006
+FN:DashDisplayInfo.006 -fl-> AC:UrbanDriver.006 (Vehicle info)
+FN:DashDisplayInfo.006 -fl-> FN:DashAlertMaintenance.006 (System status)
+FN:DashReceiveInput.006 -fl-> FN:DashDisplayInfo.006 (Display request)
+FN:DashAlertMaintenance.006 -fl-> AC:MaintenancePersonnel.006 (Service alert)
+FN:CityConnectServices.006 -fl-> AC:UrbanInfrastructure.006 (Access request)
+FN:CityExchangeData.006 -fl-> AC:UrbanDriver.006 (Service info)
+FN:CityExchangeData.006 -sf-> RQ:SystemAnalysis.006
+FN:NavCalculateRoute.006 -sf-> RQ:SystemAnalysis.006
+FN:WeathrRegulateClimate.006 -sf-> RQ:SystemAnalysis.006
+FN:DashReceiveInput.006 -sf-> RQ:SystemAnalysis.006
+FN:EnergyReportStatus.006 -sf-> RQ:SystemAnalysis.006
+FN:NavProvideDirections.006 -sf-> RQ:SystemAnalysis.006
+FN:CargoConfigureSpace.006 -sf-> RQ:SystemAnalysis.006
+FN:HighwayMaintainSpeed.006 -sf-> RQ:SystemAnalysis.006
+FN:EnergyMonitorUsage.006 -sf-> RQ:SystemAnalysis.006
+FN:ParkIdentifySpaces.006 -sf-> RQ:SystemAnalysis.006
+FN:CityConnectServices.006 -sf-> RQ:SystemAnalysis.006
+FN:DistOptimizeRange.006 -sf-> RQ:SystemAnalysis.006
+FN:DashAlertMaintenance.006 -sf-> RQ:SystemAnalysis.006
+RQ:PerformanceRequirement.004 -vf-> TS:UnitTest.004
+RQ:ScalabilityRequirement4.002 -vf-> TS:IntegrationTest.004
+RQ:SystemAnalysis.006 -vf-> TS:SystemTest.004
+RQ:ReliabilityRequirement4.002 -vf-> TS:PerformanceTest.004
+RQ:SafetyRequirement2.002 -vf-> TS:SafetyTest.004
+RQ:UsabilityRequirement4.002 -vf-> TS:RegressionTest.004
+RQ:ScalabilityRequirement.004 -vf-> TS:AcceptanceTest.004
+RQ:MaintainabilityRequirement.010 -vf-> TS:StressTest.004
+RQ:SecurityRequirement3.002 -vf-> TS:UnitTest1.004
+RQ:AccuracyRequirement2.002 -vf-> TS:IntegrationTest1.004
+RQ:ReliabilityRequirement3.002 -vf-> TS:SystemTest1.004
+RQ:MaintainabilityRequirement4.014 -vf-> TS:PerformanceTest1.004
+RQ:SecurityRequirement2.002 -vf-> TS:SafetyTest1.004
+RQ:PerformanceRequirement1.004 -vf-> TS:RegressionTest1.004
+RQ:EfficiencyRequirement4.002 -vf-> TS:AcceptanceTest1.004
+RQ:SafetyRequirement3.002 -vf-> TS:StressTest1.004
+RQ:EfficiencyRequirement3.002 -vf-> TS:UnitTest2.004
+RQ:ComplianceRequirement.004 -vf-> TS:IntegrationTest2.004
+RQ:AccuracyRequirement.004 -vf-> TS:SystemTest2.004
+RQ:ComplianceRequirement2.002 -vf-> TS:PerformanceTest2.004
+RQ:PerformanceRequirement3.002 -vf-> TS:SafetyTest2.004
+RQ:ScalabilityRequirement3.002 -vf-> TS:RegressionTest2.004
+RQ:SafetyRequirement1.004 -vf-> TS:AcceptanceTest2.004
+RQ:EfficiencyRequirement.004 -vf-> TS:StressTest2.002
+RQ:ReliabilityRequirement2.002 -vf-> TS:UnitTest3.002
+RQ:SecurityRequirement.004 -vf-> TS:IntegrationTest3.002
+RQ:PerformanceRequirement2.002 -vf-> TS:SystemTest3.002
+RQ:EfficiencyRequirement2.002 -vf-> TS:PerformanceTest3.002
+RQ:MaintainabilityRequirement3.013 -vf-> TS:SafetyTest3.002
+RQ:AccuracyRequirement1.004 -vf-> TS:RegressionTest3.002
+RQ:EfficiencyRequirement1.004 -vf-> TS:AcceptanceTest3.002
+RQ:UsabilityRequirement3.002 -vf-> TS:StressTest3.002
+RQ:UsabilityRequirement.004 -vf-> TS:UnitTest4.002
+RQ:MaintainabilityRequirement2.012 -vf-> TS:IntegrationTest4.002
+RQ:UsabilityRequirement1.004 -vf-> TS:SystemTest4.002
+RQ:AccuracyRequirement4.002 -vf-> TS:PerformanceTest4.002
+RQ:ReliabilityRequirement1.004 -vf-> TS:SafetyTest4.002
+RQ:ComplianceRequirement4.002 -vf-> TS:RegressionTest4.002
+RQ:MaintainabilityRequirement1.011 -vf-> TS:AcceptanceTest4.002
+RQ:UsabilityRequirement2.002 -vf-> TS:StressTest4.002
+RQ:PerformanceRequirement4.002 -vf-> TS:UnitTest5.002
+RQ:ScalabilityRequirement1.004 -vf-> TS:IntegrationTest5.002
+RQ:SecurityRequirement4.002 -vf-> TS:SystemTest5.002
+RQ:ReliabilityRequirement.004 -vf-> TS:PerformanceTest5.002
+RQ:ScalabilityRequirement2.002 -vf-> TS:SafetyTest5.002
+RQ:ComplianceRequirement1.004 -vf-> TS:RegressionTest5.002
+RQ:ComplianceRequirement3.002 -vf-> TS:AcceptanceTest5.002
+RQ:SafetyRequirement4.002 -vf-> TS:StressTest5.002
+RQ:AccuracyRequirement3.002 -vf-> TS:UnitTest6.002
+RQ:SafetyRequirement.004 -vf-> TS:IntegrationTest6.002
+RQ:SecurityRequirement1.004 -vf-> TS:SystemTest6.002
+RQ:SystemAnalysis.006 -vf-> TS:PerformanceTest6.002
+RQ:PerformanceRequirement.004 -vf-> TS:SafetyTest6.002
+RQ:ReliabilityRequirement.004 -vf-> TS:RegressionTest6.002
+RQ:SafetyRequirement.004 -vf-> TS:AcceptanceTest6.002
+RQ:EfficiencyRequirement.004 -vf-> TS:StressTest6.002
+RQ:UsabilityRequirement.004 -vf-> TS:UnitTest7.002
+RQ:MaintainabilityRequirement.010 -vf-> TS:IntegrationTest7.002
+RQ:ScalabilityRequirement.004 -vf-> TS:SystemTest7.002
+RQ:SecurityRequirement.004 -vf-> TS:PerformanceTest7.002
+RQ:ComplianceRequirement.004 -vf-> TS:SafetyTest7.002
+RQ:AccuracyRequirement.004 -vf-> TS:RegressionTest7.002
+RQ:PerformanceRequirement1.004 -vf-> TS:AcceptanceTest7.002
+RQ:ReliabilityRequirement1.004 -vf-> TS:StressTest7.002
+RQ:SafetyRequirement1.004 -vf-> TS:UnitTest8.002
+RQ:EfficiencyRequirement1.004 -vf-> TS:IntegrationTest8.002
+RQ:UsabilityRequirement1.004 -vf-> TS:SystemTest8.002
+RQ:MaintainabilityRequirement1.011 -vf-> TS:PerformanceTest8.002
+RQ:ScalabilityRequirement1.004 -vf-> TS:SafetyTest8.002
+RQ:SecurityRequirement1.004 -vf-> TS:RegressionTest8.002
+RQ:ComplianceRequirement1.004 -vf-> TS:AcceptanceTest8.002
+RQ:AccuracyRequirement1.004 -vf-> TS:StressTest8.002
+RQ:PerformanceRequirement2.002 -vf-> TS:UnitTest9.002
+RQ:ReliabilityRequirement2.002 -vf-> TS:IntegrationTest9.002
+RQ:SafetyRequirement2.002 -vf-> TS:SystemTest9.002
+RQ:EfficiencyRequirement2.002 -vf-> TS:PerformanceTest9.002
+RQ:UsabilityRequirement2.002 -vf-> TS:SafetyTest9.002
+RQ:MaintainabilityRequirement2.012 -vf-> TS:RegressionTest9.002
+SY:UrbanMobilityVehicle.006 -cp-> [UC:AccessMobilityDashboard.006, UC:EnjoyAllWeatherProtection.006, UC:IntegrateWithCityServices.006, UC:MaintainHighwaySpeeds.006, UC:NavigateUrbanEnvironment.006, ...+19]
+UC:AccessMobilityDashboard.006 -cp-> [AC:UrbanDriver.006, AC:MaintenancePersonnel.006, FC:DashboardOperation.006]
+FC:DashboardOperation.006 -cp-> [FN:DashReceiveInput.006, FN:DashDisplayInfo.006, FN:DashAlertMaintenance.006, AC:UrbanDriver.006, AC:MaintenancePersonnel.006]
+UC:EnjoyAllWeatherProtection.006 -cp-> [AC:Passenger.006, AC:WeatherProtectionSystem.006, FC:WeatherProtection.006, AC:UrbanDriver.006]
+FC:WeatherProtection.006 -cp-> [FN:WeathrRegulateClimate.006, FN:WeathrProtectOccupants.006, AC:UrbanDriver.006, AC:Passenger.006, AC:WeatherProtectionSystem.006]
+UC:IntegrateWithCityServices.006 -cp-> [AC:UrbanInfrastructure.006, FC:CityIntegration.006, AC:UrbanDriver.006]
+FC:CityIntegration.006 -cp-> [FN:CityConnectServices.006, FN:CityExchangeData.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
+UC:MaintainHighwaySpeeds.006 -cp-> [AC:PowertrainSystem.006, FC:HighwayOperation.006, AC:UrbanDriver.006]
+FC:HighwayOperation.006 -cp-> [FN:HighwayMaintainSpeed.006, FN:HighwayManageSafety.006, AC:UrbanDriver.006, AC:PowertrainSystem.006]
+UC:NavigateUrbanEnvironment.006 -cp-> [FC:UrbanNavigation.006, AC:UrbanDriver.006, AC:Passenger.006, AC:UrbanInfrastructure.006]
+FC:UrbanNavigation.006 -cp-> [FN:NavReceiveDestination.006, FN:NavCalculateRoute.006, FN:NavProvideDirections.006, AC:UrbanDriver.006, AC:Passenger.006, ...+1]
+UC:OptimizeEnergyUsage.006 -cp-> [AC:EnvironmentalSystems.006, FC:EnergyOptimization.006, AC:UrbanDriver.006]
+FC:EnergyOptimization.006 -cp-> [FN:EnergyMonitorUsage.006, FN:EnergyOptimizeDrive.006, FN:EnergyReportStatus.006, AC:UrbanDriver.006, AC:EnvironmentalSystems.006]
+UC:ParkInLimitedSpaces.006 -cp-> [FC:CompactParking.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
+FC:CompactParking.006 -cp-> [FN:ParkIdentifySpaces.006, FN:ParkAssistManeuver.006, AC:UrbanDriver.006, AC:UrbanInfrastructure.006]
+UC:TransportEverydayItems.006 -cp-> [AC:CargoManagementSystem.006, FC:CargoManagement.006, AC:UrbanDriver.006]
+FC:CargoManagement.006 -cp-> [FN:CargoConfigureSpace.006, FN:CargoSecureItems.006, AC:UrbanDriver.006, AC:CargoManagementSystem.006]
+UC:TravelExtendedDistance.006 -cp-> [AC:UrbanCommuter.006, FC:ExtendedTravel.006, AC:EnvironmentalSystems.006, AC:PowertrainSystem.006]
+FC:ExtendedTravel.006 -cp-> [FN:DistMonitorCapacity.006, FN:DistOptimizeRange.006, AC:EnvironmentalSystems.006, AC:UrbanCommuter.006, AC:PowertrainSystem.006]
+MD:StorageModule.002 -al-> [FN:NavReceiveDestination.006, FN:EnergyOptimizeDrive.006, FN:EnergyReportStatus.006, FN:WeathrProtectOccupants.006, FN:ParkAssistManeuver.006, FN:DistMonitorCapacity.006, FN:CargoConfigureSpace.006, FN:CargoSecureItems.006, FN:HighwayMaintainSpeed.006, FN:EnergyMonitorUsage.006, FN:CityConnectServices.006, FN:DashAlertMaintenance.006, FN:NavCalculateRoute.006, FN:WeathrRegulateClimate.006, FN:DashReceiveInput.006, FN:CityExchangeData.006, FN:NavProvideDirections.006, FN:DashDisplayInfo.006, FN:ParkIdentifySpaces.006, FN:DistOptimizeRange.006, FN:HighwayManageSafety.006]

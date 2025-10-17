@@ -9,7 +9,8 @@
       "Bash(python3:*)",
       "Bash(cat:*)",
       "Bash(awk:*)",
-      "Bash(sort:*)"
+      "Bash(sort:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nRemove Format C from benchmark suite\n\nAnalysis showed Format C (Hybrid JSON with nesting optimization) consistently \nunderperformed Format B by 20-33% in token efficiency:\n- G1: 97.0 vs 80.36 tokens/node (+21%)\n- G2: 75.22 vs 59.84 tokens/node (+26%) \n- G3: 60.18 vs 45.12 tokens/node (+33%)\n\nThe nesting optimization added JSON structure overhead without sufficient \ncompression benefit, making it strictly worse than the simpler Format B.\n\nChanges:\n- Remove Format C import and serializer from run_benchmark.py\n- Update query_runner.py default formats from [A,B,C,D,E] to [A,B,D,E]\n- Update run_queries.py help text and format choices\n- Update SCHEDULED_TESTING.md (384 tests instead of 480 per day)\n- Update CLAUDE.md with active format variants and removal rationale\n- Add explanatory comment about Format C removal\n\nThis reduces test matrix from 40 to 32 tests per iteration, saving 20% \nexecution time while keeping all meaningful format variants.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
     ],
     "deny": [],
     "ask": []
