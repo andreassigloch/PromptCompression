@@ -191,11 +191,8 @@ Available Formats:
         print("  ✓ Saved metrics to benchmark/results/metrics/query_results.json")
 
         runner.save_query_report()
-        print("  ✓ Saved report to benchmark/results/reports/query_testing.md")
+        # Note: actual filename printed by save_query_report()
 
-        print()
-        print("View results:")
-        print("  cat benchmark/results/reports/query_testing.md")
         print()
 
 

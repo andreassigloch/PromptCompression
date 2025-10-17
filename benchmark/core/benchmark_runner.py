@@ -160,15 +160,29 @@ class BenchmarkRunner:
 
         return '\n'.join(lines)
 
-    def save_summary_report(self, output_path: str = "benchmark/results/reports/summary.md"):
+    def save_summary_report(self, output_path: str = "benchmark/results/reports/serialization_benchmark.md"):
         """
-        Save summary report to markdown file.
+        Save summary report to markdown file with versioning.
 
         Args:
             output_path: Path to output markdown file
         """
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
+        # Add counter if file exists
+        base_path = Path(output_path)
+        if base_path.exists():
+            counter = 1
+            while True:
+                stem = base_path.stem
+                new_path = base_path.parent / f"{stem}_{counter:03d}{base_path.suffix}"
+                if not new_path.exists():
+                    output_path = str(new_path)
+                    break
+                counter += 1
+
         summary = self.generate_summary_report()
         with open(output_path, 'w') as f:
             f.write(summary)
+
+        print(f"  Note: Serialization benchmark results saved to {output_path}")

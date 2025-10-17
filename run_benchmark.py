@@ -165,7 +165,6 @@ def main():
 
     print("Generating summary report...")
     runner.save_summary_report()
-    print("  ✓ Saved to benchmark/results/reports/summary.md")
 
     print()
 

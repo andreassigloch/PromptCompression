@@ -256,7 +256,8 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         if not self.results:
             return "No query results available."
 
-        lines = ["# Query Testing Results\n"]
+        lines = ["# Query Testing Results (LLM Performance)\n"]
+        lines.append("**Note:** Time (s) measures actual LLM response time, not serialization.\n")
 
         # Group by query type
         from collections import defaultdict
@@ -306,18 +307,32 @@ Please analyze the graph and answer the query. Be specific and reference actual 
 
         return '\n'.join(lines)
 
-    def save_query_report(self, output_path: str = "benchmark/results/reports/query_testing.md"):
+    def save_query_report(self, output_path: str = "benchmark/results/reports/llm_query_benchmark.md"):
         """
-        Save query testing report.
+        Save query testing report with versioning.
 
         Args:
             output_path: Path to output markdown file
         """
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
+        # Add counter if file exists
+        base_path = Path(output_path)
+        if base_path.exists():
+            counter = 1
+            while True:
+                stem = base_path.stem
+                new_path = base_path.parent / f"{stem}_{counter:03d}{base_path.suffix}"
+                if not new_path.exists():
+                    output_path = str(new_path)
+                    break
+                counter += 1
+
         report = self.generate_query_report()
         with open(output_path, 'w') as f:
             f.write(report)
+
+        print(f"  Note: LLM query benchmark results saved to {output_path}")
 
 
 if __name__ == "__main__":
