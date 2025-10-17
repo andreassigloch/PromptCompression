@@ -73,12 +73,13 @@ The repository uses a **Semantic ID format** for optimal token efficiency and re
 
 The repository is designed to test multiple serialization formats:
 
-### Format Categories
-1. **Minimal JSON** - Compact JSON with semantic IDs, abbreviated keys
-2. **Structured Text** - Markdown-like hierarchical representation
-3. **Natural Language** - Prose descriptions of graph structure
-4. **Hybrid** - Mixed structured/natural language
-5. **Ultra Compact** - Array-based minimal representation
+### Active Format Variants
+1. **Format A: Flat JSON** - Baseline with full properties (~87-140 tokens/node)
+2. **Format B: Minimal JSON** - Abbreviated keys, 2-char codes (~45-80 tokens/node)
+3. **Format D: GraphV3+ Markdown** - Human-readable text format (~33-45 tokens/node)
+4. **Format E: GraphV3+ Compact** - Ultra-efficient pipe-separated (~26-43 tokens/node)
+
+**Note:** Format C (Hybrid JSON with nesting optimization) was removed after benchmarking showed it consistently underperformed Format B by 20-33% in token efficiency while adding structural complexity.
 
 ### Test Matrix Dimensions
 - **Graph sizes**: 50, 100, 150 nodes

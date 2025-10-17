@@ -157,7 +157,7 @@ The visualizer aggregates across all iterations to calculate:
 
 ## Network Variability Flattening
 
-By running 5 formats × 8 queries = 40 tests per iteration, repeated 12 times over 24 hours (480 total tests), we achieve:
+By running 4 formats × 8 queries = 32 tests per iteration, repeated 12 times over 24 hours (384 total tests), we achieve:
 
 1. **Temporal distribution** - Tests run across different times of day
 2. **Network condition variance** - Captures varying network loads
@@ -225,10 +225,12 @@ python3 visualize_results.py --results-dir benchmark/results/night_tests
 
 With 12 iterations over 24 hours:
 
-- **Total tests:** 480 (5 formats × 8 queries × 12 iterations)
+- **Total tests:** 384 (4 formats × 8 queries × 12 iterations)
 - **Duration:** 24 hours
 - **Data points per (format, query):** 12 samples
 - **Statistical power:** Sufficient to detect 20% performance differences with 95% confidence
+
+**Note:** Format C (Hybrid JSON) has been removed from testing as it consistently underperformed Format B by 20-33% in token efficiency.
 
 Charts will show:
 - Error bars representing ±1 standard deviation

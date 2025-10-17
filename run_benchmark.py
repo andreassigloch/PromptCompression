@@ -21,7 +21,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 from benchmark.generators.graph_extender import GraphExtender
 from benchmark.formats.format_a_flat_json import FormatASerializer
 from benchmark.formats.format_b_minimal_json import FormatBSerializer
-from benchmark.formats.format_c_hybrid_json import FormatCSerializer
 from benchmark.formats.format_d_graphv3_markdown import FormatDSerializer
 from benchmark.formats.format_e_graphv3_compact import FormatESerializer
 from benchmark.core.benchmark_runner import BenchmarkRunner
@@ -107,12 +106,11 @@ def main():
 
     print()
 
-    # Initialize format serializers
+    # Initialize format serializers (Format C removed - underperformed vs Format B)
     print("Initializing format serializers...")
     serializers = {
         "A": FormatASerializer(schema),
         "B": FormatBSerializer(schema),
-        "C": FormatCSerializer(schema),
         "D": FormatDSerializer(schema),
         "E": FormatESerializer(schema)
     }

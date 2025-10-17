@@ -197,13 +197,13 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         Run all queries across specified formats.
 
         Args:
-            formats: List of format identifiers (default: all formats A-E)
+            formats: List of format identifiers (default: A, B, D, E - C removed)
 
         Returns:
             List of result dictionaries
         """
         if formats is None:
-            formats = ['A', 'B', 'C', 'D', 'E']
+            formats = ['A', 'B', 'D', 'E']
 
         total_tests = len(self.queries) * len(formats)
         current_test = 0
