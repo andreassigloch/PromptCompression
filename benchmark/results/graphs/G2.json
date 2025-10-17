@@ -1,0 +1,1833 @@
+{
+  "nodes": [
+    {
+      "uuid": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "type": "SYS",
+      "Name": "UrbanMobilityVehicle",
+      "Descr": "A vehicle system designed specifically for efficient, sustainable urban transportation, addressing the unique challenges of city environments while prioritizing user experience, environmental impact, and integration with urban infrastructure."
+    },
+    {
+      "uuid": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "type": "UC",
+      "Name": "AccessMobilityDashboard",
+      "Descr": "User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations."
+    },
+    {
+      "uuid": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "type": "ACTOR",
+      "Name": "UrbanDriver",
+      "Descr": "Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility."
+    },
+    {
+      "uuid": "ef56265d-c388-4fd6-a78f-7bc4a017b928",
+      "type": "ACTOR",
+      "Name": "MaintenancePersonnel",
+      "Descr": "Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service."
+    },
+    {
+      "uuid": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "type": "FCHAIN",
+      "Name": "DashboardOperation",
+      "Descr": "Provides interface for vehicle control and monitoring"
+    },
+    {
+      "uuid": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "type": "FUNC",
+      "Name": "DashReceiveInput",
+      "Descr": "Processes user interface commands"
+    },
+    {
+      "uuid": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "type": "FUNC",
+      "Name": "DashDisplayInfo",
+      "Descr": "Presents critical vehicle information"
+    },
+    {
+      "uuid": "78a177ee-dad6-45cc-b979-d7b1cb556e76",
+      "type": "REQ",
+      "Name": "SystemAnalysis",
+      "Descr": "System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.\n\nPrimary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.\n\nKey Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.\n\nCritical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization."
+    },
+    {
+      "uuid": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "type": "FUNC",
+      "Name": "DashAlertMaintenance",
+      "Descr": "Notifies of service requirements"
+    },
+    {
+      "uuid": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "type": "UC",
+      "Name": "EnjoyAllWeatherProtection",
+      "Descr": "Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options."
+    },
+    {
+      "uuid": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514",
+      "type": "ACTOR",
+      "Name": "Passenger",
+      "Descr": "Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit."
+    },
+    {
+      "uuid": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2",
+      "type": "ACTOR",
+      "Name": "WeatherProtectionSystem",
+      "Descr": "Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort."
+    },
+    {
+      "uuid": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "type": "FCHAIN",
+      "Name": "WeatherProtection",
+      "Descr": "Ensures comfort in all climate conditions"
+    },
+    {
+      "uuid": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "type": "FUNC",
+      "Name": "WeathrRegulateClimate",
+      "Descr": "Maintains comfortable interior environment"
+    },
+    {
+      "uuid": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008",
+      "type": "FUNC",
+      "Name": "WeathrProtectOccupants",
+      "Descr": "Shields from external elements"
+    },
+    {
+      "uuid": "3922a3c4-0e7a-42e6-8a51-b7f3860c47fb",
+      "type": "UC",
+      "Name": "IntegrateWithCityServices",
+      "Descr": "User connects with urban infrastructure to enhance the overall mobility experience. The vehicle communicates with traffic systems, parking services, and public transportation networks to create a seamless urban journey."
+    },
+    {
+      "uuid": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd",
+      "type": "ACTOR",
+      "Name": "UrbanInfrastructure",
+      "Descr": "City systems including traffic management, parking facilities, and smart city technologies. Acts as both triggering actor (sending signals) and receiving actor (receiving vehicle data) for urban integration use cases."
+    },
+    {
+      "uuid": "27e40caf-1308-4234-858e-42ce2d57cd6f",
+      "type": "FCHAIN",
+      "Name": "CityIntegration",
+      "Descr": "Connects with urban services and infrastructure"
+    },
+    {
+      "uuid": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b",
+      "type": "FUNC",
+      "Name": "CityConnectServices",
+      "Descr": "Interfaces with urban infrastructure"
+    },
+    {
+      "uuid": "ce695edc-d1ef-4b28-bc75-f89906eccff6",
+      "type": "FUNC",
+      "Name": "CityExchangeData",
+      "Descr": "Shares and receives city information"
+    },
+    {
+      "uuid": "425d037b-4841-4a22-9942-cdb80ea140f4",
+      "type": "UC",
+      "Name": "MaintainHighwaySpeeds",
+      "Descr": "Driver seamlessly transitions between city streets and highways without performance compromise. Unlike typical micro-vehicles, this system provides the confidence and capability to merge with expressway traffic safely and comfortably."
+    },
+    {
+      "uuid": "6395a8a7-bc96-4209-a0b7-dfad8876327f",
+      "type": "ACTOR",
+      "Name": "PowertrainSystem",
+      "Descr": "Components responsible for vehicle propulsion and performance. Serves as receiving actor for highway speed and extended distance use cases, delivering appropriate power while maintaining efficiency."
+    },
+    {
+      "uuid": "21b9855d-30f3-421a-8cc3-04567ee3d1db",
+      "type": "FCHAIN",
+      "Name": "HighwayOperation",
+      "Descr": "Enables confident highway travel"
+    },
+    {
+      "uuid": "181ab60b-03b4-48bd-8dab-541a909ab14b",
+      "type": "FUNC",
+      "Name": "HighwayMaintainSpeed",
+      "Descr": "Sustains higher velocity for expressways"
+    },
+    {
+      "uuid": "b42735e3-9863-4006-bf7f-f4f04ff293be",
+      "type": "FUNC",
+      "Name": "HighwayManageSafety",
+      "Descr": "Ensures safe operation at highway speeds"
+    },
+    {
+      "uuid": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d",
+      "type": "UC",
+      "Name": "NavigateUrbanEnvironment",
+      "Descr": "Driver efficiently navigates through congested city streets to reach destinations quickly and stress-free. The system provides optimal routing considering real-time traffic, construction, and events while adapting to driver preferences for scenic or efficient routes."
+    },
+    {
+      "uuid": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "type": "FCHAIN",
+      "Name": "UrbanNavigation",
+      "Descr": "Guides driver through urban environment"
+    },
+    {
+      "uuid": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae",
+      "type": "FUNC",
+      "Name": "NavReceiveDestination",
+      "Descr": "Processes destination input from driver"
+    },
+    {
+      "uuid": "c1529f58-cf02-467b-8af5-f9670846fd20",
+      "type": "FUNC",
+      "Name": "NavCalculateRoute",
+      "Descr": "Determines optimal route based on traffic and preferences"
+    },
+    {
+      "uuid": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92",
+      "type": "FUNC",
+      "Name": "NavProvideDirections",
+      "Descr": "Delivers turn-by-turn guidance to driver"
+    },
+    {
+      "uuid": "b64289cb-324b-4c3b-bbd5-a828e30c255b",
+      "type": "UC",
+      "Name": "OptimizeEnergyUsage",
+      "Descr": "User maximizes vehicle range and efficiency while reducing environmental impact. The system intelligently manages energy consumption based on driving conditions, route topography, and user preferences, extending range while minimizing ecological footprint."
+    },
+    {
+      "uuid": "f8940cc8-5c02-4fba-9e1d-96c554de5641",
+      "type": "ACTOR",
+      "Name": "EnvironmentalSystems",
+      "Descr": "Vehicle components managing energy consumption and environmental impact. Serves as receiving actor for energy optimization commands while providing feedback on efficiency metrics."
+    },
+    {
+      "uuid": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "type": "FCHAIN",
+      "Name": "EnergyOptimization",
+      "Descr": "Maximizes range while minimizing environmental impact"
+    },
+    {
+      "uuid": "a5877430-e6e4-4aa9-b0c9-691648dc8644",
+      "type": "FUNC",
+      "Name": "EnergyMonitorUsage",
+      "Descr": "Tracks real-time energy consumption"
+    },
+    {
+      "uuid": "2c502462-cc6f-4051-ae88-b28e39346bf4",
+      "type": "FUNC",
+      "Name": "EnergyOptimizeDrive",
+      "Descr": "Adjusts systems for maximum efficiency"
+    },
+    {
+      "uuid": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc",
+      "type": "FUNC",
+      "Name": "EnergyReportStatus",
+      "Descr": "Provides feedback on efficiency metrics"
+    },
+    {
+      "uuid": "2ee29768-7094-4667-9050-150780e4a8bf",
+      "type": "UC",
+      "Name": "ParkInLimitedSpaces",
+      "Descr": "Driver easily secures parking in crowded urban environments with minimal stress and time investment. The system assists in identifying, navigating to, and maneuvering into tight parking spaces that conventional vehicles would find challenging."
+    },
+    {
+      "uuid": "ae7d424c-e06a-4611-a36e-8a7043c2ea05",
+      "type": "FCHAIN",
+      "Name": "CompactParking",
+      "Descr": "Enables parking in limited urban spaces"
+    },
+    {
+      "uuid": "6b69871a-6de6-4b54-8570-39bbaca0793b",
+      "type": "FUNC",
+      "Name": "ParkIdentifySpaces",
+      "Descr": "Detects available parking spots"
+    },
+    {
+      "uuid": "a5598ea6-67cd-454e-b9a2-656fe223fcfc",
+      "type": "FUNC",
+      "Name": "ParkAssistManeuver",
+      "Descr": "Guides driver into tight parking spaces"
+    },
+    {
+      "uuid": "ae67c6f0-2d83-48d7-bee4-f8c06009dec3",
+      "type": "UC",
+      "Name": "TransportEverydayItems",
+      "Descr": "Urban driver easily carries groceries, sports equipment, and bulky items despite the vehicle's compact size. The intelligently designed cargo space accommodates surprising volume while maintaining the vehicle's small footprint for urban maneuverability."
+    },
+    {
+      "uuid": "9dc4295c-9993-420c-be25-fc4474c2625d",
+      "type": "ACTOR",
+      "Name": "CargoManagementSystem",
+      "Descr": "Storage and organization features of the vehicle. Acts as receiving actor for cargo transport use cases, providing flexible configuration options to accommodate various load types and sizes."
+    },
+    {
+      "uuid": "0a766cb2-f2c1-4612-bffd-95f7d94e9945",
+      "type": "FCHAIN",
+      "Name": "CargoManagement",
+      "Descr": "Facilitates transport of everyday items"
+    },
+    {
+      "uuid": "fb07d41f-a649-4249-94b6-adba90b7da9e",
+      "type": "FUNC",
+      "Name": "CargoConfigureSpace",
+      "Descr": "Adjusts internal storage layout"
+    },
+    {
+      "uuid": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d",
+      "type": "FUNC",
+      "Name": "CargoSecureItems",
+      "Descr": "Safely stores transported goods"
+    },
+    {
+      "uuid": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3",
+      "type": "UC",
+      "Name": "TravelExtendedDistance",
+      "Descr": "Urban commuter confidently completes longer trips (up to 65km one-way) without range anxiety. The efficient powertrain provides reliable performance for both daily commutes and occasional longer journeys within the metropolitan region."
+    },
+    {
+      "uuid": "5829e1e5-64ce-4921-a3be-ff876cb3378b",
+      "type": "ACTOR",
+      "Name": "UrbanCommuter",
+      "Descr": "Regular traveler making consistent journeys between home and work or study. Acts as triggering actor for extended distance travel use cases, seeking reliable transportation for daily commutes up to 65km each way."
+    },
+    {
+      "uuid": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "type": "FCHAIN",
+      "Name": "ExtendedTravel",
+      "Descr": "Supports longer commutes up to 65km"
+    },
+    {
+      "uuid": "fee85740-666b-4c62-b940-f65f657a6036",
+      "type": "FUNC",
+      "Name": "DistMonitorCapacity",
+      "Descr": "Tracks remaining range accurately"
+    },
+    {
+      "uuid": "359bfac7-a516-47d9-b21d-b3d6d574e01b",
+      "type": "FUNC",
+      "Name": "DistOptimizeRange",
+      "Descr": "Maximizes distance per energy unit"
+    },
+    {
+      "uuid": "6b6f3c52-7374-4e7c-a870-9e02bde8db29",
+      "type": "MOD",
+      "Name": "NavigationModule",
+      "Descr": "Module responsible for navigation functionality"
+    },
+    {
+      "uuid": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "type": "MOD",
+      "Name": "EnergyModule",
+      "Descr": "Module responsible for energy functionality"
+    },
+    {
+      "uuid": "df2bb7b6-8f16-4f74-ae20-7f2624d9203f",
+      "type": "MOD",
+      "Name": "SafetyModule",
+      "Descr": "Module responsible for safety functionality"
+    },
+    {
+      "uuid": "d237c4cc-7926-43f0-a272-543889bfe528",
+      "type": "MOD",
+      "Name": "ComfortModule",
+      "Descr": "Module responsible for comfort functionality"
+    },
+    {
+      "uuid": "e2c1c238-7929-496c-b2e5-75f0e572480b",
+      "type": "MOD",
+      "Name": "ConnectivityModule",
+      "Descr": "Module responsible for connectivity functionality"
+    },
+    {
+      "uuid": "b3f08adf-5d46-4ff4-be93-f9dbcbf180f3",
+      "type": "REQ",
+      "Name": "PerformanceRequirement",
+      "Descr": "Requirement specifying performance constraints"
+    },
+    {
+      "uuid": "490bb5e6-541e-421a-a372-520cafa1a0d7",
+      "type": "REQ",
+      "Name": "ReliabilityRequirement",
+      "Descr": "Requirement specifying reliability constraints"
+    },
+    {
+      "uuid": "25ef178c-e355-4420-9804-f371774b6f47",
+      "type": "REQ",
+      "Name": "SafetyRequirement",
+      "Descr": "Requirement specifying safety constraints"
+    },
+    {
+      "uuid": "4db0c89a-56a9-40cb-bda1-7354697ecf0a",
+      "type": "REQ",
+      "Name": "EfficiencyRequirement",
+      "Descr": "Requirement specifying efficiency constraints"
+    },
+    {
+      "uuid": "8cd6fb3f-56f6-4926-915b-23c201ca7860",
+      "type": "REQ",
+      "Name": "UsabilityRequirement",
+      "Descr": "Requirement specifying usability constraints"
+    },
+    {
+      "uuid": "aa849407-c0ab-4ecd-b91c-09a561d1db5f",
+      "type": "REQ",
+      "Name": "MaintainabilityRequirement",
+      "Descr": "Requirement specifying maintainability constraints"
+    },
+    {
+      "uuid": "1b6c4e82-8896-4b40-9dd1-ced5db8899b3",
+      "type": "REQ",
+      "Name": "ScalabilityRequirement",
+      "Descr": "Requirement specifying scalability constraints"
+    },
+    {
+      "uuid": "4c11016a-e04c-4595-8ac5-41473e7c3da8",
+      "type": "REQ",
+      "Name": "SecurityRequirement",
+      "Descr": "Requirement specifying security constraints"
+    },
+    {
+      "uuid": "5e274209-c449-4d1c-ab8e-55e5b9f597ea",
+      "type": "REQ",
+      "Name": "ComplianceRequirement",
+      "Descr": "Requirement specifying compliance constraints"
+    },
+    {
+      "uuid": "4705f2e2-f906-4520-91dc-78534a5f3672",
+      "type": "REQ",
+      "Name": "AccuracyRequirement",
+      "Descr": "Requirement specifying accuracy constraints"
+    },
+    {
+      "uuid": "274cc6db-f97a-473d-8be7-34cd03d4b607",
+      "type": "REQ",
+      "Name": "PerformanceRequirement1",
+      "Descr": "Requirement specifying performance constraints"
+    },
+    {
+      "uuid": "5ecf17fc-6b54-42fc-9215-ea2fedfa7bd6",
+      "type": "REQ",
+      "Name": "ReliabilityRequirement1",
+      "Descr": "Requirement specifying reliability constraints"
+    },
+    {
+      "uuid": "7e229efd-4df1-4647-a1b3-8143b715cb63",
+      "type": "REQ",
+      "Name": "SafetyRequirement1",
+      "Descr": "Requirement specifying safety constraints"
+    },
+    {
+      "uuid": "b3107882-f05e-4d4c-af5b-dec52dabb441",
+      "type": "REQ",
+      "Name": "EfficiencyRequirement1",
+      "Descr": "Requirement specifying efficiency constraints"
+    },
+    {
+      "uuid": "22b2cf82-b8a2-4c57-84f3-2557270a6026",
+      "type": "REQ",
+      "Name": "UsabilityRequirement1",
+      "Descr": "Requirement specifying usability constraints"
+    },
+    {
+      "uuid": "54e3c6f1-42dc-4adc-a9aa-77219e8cd5ef",
+      "type": "REQ",
+      "Name": "MaintainabilityRequirement1",
+      "Descr": "Requirement specifying maintainability constraints"
+    },
+    {
+      "uuid": "b7cc0b74-37a9-499a-a1ce-741bc9ceef48",
+      "type": "REQ",
+      "Name": "ScalabilityRequirement1",
+      "Descr": "Requirement specifying scalability constraints"
+    },
+    {
+      "uuid": "794910e6-4ffb-47c7-81f3-6acb7a3e05aa",
+      "type": "REQ",
+      "Name": "SecurityRequirement1",
+      "Descr": "Requirement specifying security constraints"
+    },
+    {
+      "uuid": "2f9c522b-310a-4ebf-bef9-c0084ce0a9de",
+      "type": "REQ",
+      "Name": "ComplianceRequirement1",
+      "Descr": "Requirement specifying compliance constraints"
+    },
+    {
+      "uuid": "bbbc0b80-3ae2-4b77-ad49-2c2b8b5fb352",
+      "type": "REQ",
+      "Name": "AccuracyRequirement1",
+      "Descr": "Requirement specifying accuracy constraints"
+    },
+    {
+      "uuid": "7f5e4d27-9b8d-434d-b152-54752bc52806",
+      "type": "TEST",
+      "Name": "UnitTest",
+      "Descr": "Test validating unit behavior"
+    },
+    {
+      "uuid": "6e4b098f-419c-4dce-bbfc-eccd0520bad7",
+      "type": "TEST",
+      "Name": "IntegrationTest",
+      "Descr": "Test validating integration behavior"
+    },
+    {
+      "uuid": "75753089-0e60-4c4a-a3be-2aebbf03eeb4",
+      "type": "TEST",
+      "Name": "SystemTest",
+      "Descr": "Test validating system behavior"
+    },
+    {
+      "uuid": "ddd37c80-65c9-4781-922a-85c54590039d",
+      "type": "TEST",
+      "Name": "PerformanceTest",
+      "Descr": "Test validating performance behavior"
+    },
+    {
+      "uuid": "a7cc02fc-5c12-493f-ad6a-ee9130bbfd0a",
+      "type": "TEST",
+      "Name": "SafetyTest",
+      "Descr": "Test validating safety behavior"
+    },
+    {
+      "uuid": "d6200b98-509e-4c19-a803-8e385d1092a5",
+      "type": "TEST",
+      "Name": "RegressionTest",
+      "Descr": "Test validating regression behavior"
+    },
+    {
+      "uuid": "241535df-d1a0-47ac-a5f7-161fcaae5636",
+      "type": "TEST",
+      "Name": "AcceptanceTest",
+      "Descr": "Test validating acceptance behavior"
+    },
+    {
+      "uuid": "a285e1bc-09fb-4d5a-8d77-7285c26fd7bf",
+      "type": "TEST",
+      "Name": "StressTest",
+      "Descr": "Test validating stress behavior"
+    },
+    {
+      "uuid": "aafe3873-a567-4d50-8b2d-7e84fdb07f32",
+      "type": "TEST",
+      "Name": "UnitTest1",
+      "Descr": "Test validating unit behavior"
+    },
+    {
+      "uuid": "83ee7621-3bf4-4fb7-9d69-d790dadf2ac5",
+      "type": "TEST",
+      "Name": "IntegrationTest1",
+      "Descr": "Test validating integration behavior"
+    },
+    {
+      "uuid": "556218f1-3122-4ec0-b8cd-f2fc830305a3",
+      "type": "TEST",
+      "Name": "SystemTest1",
+      "Descr": "Test validating system behavior"
+    },
+    {
+      "uuid": "06a28540-7828-4dcd-a480-f07f3291af9f",
+      "type": "TEST",
+      "Name": "PerformanceTest1",
+      "Descr": "Test validating performance behavior"
+    },
+    {
+      "uuid": "56ff588e-ad59-4839-8357-ac09e190c2e6",
+      "type": "TEST",
+      "Name": "SafetyTest1",
+      "Descr": "Test validating safety behavior"
+    },
+    {
+      "uuid": "f56b4ea5-db59-4bb5-a2d0-b2b5ad6fbbb5",
+      "type": "TEST",
+      "Name": "RegressionTest1",
+      "Descr": "Test validating regression behavior"
+    },
+    {
+      "uuid": "c9236822-55d3-47dd-a43f-20c4ba511e36",
+      "type": "TEST",
+      "Name": "AcceptanceTest1",
+      "Descr": "Test validating acceptance behavior"
+    },
+    {
+      "uuid": "e0f62441-362a-4a51-822c-c62accee6d3a",
+      "type": "TEST",
+      "Name": "StressTest1",
+      "Descr": "Test validating stress behavior"
+    },
+    {
+      "uuid": "6bf7e1a5-984e-4658-9bb5-67f4755facaf",
+      "type": "TEST",
+      "Name": "UnitTest2",
+      "Descr": "Test validating unit behavior"
+    },
+    {
+      "uuid": "3601548b-aa06-49c6-86d8-36745202dada",
+      "type": "TEST",
+      "Name": "IntegrationTest2",
+      "Descr": "Test validating integration behavior"
+    },
+    {
+      "uuid": "a6c6fb62-f265-45dc-84a7-26098409a60c",
+      "type": "TEST",
+      "Name": "SystemTest2",
+      "Descr": "Test validating system behavior"
+    },
+    {
+      "uuid": "c89fc6d4-a767-4c49-9aad-632828d6bf83",
+      "type": "TEST",
+      "Name": "PerformanceTest2",
+      "Descr": "Test validating performance behavior"
+    },
+    {
+      "uuid": "8463e339-c0da-4124-93be-c63666e89963",
+      "type": "TEST",
+      "Name": "SafetyTest2",
+      "Descr": "Test validating safety behavior"
+    },
+    {
+      "uuid": "3b6ca619-de9d-41a6-9068-f5d35d5fbfe6",
+      "type": "TEST",
+      "Name": "RegressionTest2",
+      "Descr": "Test validating regression behavior"
+    },
+    {
+      "uuid": "164cd329-55f5-4bc1-a9e1-255cc30e4c9d",
+      "type": "TEST",
+      "Name": "AcceptanceTest2",
+      "Descr": "Test validating acceptance behavior"
+    },
+    {
+      "uuid": "28c8a7f0-2851-4a39-bd40-c48063779ba4",
+      "type": "SCHEMA",
+      "Name": "UserCredentials",
+      "Descr": "Data structure definition for UserCredentials",
+      "Struct": "username:str|password:str|token:str?"
+    },
+    {
+      "uuid": "f3bcb65d-e5ee-465b-a23c-3a037e423ddf",
+      "type": "SCHEMA",
+      "Name": "SessionData",
+      "Descr": "Data structure definition for SessionData",
+      "Struct": "session_id:str|user_id:int|expires:datetime"
+    }
+  ],
+  "relationships": [
+    {
+      "uuid": "fc21c785-c1cf-4a7b-a096-98ef8fb9c94f",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "9a5c11ba-363d-415d-b31e-a9c430634b6f"
+    },
+    {
+      "uuid": "b65e78de-1dd3-42c0-ad9d-1393ee63a2e1",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "5b40318e-57b0-4402-88f2-7f9747c4e013",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928"
+    },
+    {
+      "uuid": "44ef6260-b6d5-4327-9cd4-824424660c6d",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "49dc6361-3f0f-4a85-a96f-d73614d05c40"
+    },
+    {
+      "uuid": "7db95501-4017-4856-8d35-0de64d665b8e",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "a746c487-9fe4-47da-9436-8327c22b8b04"
+    },
+    {
+      "uuid": "3e1ba466-b020-43ab-8f63-62c6cd52ef05",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "0067aafd-0513-4320-b94b-974cc331cd84"
+    },
+    {
+      "uuid": "c2579474-7a00-4ff4-b010-e46b0cb28849",
+      "type": "satisfy",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "a570877a-ec4a-4a2f-aa98-f1652d3f6c8f",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3"
+    },
+    {
+      "uuid": "1dec8e59-8667-4305-be19-9655d6162bb6",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "00383498-a763-45a6-92cd-070101aa8b8d"
+    },
+    {
+      "uuid": "b8701497-c662-49aa-beda-e14e204d2ef4",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "a1f4a3aa-b7b4-4b08-ad2f-f2a608eb1fc4",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2"
+    },
+    {
+      "uuid": "e51980bd-18bb-4e1a-becf-b7003963b879",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "7c9df2fd-a621-4809-b458-d933147e4a5f"
+    },
+    {
+      "uuid": "e0670920-92b1-4d8a-b0d1-f377f9df3a27",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "c5b516cb-a3a5-4c99-a358-b50efada28d8"
+    },
+    {
+      "uuid": "cd80583d-9fdf-490c-b60c-4c9b4f70a7fa",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008"
+    },
+    {
+      "uuid": "03227852-8f34-4d97-baa4-1d0d5f7f0dd0",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "3922a3c4-0e7a-42e6-8a51-b7f3860c47fb"
+    },
+    {
+      "uuid": "f45eb4e1-0eda-429c-a258-261fb906e010",
+      "type": "compose",
+      "source": "3922a3c4-0e7a-42e6-8a51-b7f3860c47fb",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "fa7cd709-e506-445a-87c7-306eb106c455",
+      "type": "compose",
+      "source": "3922a3c4-0e7a-42e6-8a51-b7f3860c47fb",
+      "target": "27e40caf-1308-4234-858e-42ce2d57cd6f"
+    },
+    {
+      "uuid": "23b751d6-4f03-42c6-b6e4-83cf5164197d",
+      "type": "compose",
+      "source": "27e40caf-1308-4234-858e-42ce2d57cd6f",
+      "target": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b"
+    },
+    {
+      "uuid": "25dfd4e4-a2fd-4056-b4a9-144e48f99a6c",
+      "type": "compose",
+      "source": "27e40caf-1308-4234-858e-42ce2d57cd6f",
+      "target": "ce695edc-d1ef-4b28-bc75-f89906eccff6"
+    },
+    {
+      "uuid": "5a3b2979-8674-4dd1-bff2-0b9c0645df83",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "425d037b-4841-4a22-9942-cdb80ea140f4"
+    },
+    {
+      "uuid": "14fecb8c-1a06-4840-bdba-05dd31556265",
+      "type": "compose",
+      "source": "425d037b-4841-4a22-9942-cdb80ea140f4",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f"
+    },
+    {
+      "uuid": "fd02feb2-4ebc-4eb4-ac21-061897200f98",
+      "type": "compose",
+      "source": "425d037b-4841-4a22-9942-cdb80ea140f4",
+      "target": "21b9855d-30f3-421a-8cc3-04567ee3d1db"
+    },
+    {
+      "uuid": "e13d25e9-01b3-4873-b625-f43d7da9466f",
+      "type": "compose",
+      "source": "21b9855d-30f3-421a-8cc3-04567ee3d1db",
+      "target": "181ab60b-03b4-48bd-8dab-541a909ab14b"
+    },
+    {
+      "uuid": "e2d9e43f-342a-479d-a1c9-93ea5ac2793b",
+      "type": "compose",
+      "source": "21b9855d-30f3-421a-8cc3-04567ee3d1db",
+      "target": "b42735e3-9863-4006-bf7f-f4f04ff293be"
+    },
+    {
+      "uuid": "78e84588-ea37-4092-8026-dc421e6b289d",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d"
+    },
+    {
+      "uuid": "84fef6c5-f301-4b3c-a3e0-36918a4e7048",
+      "type": "compose",
+      "source": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d",
+      "target": "a32e2db7-ebee-44e6-b11e-47c81a49b21c"
+    },
+    {
+      "uuid": "0c789402-17a6-4a6e-b57b-eba5bc0ad9fd",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae"
+    },
+    {
+      "uuid": "f102b241-26c0-4545-a358-7dc341a75e34",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "c1529f58-cf02-467b-8af5-f9670846fd20"
+    },
+    {
+      "uuid": "88682d9e-16cb-4107-8402-55781bd443eb",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92"
+    },
+    {
+      "uuid": "59423c8a-15d3-4ce5-8d0f-e72e821f2049",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "b64289cb-324b-4c3b-bbd5-a828e30c255b"
+    },
+    {
+      "uuid": "0e55e7ad-aa6a-4b08-a20f-566e1a077bf2",
+      "type": "compose",
+      "source": "b64289cb-324b-4c3b-bbd5-a828e30c255b",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641"
+    },
+    {
+      "uuid": "0a1971ab-f61f-4d16-a3e4-dbeb8e337835",
+      "type": "compose",
+      "source": "b64289cb-324b-4c3b-bbd5-a828e30c255b",
+      "target": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2"
+    },
+    {
+      "uuid": "5730b3d8-16d3-4da0-bbb3-24bff0c6a139",
+      "type": "compose",
+      "source": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "target": "a5877430-e6e4-4aa9-b0c9-691648dc8644"
+    },
+    {
+      "uuid": "231c1561-4d1e-41f1-9a06-e2ed3a1016bd",
+      "type": "compose",
+      "source": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "target": "2c502462-cc6f-4051-ae88-b28e39346bf4"
+    },
+    {
+      "uuid": "88917731-0ec2-499a-b2c3-c1ed8b3acd5a",
+      "type": "compose",
+      "source": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "target": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc"
+    },
+    {
+      "uuid": "5e96433e-51ec-4a9d-817e-2989180b4bd6",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "2ee29768-7094-4667-9050-150780e4a8bf"
+    },
+    {
+      "uuid": "c6a41495-6ace-4e80-995a-49b7dcb76d9f",
+      "type": "compose",
+      "source": "2ee29768-7094-4667-9050-150780e4a8bf",
+      "target": "ae7d424c-e06a-4611-a36e-8a7043c2ea05"
+    },
+    {
+      "uuid": "84883bb9-c5a2-4ce0-a693-c2abea8bb36f",
+      "type": "compose",
+      "source": "ae7d424c-e06a-4611-a36e-8a7043c2ea05",
+      "target": "6b69871a-6de6-4b54-8570-39bbaca0793b"
+    },
+    {
+      "uuid": "76349854-c569-46e3-b533-022558d316d1",
+      "type": "compose",
+      "source": "ae7d424c-e06a-4611-a36e-8a7043c2ea05",
+      "target": "a5598ea6-67cd-454e-b9a2-656fe223fcfc"
+    },
+    {
+      "uuid": "20dbe278-a777-497b-ab59-94a97e1032a4",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "ae67c6f0-2d83-48d7-bee4-f8c06009dec3"
+    },
+    {
+      "uuid": "821263da-61a9-46ac-b80c-98d76be002c3",
+      "type": "compose",
+      "source": "ae67c6f0-2d83-48d7-bee4-f8c06009dec3",
+      "target": "9dc4295c-9993-420c-be25-fc4474c2625d"
+    },
+    {
+      "uuid": "366b275d-bf0f-4b5e-aa97-3c66150316b7",
+      "type": "compose",
+      "source": "ae67c6f0-2d83-48d7-bee4-f8c06009dec3",
+      "target": "0a766cb2-f2c1-4612-bffd-95f7d94e9945"
+    },
+    {
+      "uuid": "f8f026cb-1941-4b50-974f-63217772ee94",
+      "type": "compose",
+      "source": "0a766cb2-f2c1-4612-bffd-95f7d94e9945",
+      "target": "fb07d41f-a649-4249-94b6-adba90b7da9e"
+    },
+    {
+      "uuid": "7bfd7a95-a51a-41fd-9f70-c28e2c413a65",
+      "type": "compose",
+      "source": "0a766cb2-f2c1-4612-bffd-95f7d94e9945",
+      "target": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d"
+    },
+    {
+      "uuid": "e419e30c-a662-4abf-8d8f-4d49a161b45f",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3"
+    },
+    {
+      "uuid": "2a59e9e8-8db6-4eed-8e73-c95d06ebf063",
+      "type": "compose",
+      "source": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3",
+      "target": "5829e1e5-64ce-4921-a3be-ff876cb3378b"
+    },
+    {
+      "uuid": "ed0e76f1-6c62-4bc0-974b-368fa7746d9b",
+      "type": "compose",
+      "source": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3",
+      "target": "7650ce7a-f3a9-4a19-99be-e5907b6d8933"
+    },
+    {
+      "uuid": "952adea2-cf51-40f8-8054-af156e0e02c9",
+      "type": "compose",
+      "source": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "target": "fee85740-666b-4c62-b940-f65f657a6036"
+    },
+    {
+      "uuid": "19220c05-e8bb-4bcc-a376-5b3c87150e05",
+      "type": "compose",
+      "source": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "target": "359bfac7-a516-47d9-b21d-b3d6d574e01b"
+    },
+    {
+      "uuid": "f27b0765-9b67-4cf6-9d75-0e3cfecf7bcb",
+      "type": "satisfy",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "4e2138e4-41ad-4977-9030-9b1eade55485",
+      "type": "compose",
+      "source": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "04481d7e-0484-4b58-8cb2-d5ad65114b07",
+      "type": "compose",
+      "source": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "69b9e87f-8178-4050-8013-e6b46669ff64",
+      "type": "compose",
+      "source": "4d16f32f-f8fb-42d6-bfff-3f575d6ce96d",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "cd60489e-b812-4978-9dbe-4e4d6b35c8de",
+      "type": "compose",
+      "source": "b64289cb-324b-4c3b-bbd5-a828e30c255b",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "7ff403e4-1e1f-4b3e-b63f-b21f75fcec09",
+      "type": "compose",
+      "source": "2ee29768-7094-4667-9050-150780e4a8bf",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "ff5e680a-9a4f-4deb-8a60-d7df6534e831",
+      "type": "compose",
+      "source": "2ee29768-7094-4667-9050-150780e4a8bf",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "a1bd9ba6-19d4-41d2-b2d5-f75f1fec8fbc",
+      "type": "compose",
+      "source": "3922a3c4-0e7a-42e6-8a51-b7f3860c47fb",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "ec250cf9-469a-4a1d-8743-9eaeb177aa4d",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae",
+      "FlowDescr": "Destination input",
+      "FlowDef": "Address or location data"
+    },
+    {
+      "uuid": "b93d5871-3cc5-4053-8c58-6f997a2a6290",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "a5877430-e6e4-4aa9-b0c9-691648dc8644",
+      "FlowDescr": "Driving behavior",
+      "FlowDef": "Acceleration patterns"
+    },
+    {
+      "uuid": "6d0a72aa-44ef-4750-a6f6-99fe00186954",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "fb07d41f-a649-4249-94b6-adba90b7da9e",
+      "FlowDescr": "Storage request",
+      "FlowDef": "Configuration command"
+    },
+    {
+      "uuid": "cfb63981-fc73-4c1a-a409-94fc301a3358",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "FlowDescr": "Comfort settings",
+      "FlowDef": "Temperature preferences"
+    },
+    {
+      "uuid": "248116c4-f926-4871-b58b-dcc1c707bbe4",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "181ab60b-03b4-48bd-8dab-541a909ab14b",
+      "FlowDescr": "Speed request",
+      "FlowDef": "Acceleration command"
+    },
+    {
+      "uuid": "dd5d76d5-e83b-4bbe-81c2-b6ae61ab757e",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "FlowDescr": "User commands",
+      "FlowDef": "Interface interactions"
+    },
+    {
+      "uuid": "52209adc-992e-4daf-8091-30db049e571b",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b",
+      "FlowDescr": "Service request",
+      "FlowDef": "Infrastructure query"
+    },
+    {
+      "uuid": "8144dfc2-caf0-4ef4-ada0-8dc94aa2d581",
+      "type": "flow",
+      "source": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd",
+      "target": "c1529f58-cf02-467b-8af5-f9670846fd20",
+      "FlowDescr": "Traffic data",
+      "FlowDef": "Real-time conditions"
+    },
+    {
+      "uuid": "4241abde-9952-41f2-8308-c99316af8bbf",
+      "type": "flow",
+      "source": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd",
+      "target": "6b69871a-6de6-4b54-8570-39bbaca0793b",
+      "FlowDescr": "Parking data",
+      "FlowDef": "Available space info"
+    },
+    {
+      "uuid": "d82c4c49-6893-456b-8df2-683737217be7",
+      "type": "flow",
+      "source": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd",
+      "target": "ce695edc-d1ef-4b28-bc75-f89906eccff6",
+      "FlowDescr": "Urban data",
+      "FlowDef": "City information"
+    },
+    {
+      "uuid": "18ac92f9-646b-44dc-b6e1-12b2171bfcf7",
+      "type": "flow",
+      "source": "f8940cc8-5c02-4fba-9e1d-96c554de5641",
+      "target": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc",
+      "FlowDescr": "System status",
+      "FlowDef": "Efficiency feedback"
+    },
+    {
+      "uuid": "10502217-f562-423f-8a42-ed578bc46814",
+      "type": "flow",
+      "source": "f8940cc8-5c02-4fba-9e1d-96c554de5641",
+      "target": "fee85740-666b-4c62-b940-f65f657a6036",
+      "FlowDescr": "Energy data",
+      "FlowDef": "Consumption metrics"
+    },
+    {
+      "uuid": "d9a62605-7000-4e4c-a92c-9a1fe8bc6f06",
+      "type": "compose",
+      "source": "ae67c6f0-2d83-48d7-bee4-f8c06009dec3",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "fd0b8ef9-f80d-4516-a9ab-e8ed7b67d44a",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "1e32832b-8a62-427b-adf5-95e4b526f275",
+      "type": "compose",
+      "source": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641"
+    },
+    {
+      "uuid": "95524b0e-5269-4a14-9e5b-b8821921b65c",
+      "type": "compose",
+      "source": "b930ffd5-4a3e-4e92-8ebf-858fefc437d3",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f"
+    },
+    {
+      "uuid": "ace4af6f-bfa9-473f-91d7-b5070faa8d27",
+      "type": "compose",
+      "source": "425d037b-4841-4a22-9942-cdb80ea140f4",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "267134cc-e511-4a33-9fb3-b4f3753706b5",
+      "type": "flow",
+      "source": "5829e1e5-64ce-4921-a3be-ff876cb3378b",
+      "target": "359bfac7-a516-47d9-b21d-b3d6d574e01b",
+      "FlowDescr": "Commute request",
+      "FlowDef": "Long-distance journey"
+    },
+    {
+      "uuid": "e1c53919-fe92-421c-be6a-a277b405a462",
+      "type": "flow",
+      "source": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2",
+      "target": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008",
+      "FlowDescr": "System status",
+      "FlowDef": "Protection readiness"
+    },
+    {
+      "uuid": "2dec5468-e15b-4a13-9f7e-4bbe5f4a54e9",
+      "type": "flow",
+      "source": "9dc4295c-9993-420c-be25-fc4474c2625d",
+      "target": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d",
+      "FlowDescr": "Cargo status",
+      "FlowDef": "Load capacity"
+    },
+    {
+      "uuid": "adea3553-664a-43cd-8c70-fe308011f932",
+      "type": "flow",
+      "source": "6395a8a7-bc96-4209-a0b7-dfad8876327f",
+      "target": "5829e1e5-64ce-4921-a3be-ff876cb3378b",
+      "FlowDescr": "Range assurance",
+      "FlowDef": "Distance confirmation"
+    },
+    {
+      "uuid": "bfff1ff0-0e91-48cb-af0f-c131f8412c7f",
+      "type": "flow",
+      "source": "6395a8a7-bc96-4209-a0b7-dfad8876327f",
+      "target": "b42735e3-9863-4006-bf7f-f4f04ff293be",
+      "FlowDescr": "Speed data",
+      "FlowDef": "Vehicle velocity"
+    },
+    {
+      "uuid": "b2b39eee-1833-4bc5-b523-782e22031327",
+      "type": "flow",
+      "source": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae",
+      "target": "c1529f58-cf02-467b-8af5-f9670846fd20",
+      "FlowDescr": "Location data",
+      "FlowDef": "Structured destination"
+    },
+    {
+      "uuid": "efb5d3e0-d547-41eb-8fdc-dba8ae0a8417",
+      "type": "satisfy",
+      "source": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "eddb349e-bb75-4e45-af31-16f586a92e05",
+      "type": "flow",
+      "source": "c1529f58-cf02-467b-8af5-f9670846fd20",
+      "target": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92",
+      "FlowDescr": "Route plan",
+      "FlowDef": "Turn-by-turn directions"
+    },
+    {
+      "uuid": "39a6cf13-9099-4961-8ad0-fef59fb30db1",
+      "type": "flow",
+      "source": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514",
+      "FlowDescr": "Navigation guidance",
+      "FlowDef": "Visual/audio directions"
+    },
+    {
+      "uuid": "5bc14a2e-3a3d-4c79-8d63-ac1bde318838",
+      "type": "flow",
+      "source": "6b69871a-6de6-4b54-8570-39bbaca0793b",
+      "target": "a5598ea6-67cd-454e-b9a2-656fe223fcfc",
+      "FlowDescr": "Space location",
+      "FlowDef": "Position and dimensions"
+    },
+    {
+      "uuid": "3992ec18-188a-47d1-96a4-321a06a18e83",
+      "type": "flow",
+      "source": "a5598ea6-67cd-454e-b9a2-656fe223fcfc",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Parking guidance",
+      "FlowDef": "Steering instructions"
+    },
+    {
+      "uuid": "dc9aa622-53ba-4db2-8982-76b7594575ce",
+      "type": "satisfy",
+      "source": "a5598ea6-67cd-454e-b9a2-656fe223fcfc",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "d46b2227-5f66-4fff-99ee-867261a5a0fe",
+      "type": "flow",
+      "source": "a5877430-e6e4-4aa9-b0c9-691648dc8644",
+      "target": "2c502462-cc6f-4051-ae88-b28e39346bf4",
+      "FlowDescr": "Usage metrics",
+      "FlowDef": "Energy consumption data"
+    },
+    {
+      "uuid": "6ec390a7-5517-4532-a2c6-b4cef57c8f71",
+      "type": "flow",
+      "source": "2c502462-cc6f-4051-ae88-b28e39346bf4",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641",
+      "FlowDescr": "Efficiency commands",
+      "FlowDef": "System optimization"
+    },
+    {
+      "uuid": "369faa41-a931-41ce-bef6-efb34f0c70a0",
+      "type": "satisfy",
+      "source": "2c502462-cc6f-4051-ae88-b28e39346bf4",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "4b34d728-4ada-4d50-86e6-0496b3620aad",
+      "type": "flow",
+      "source": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Efficiency report",
+      "FlowDef": "Range and usage stats"
+    },
+    {
+      "uuid": "3b5ae27e-0075-44e1-8199-4a873a833da8",
+      "type": "flow",
+      "source": "fb07d41f-a649-4249-94b6-adba90b7da9e",
+      "target": "9dc4295c-9993-420c-be25-fc4474c2625d",
+      "FlowDescr": "Layout command",
+      "FlowDef": "Space configuration"
+    },
+    {
+      "uuid": "12b47cfe-5096-495e-aacd-358ff1e7db4c",
+      "type": "flow",
+      "source": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Secured confirmation",
+      "FlowDef": "Cargo status report"
+    },
+    {
+      "uuid": "1eaf1944-a307-4707-a1a9-117de58e6516",
+      "type": "satisfy",
+      "source": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "16f2e819-6965-4804-9239-3967f62ff7e4",
+      "type": "flow",
+      "source": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2",
+      "FlowDescr": "Climate commands",
+      "FlowDef": "HVAC control signals"
+    },
+    {
+      "uuid": "cc4d47d1-9505-4440-ac3c-1e55324ff2b3",
+      "type": "flow",
+      "source": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514",
+      "FlowDescr": "Comfort environment",
+      "FlowDef": "Protected cabin space"
+    },
+    {
+      "uuid": "5038dd96-d11a-43b1-91c8-f4a396e60829",
+      "type": "satisfy",
+      "source": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "48fe034f-d9a9-4b85-8ade-1563e2e8c9d7",
+      "type": "flow",
+      "source": "181ab60b-03b4-48bd-8dab-541a909ab14b",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f",
+      "FlowDescr": "Power command",
+      "FlowDef": "Performance request"
+    },
+    {
+      "uuid": "1035c117-3008-430f-9465-9c2ef738125d",
+      "type": "flow",
+      "source": "b42735e3-9863-4006-bf7f-f4f04ff293be",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Safety status",
+      "FlowDef": "Operation parameters"
+    },
+    {
+      "uuid": "2006622f-4048-4e75-a0a8-aedf34704f1c",
+      "type": "satisfy",
+      "source": "b42735e3-9863-4006-bf7f-f4f04ff293be",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "4defb6c2-d7e4-427a-a246-361adfb549af",
+      "type": "flow",
+      "source": "359bfac7-a516-47d9-b21d-b3d6d574e01b",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641",
+      "FlowDescr": "Efficiency mode",
+      "FlowDef": "Range optimization"
+    },
+    {
+      "uuid": "4d95e9dd-8f81-471f-a773-cdfcf2df8d11",
+      "type": "flow",
+      "source": "fee85740-666b-4c62-b940-f65f657a6036",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f",
+      "FlowDescr": "Range parameters",
+      "FlowDef": "Distance capability"
+    },
+    {
+      "uuid": "ee96598d-c372-40c0-aea6-f96fc2e9ce9f",
+      "type": "satisfy",
+      "source": "fee85740-666b-4c62-b940-f65f657a6036",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "08011b8f-7b33-40db-8513-e263b39daf47",
+      "type": "flow",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Vehicle info",
+      "FlowDef": "Status visualization"
+    },
+    {
+      "uuid": "eb640d4a-c8ec-472f-b8e2-cfa35e700f51",
+      "type": "flow",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "FlowDescr": "System status",
+      "FlowDef": "Maintenance indicators"
+    },
+    {
+      "uuid": "c95d070a-344b-49df-bd3e-e3a1b117d5b3",
+      "type": "flow",
+      "source": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "target": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "FlowDescr": "Display request",
+      "FlowDef": "Information query"
+    },
+    {
+      "uuid": "a37da523-f96b-4889-a70b-0a055a4e2df6",
+      "type": "flow",
+      "source": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928",
+      "FlowDescr": "Service alert",
+      "FlowDef": "Maintenance notification"
+    },
+    {
+      "uuid": "9809565d-cf0f-4fa2-b740-ecbb8e7aed3b",
+      "type": "flow",
+      "source": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd",
+      "FlowDescr": "Access request",
+      "FlowDef": "System connection"
+    },
+    {
+      "uuid": "243db7cd-a439-4956-9cc1-a5076030476d",
+      "type": "flow",
+      "source": "ce695edc-d1ef-4b28-bc75-f89906eccff6",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Service info",
+      "FlowDef": "Available resources"
+    },
+    {
+      "uuid": "b1157df0-c357-4ab2-8693-4df780cc056d",
+      "type": "satisfy",
+      "source": "ce695edc-d1ef-4b28-bc75-f89906eccff6",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "97aca564-f1b8-465f-977f-cfd7ab76d02e",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "a8fa8dad-3e18-4ed6-883e-c9c808de6368",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "93fa0fd0-8227-482b-ad43-f1f8505d7a2e",
+      "type": "compose",
+      "source": "a32e2db7-ebee-44e6-b11e-47c81a49b21c",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "ad657230-ac8b-4e94-a1f8-102ebb47a818",
+      "type": "compose",
+      "source": "ae7d424c-e06a-4611-a36e-8a7043c2ea05",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "476cd345-d3d5-4767-b0b8-8d8973a9a948",
+      "type": "compose",
+      "source": "ae7d424c-e06a-4611-a36e-8a7043c2ea05",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "bd98f2bc-0351-4c6e-84b6-cccfbdbb8e81",
+      "type": "compose",
+      "source": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "d8047a42-4e8b-433e-9bc2-36ace7c45a25",
+      "type": "compose",
+      "source": "cbd0f3d6-3e45-4ba2-9722-d94611e0e8a2",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641"
+    },
+    {
+      "uuid": "011ddbf7-1ad3-4cb9-a1a9-29995e1b6ada",
+      "type": "compose",
+      "source": "0a766cb2-f2c1-4612-bffd-95f7d94e9945",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "6fda25ac-af60-4dd0-856a-4d2bf06b8dc2",
+      "type": "compose",
+      "source": "0a766cb2-f2c1-4612-bffd-95f7d94e9945",
+      "target": "9dc4295c-9993-420c-be25-fc4474c2625d"
+    },
+    {
+      "uuid": "4f28b21b-3c8d-4da1-ad5d-70c507031904",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "5d062f31-eb62-4159-8e1c-49c75392773e",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "b7a0d877-6563-4c47-8b4c-5be2b29304f9",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2"
+    },
+    {
+      "uuid": "4a7a78e8-bbd7-4188-9cb5-0fec630e3dc0",
+      "type": "compose",
+      "source": "21b9855d-30f3-421a-8cc3-04567ee3d1db",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "34a7f45c-a73e-411b-b9c4-09dfb30cfa32",
+      "type": "compose",
+      "source": "21b9855d-30f3-421a-8cc3-04567ee3d1db",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f"
+    },
+    {
+      "uuid": "e05bdcef-5b93-4b65-b279-5d7d77210129",
+      "type": "compose",
+      "source": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "target": "f8940cc8-5c02-4fba-9e1d-96c554de5641"
+    },
+    {
+      "uuid": "e68b90e6-cb13-4f53-92d9-dbcc919d934b",
+      "type": "compose",
+      "source": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "target": "5829e1e5-64ce-4921-a3be-ff876cb3378b"
+    },
+    {
+      "uuid": "6f7df0da-a824-452f-9c72-6d9d79310c90",
+      "type": "compose",
+      "source": "7650ce7a-f3a9-4a19-99be-e5907b6d8933",
+      "target": "6395a8a7-bc96-4209-a0b7-dfad8876327f"
+    },
+    {
+      "uuid": "8143d94a-6b04-401a-831d-f4876a45af49",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "ea7e417a-4ba5-44d2-aac3-44ea2dded975",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928"
+    },
+    {
+      "uuid": "bb73663d-8483-49e2-903b-dfa14975b32c",
+      "type": "compose",
+      "source": "27e40caf-1308-4234-858e-42ce2d57cd6f",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "82ba7d5b-1d88-4dc0-bdeb-eba97c363f5f",
+      "type": "compose",
+      "source": "27e40caf-1308-4234-858e-42ce2d57cd6f",
+      "target": "9f18d7b1-181a-4bc9-bd70-349c1f964ddd"
+    },
+    {
+      "uuid": "68fee9b6-f4e5-40aa-8858-425ec908f2df",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "6b6f3c52-7374-4e7c-a870-9e02bde8db29"
+    },
+    {
+      "uuid": "e529f19f-7596-468d-8e7b-8378bed3c712",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79"
+    },
+    {
+      "uuid": "0de58557-368d-48ce-a699-897710a86f16",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "df2bb7b6-8f16-4f74-ae20-7f2624d9203f"
+    },
+    {
+      "uuid": "53b94b44-7b7a-488e-8512-9972f142d902",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "d237c4cc-7926-43f0-a272-543889bfe528"
+    },
+    {
+      "uuid": "861b9d4d-4daf-40b7-9264-2259020d73a0",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "e2c1c238-7929-496c-b2e5-75f0e572480b"
+    },
+    {
+      "uuid": "bfba290d-a86d-4997-ae72-7d7ce82bba72",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "a746c487-9fe4-47da-9436-8327c22b8b04"
+    },
+    {
+      "uuid": "8ed71401-7d9f-4d23-b7f5-e249af2e487e",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "a5877430-e6e4-4aa9-b0c9-691648dc8644"
+    },
+    {
+      "uuid": "6f48f07a-2945-4351-bbc3-106e40ba0fca",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3"
+    },
+    {
+      "uuid": "d761592f-a3ac-4fa2-89f9-e54f4cdcd99c",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "9ad0c0e1-baa2-4c99-9cb1-325df9246d7d"
+    },
+    {
+      "uuid": "c6796d31-111a-410f-82b2-6620442e8303",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "359bfac7-a516-47d9-b21d-b3d6d574e01b"
+    },
+    {
+      "uuid": "496a472b-3b54-4e99-a8c8-5e920e9afc3c",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "fee85740-666b-4c62-b940-f65f657a6036"
+    },
+    {
+      "uuid": "6b091d5f-75cd-4b95-ba82-5eecb313ade8",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "c1529f58-cf02-467b-8af5-f9670846fd20"
+    },
+    {
+      "uuid": "1e3affc3-d627-43d5-a326-c7f75d03ee52",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "fb07d41f-a649-4249-94b6-adba90b7da9e"
+    },
+    {
+      "uuid": "80c85fbb-999d-4b64-87c6-8fcfbe4e6325",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92"
+    },
+    {
+      "uuid": "5b0e765c-5590-45d0-96c0-c04c0157007b",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "22c5f5c3-b097-46d7-a77b-1c6cfeb77008"
+    },
+    {
+      "uuid": "abfb8002-afc0-486f-ad24-3750311aacc3",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "b42735e3-9863-4006-bf7f-f4f04ff293be"
+    },
+    {
+      "uuid": "ca2e0d0d-3485-40e1-be10-6f918631449d",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc"
+    },
+    {
+      "uuid": "5bf9375c-9ccd-4980-ab0e-c54050c568bb",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "181ab60b-03b4-48bd-8dab-541a909ab14b"
+    },
+    {
+      "uuid": "483c4e71-c65b-473a-9b17-89b4f875ba75",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "2c502462-cc6f-4051-ae88-b28e39346bf4"
+    },
+    {
+      "uuid": "1d9d1d7c-f4d7-4077-b0c0-bee6c2d8fd90",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "ce695edc-d1ef-4b28-bc75-f89906eccff6"
+    },
+    {
+      "uuid": "0c53ab92-1048-4ee5-a692-f09c35e5542f",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "a5598ea6-67cd-454e-b9a2-656fe223fcfc"
+    },
+    {
+      "uuid": "9cf2692b-fb32-4378-a688-a3ba37fda5a1",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "6b69871a-6de6-4b54-8570-39bbaca0793b"
+    },
+    {
+      "uuid": "8410e0d4-d143-4876-a303-5f7ca841af9a",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b"
+    },
+    {
+      "uuid": "51ab0edf-f059-4a93-8782-5f54169f3f14",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "c5b516cb-a3a5-4c99-a358-b50efada28d8"
+    },
+    {
+      "uuid": "af28e265-d81d-4f36-81fe-0b50ff0ca389",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "0067aafd-0513-4320-b94b-974cc331cd84"
+    },
+    {
+      "uuid": "76eb9b3e-26cb-4cf7-acab-f99ac973ba4d",
+      "type": "allocate",
+      "source": "6ab6ff30-5193-4db9-8ffb-dc5c49dfad79",
+      "target": "c210c637-5be0-41fd-9f1b-0ecacf0ab4ae"
+    },
+    {
+      "uuid": "49e7141e-af8a-4c68-ac53-af5320d5688a",
+      "type": "satisfy",
+      "source": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "b80b132c-67a8-4f7b-8e3f-7eed81c3b942",
+      "type": "satisfy",
+      "source": "a5877430-e6e4-4aa9-b0c9-691648dc8644",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "1c2fa71e-3479-4da0-8a64-5aad29870d00",
+      "type": "satisfy",
+      "source": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "727a7caf-63ed-413d-8485-f32d88abef5f",
+      "type": "satisfy",
+      "source": "359bfac7-a516-47d9-b21d-b3d6d574e01b",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "f2c5d88e-1d8b-45c8-ab05-3d5e5bcbfd87",
+      "type": "satisfy",
+      "source": "6b69871a-6de6-4b54-8570-39bbaca0793b",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "e92b2959-06f0-49a2-a231-dcc7c087a25b",
+      "type": "satisfy",
+      "source": "6e6d89f8-bfce-4a99-9302-d4618f8b8d6b",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "13834ef1-39cc-4ade-9731-ffe651624a51",
+      "type": "satisfy",
+      "source": "c1529f58-cf02-467b-8af5-f9670846fd20",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "0dd72183-1e9a-4f05-92c5-dd6ebbd1aa23",
+      "type": "satisfy",
+      "source": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "5edc6773-9311-4629-83e6-437d2c0d3021",
+      "type": "satisfy",
+      "source": "fb07d41f-a649-4249-94b6-adba90b7da9e",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "df14e273-fae0-4225-ae9f-1c0903e02a97",
+      "type": "satisfy",
+      "source": "2a9f81a4-8c8d-4750-ad2c-b5b7792d8f92",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "e4eb5d6b-3d00-4fd0-b6b2-d7d4a07c0229",
+      "type": "satisfy",
+      "source": "96ac6da9-70a8-4174-8d06-6ebd0f4193dc",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "d5efefcb-640b-407c-a76f-bccbda99e9dc",
+      "type": "satisfy",
+      "source": "181ab60b-03b4-48bd-8dab-541a909ab14b",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "753ccdcd-62a4-4cde-9afa-c77f13d79187",
+      "type": "verify",
+      "source": "54e3c6f1-42dc-4adc-a9aa-77219e8cd5ef",
+      "target": "7f5e4d27-9b8d-434d-b152-54752bc52806"
+    },
+    {
+      "uuid": "868955f5-ceea-4773-ad66-b7cbb0b5ca86",
+      "type": "verify",
+      "source": "1b6c4e82-8896-4b40-9dd1-ced5db8899b3",
+      "target": "6e4b098f-419c-4dce-bbfc-eccd0520bad7"
+    },
+    {
+      "uuid": "b1b823d9-b538-481d-a52e-b2efe78bdd69",
+      "type": "verify",
+      "source": "490bb5e6-541e-421a-a372-520cafa1a0d7",
+      "target": "75753089-0e60-4c4a-a3be-2aebbf03eeb4"
+    },
+    {
+      "uuid": "d5c899a8-eb81-4858-b3d5-c18a8e210a54",
+      "type": "verify",
+      "source": "5ecf17fc-6b54-42fc-9215-ea2fedfa7bd6",
+      "target": "ddd37c80-65c9-4781-922a-85c54590039d"
+    },
+    {
+      "uuid": "ea3323de-6c04-4736-93f6-f5f5b96c7c83",
+      "type": "verify",
+      "source": "8cd6fb3f-56f6-4926-915b-23c201ca7860",
+      "target": "a7cc02fc-5c12-493f-ad6a-ee9130bbfd0a"
+    },
+    {
+      "uuid": "4769bbfb-ffa9-426f-9cbf-ffe4b6de6cf5",
+      "type": "verify",
+      "source": "78a177ee-dad6-45cc-b979-d7b1cb556e76",
+      "target": "d6200b98-509e-4c19-a803-8e385d1092a5"
+    },
+    {
+      "uuid": "97896a0b-faf4-40ce-976d-faa0d47d09c7",
+      "type": "verify",
+      "source": "22b2cf82-b8a2-4c57-84f3-2557270a6026",
+      "target": "241535df-d1a0-47ac-a5f7-161fcaae5636"
+    },
+    {
+      "uuid": "eeec2342-78b6-4bc8-85db-ceffdfc14672",
+      "type": "verify",
+      "source": "2f9c522b-310a-4ebf-bef9-c0084ce0a9de",
+      "target": "a285e1bc-09fb-4d5a-8d77-7285c26fd7bf"
+    },
+    {
+      "uuid": "4bb6ca30-a9d5-4f12-8732-7508557d1bbf",
+      "type": "verify",
+      "source": "7e229efd-4df1-4647-a1b3-8143b715cb63",
+      "target": "aafe3873-a567-4d50-8b2d-7e84fdb07f32"
+    },
+    {
+      "uuid": "7d2a4227-e786-4e18-8707-6533433b5abd",
+      "type": "verify",
+      "source": "b7cc0b74-37a9-499a-a1ce-741bc9ceef48",
+      "target": "83ee7621-3bf4-4fb7-9d69-d790dadf2ac5"
+    },
+    {
+      "uuid": "da0c6973-edbd-470b-9dad-a04a1753a7aa",
+      "type": "verify",
+      "source": "25ef178c-e355-4420-9804-f371774b6f47",
+      "target": "556218f1-3122-4ec0-b8cd-f2fc830305a3"
+    },
+    {
+      "uuid": "2f55002e-e472-4a77-b54d-a5915142cbd3",
+      "type": "verify",
+      "source": "4db0c89a-56a9-40cb-bda1-7354697ecf0a",
+      "target": "06a28540-7828-4dcd-a480-f07f3291af9f"
+    },
+    {
+      "uuid": "3d967fc1-e9e6-4628-9ae2-679666011064",
+      "type": "verify",
+      "source": "794910e6-4ffb-47c7-81f3-6acb7a3e05aa",
+      "target": "56ff588e-ad59-4839-8357-ac09e190c2e6"
+    },
+    {
+      "uuid": "cb32722d-e2ec-426f-8b11-5424ade5819d",
+      "type": "verify",
+      "source": "aa849407-c0ab-4ecd-b91c-09a561d1db5f",
+      "target": "f56b4ea5-db59-4bb5-a2d0-b2b5ad6fbbb5"
+    },
+    {
+      "uuid": "e4837b47-b390-4ce1-854d-6cdc83cafeaa",
+      "type": "verify",
+      "source": "4c11016a-e04c-4595-8ac5-41473e7c3da8",
+      "target": "c9236822-55d3-47dd-a43f-20c4ba511e36"
+    },
+    {
+      "uuid": "179f8a09-9b83-4296-96ea-771193918b0d",
+      "type": "verify",
+      "source": "4705f2e2-f906-4520-91dc-78534a5f3672",
+      "target": "e0f62441-362a-4a51-822c-c62accee6d3a"
+    },
+    {
+      "uuid": "a337c116-3bbd-46c1-b0a1-4eaa80e0c6fe",
+      "type": "verify",
+      "source": "274cc6db-f97a-473d-8be7-34cd03d4b607",
+      "target": "6bf7e1a5-984e-4658-9bb5-67f4755facaf"
+    },
+    {
+      "uuid": "18abcf2d-19ac-4e61-a567-93b3c3794908",
+      "type": "verify",
+      "source": "bbbc0b80-3ae2-4b77-ad49-2c2b8b5fb352",
+      "target": "3601548b-aa06-49c6-86d8-36745202dada"
+    },
+    {
+      "uuid": "9351f14b-1bfb-4cfe-8800-146b467de18e",
+      "type": "verify",
+      "source": "5e274209-c449-4d1c-ab8e-55e5b9f597ea",
+      "target": "a6c6fb62-f265-45dc-84a7-26098409a60c"
+    },
+    {
+      "uuid": "3b44e196-154d-4e51-b9a1-a212226c08d9",
+      "type": "verify",
+      "source": "b3f08adf-5d46-4ff4-be93-f9dbcbf180f3",
+      "target": "c89fc6d4-a767-4c49-9aad-632828d6bf83"
+    },
+    {
+      "uuid": "40a45841-4424-41a7-ae6c-f406f908e07c",
+      "type": "verify",
+      "source": "b3107882-f05e-4d4c-af5b-dec52dabb441",
+      "target": "8463e339-c0da-4124-93be-c63666e89963"
+    },
+    {
+      "uuid": "4e3459e0-1205-4186-b966-b5e97863ceeb",
+      "type": "verify",
+      "source": "78a177ee-dad6-45cc-b979-d7b1cb556e76",
+      "target": "3b6ca619-de9d-41a6-9068-f5d35d5fbfe6"
+    },
+    {
+      "uuid": "f7d0d9ef-e391-43c0-84d5-b7d1e030e270",
+      "type": "verify",
+      "source": "b3f08adf-5d46-4ff4-be93-f9dbcbf180f3",
+      "target": "164cd329-55f5-4bc1-a9e1-255cc30e4c9d"
+    }
+  ],
+  "systemUuid": "27ad2791-d826-4ac6-8def-bfcc6a9e088d"
+}

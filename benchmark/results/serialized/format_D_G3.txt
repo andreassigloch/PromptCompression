@@ -1,0 +1,392 @@
+# System: UrbanMobilityVehicle
+
+## Use Cases
+UC:AccessMobilityDashboard - User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations.
+UC:EnjoyAllWeatherProtection - Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options.
+UC:IntegrateWithCityServices - User connects with urban infrastructure to enhance the overall mobility experience. The vehicle communicates with traffic systems, parking services, and public transportation networks to create a seamless urban journey.
+UC:MaintainHighwaySpeeds - Driver seamlessly transitions between city streets and highways without performance compromise. Unlike typical micro-vehicles, this system provides the confidence and capability to merge with expressway traffic safely and comfortably.
+UC:NavigateUrbanEnvironment - Driver efficiently navigates through congested city streets to reach destinations quickly and stress-free. The system provides optimal routing considering real-time traffic, construction, and events while adapting to driver preferences for scenic or efficient routes.
+UC:OptimizeEnergyUsage - User maximizes vehicle range and efficiency while reducing environmental impact. The system intelligently manages energy consumption based on driving conditions, route topography, and user preferences, extending range while minimizing ecological footprint.
+UC:ParkInLimitedSpaces - Driver easily secures parking in crowded urban environments with minimal stress and time investment. The system assists in identifying, navigating to, and maneuvering into tight parking spaces that conventional vehicles would find challenging.
+UC:TransportEverydayItems - Urban driver easily carries groceries, sports equipment, and bulky items despite the vehicle's compact size. The intelligently designed cargo space accommodates surprising volume while maintaining the vehicle's small footprint for urban maneuverability.
+UC:TravelExtendedDistance - Urban commuter confidently completes longer trips (up to 65km one-way) without range anxiety. The efficient powertrain provides reliable performance for both daily commutes and occasional longer journeys within the metropolitan region.
+
+## Actors
+AC:UrbanDriver - Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility.
+AC:MaintenancePersonnel - Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service.
+AC:Passenger - Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit.
+AC:WeatherProtectionSystem - Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort.
+AC:UrbanInfrastructure - City systems including traffic management, parking facilities, and smart city technologies. Acts as both triggering actor (sending signals) and receiving actor (receiving vehicle data) for urban integration use cases.
+AC:PowertrainSystem - Components responsible for vehicle propulsion and performance. Serves as receiving actor for highway speed and extended distance use cases, delivering appropriate power while maintaining efficiency.
+AC:EnvironmentalSystems - Vehicle components managing energy consumption and environmental impact. Serves as receiving actor for energy optimization commands while providing feedback on efficiency metrics.
+AC:CargoManagementSystem - Storage and organization features of the vehicle. Acts as receiving actor for cargo transport use cases, providing flexible configuration options to accommodate various load types and sizes.
+AC:UrbanCommuter - Regular traveler making consistent journeys between home and work or study. Acts as triggering actor for extended distance travel use cases, seeking reliable transportation for daily commutes up to 65km each way.
+
+## Function Chains
+FC:DashboardOperation - Provides interface for vehicle control and monitoring
+FC:WeatherProtection - Ensures comfort in all climate conditions
+FC:CityIntegration - Connects with urban services and infrastructure
+FC:HighwayOperation - Enables confident highway travel
+FC:UrbanNavigation - Guides driver through urban environment
+FC:EnergyOptimization - Maximizes range while minimizing environmental impact
+FC:CompactParking - Enables parking in limited urban spaces
+FC:CargoManagement - Facilitates transport of everyday items
+FC:ExtendedTravel - Supports longer commutes up to 65km
+
+## Functions
+FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.006)
+FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.006)
+FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.006)
+FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.006)
+FN:WeathrProtectOccupants - Shields from external elements (WeathrProtectOccupants.FN.006)
+FN:CityConnectServices - Interfaces with urban infrastructure (CityConnectServices.FN.006)
+FN:CityExchangeData - Shares and receives city information (CityExchangeData.FN.006)
+FN:HighwayMaintainSpeed - Sustains higher velocity for expressways (HighwayMaintainSpeed.FN.006)
+FN:HighwayManageSafety - Ensures safe operation at highway speeds (HighwayManageSafety.FN.006)
+FN:NavReceiveDestination - Processes destination input from driver (NavReceiveDestination.FN.006)
+FN:NavCalculateRoute - Determines optimal route based on traffic and preferences (NavCalculateRoute.FN.006)
+FN:NavProvideDirections - Delivers turn-by-turn guidance to driver (NavProvideDirections.FN.006)
+FN:EnergyMonitorUsage - Tracks real-time energy consumption (EnergyMonitorUsage.FN.006)
+FN:EnergyOptimizeDrive - Adjusts systems for maximum efficiency (EnergyOptimizeDrive.FN.006)
+FN:EnergyReportStatus - Provides feedback on efficiency metrics (EnergyReportStatus.FN.006)
+FN:ParkIdentifySpaces - Detects available parking spots (ParkIdentifySpaces.FN.006)
+FN:ParkAssistManeuver - Guides driver into tight parking spaces (ParkAssistManeuver.FN.006)
+FN:CargoConfigureSpace - Adjusts internal storage layout (CargoConfigureSpace.FN.006)
+FN:CargoSecureItems - Safely stores transported goods (CargoSecureItems.FN.006)
+FN:DistMonitorCapacity - Tracks remaining range accurately (DistMonitorCapacity.FN.006)
+FN:DistOptimizeRange - Maximizes distance per energy unit (DistOptimizeRange.FN.006)
+
+## Requirements
+RQ:SystemAnalysis - System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.
+
+Primary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.
+
+Key Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.
+
+Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.006)
+RQ:PerformanceRequirement - Requirement specifying performance constraints (PerformanceRequirement.RQ.004)
+RQ:ReliabilityRequirement - Requirement specifying reliability constraints (ReliabilityRequirement.RQ.004)
+RQ:SafetyRequirement - Requirement specifying safety constraints (SafetyRequirement.RQ.004)
+RQ:EfficiencyRequirement - Requirement specifying efficiency constraints (EfficiencyRequirement.RQ.004)
+RQ:UsabilityRequirement - Requirement specifying usability constraints (UsabilityRequirement.RQ.004)
+RQ:MaintainabilityRequirement - Requirement specifying maintainability constraints (MaintainabilityRequiremen.RQ.010)
+RQ:ScalabilityRequirement - Requirement specifying scalability constraints (ScalabilityRequirement.RQ.004)
+RQ:SecurityRequirement - Requirement specifying security constraints (SecurityRequirement.RQ.004)
+RQ:ComplianceRequirement - Requirement specifying compliance constraints (ComplianceRequirement.RQ.004)
+RQ:AccuracyRequirement - Requirement specifying accuracy constraints (AccuracyRequirement.RQ.004)
+RQ:PerformanceRequirement1 - Requirement specifying performance constraints (PerformanceRequirement1.RQ.004)
+RQ:ReliabilityRequirement1 - Requirement specifying reliability constraints (ReliabilityRequirement1.RQ.004)
+RQ:SafetyRequirement1 - Requirement specifying safety constraints (SafetyRequirement1.RQ.004)
+RQ:EfficiencyRequirement1 - Requirement specifying efficiency constraints (EfficiencyRequirement1.RQ.004)
+RQ:UsabilityRequirement1 - Requirement specifying usability constraints (UsabilityRequirement1.RQ.004)
+RQ:MaintainabilityRequirement1 - Requirement specifying maintainability constraints (MaintainabilityRequiremen.RQ.011)
+RQ:ScalabilityRequirement1 - Requirement specifying scalability constraints (ScalabilityRequirement1.RQ.004)
+RQ:SecurityRequirement1 - Requirement specifying security constraints (SecurityRequirement1.RQ.004)
+RQ:ComplianceRequirement1 - Requirement specifying compliance constraints (ComplianceRequirement1.RQ.004)
+RQ:AccuracyRequirement1 - Requirement specifying accuracy constraints (AccuracyRequirement1.RQ.004)
+RQ:PerformanceRequirement2 - Requirement specifying performance constraints (PerformanceRequirement2.RQ.002)
+RQ:ReliabilityRequirement2 - Requirement specifying reliability constraints (ReliabilityRequirement2.RQ.002)
+RQ:SafetyRequirement2 - Requirement specifying safety constraints (SafetyRequirement2.RQ.002)
+RQ:EfficiencyRequirement2 - Requirement specifying efficiency constraints (EfficiencyRequirement2.RQ.002)
+RQ:UsabilityRequirement2 - Requirement specifying usability constraints (UsabilityRequirement2.RQ.002)
+RQ:MaintainabilityRequirement2 - Requirement specifying maintainability constraints (MaintainabilityRequiremen.RQ.012)
+RQ:ScalabilityRequirement2 - Requirement specifying scalability constraints (ScalabilityRequirement2.RQ.002)
+RQ:SecurityRequirement2 - Requirement specifying security constraints (SecurityRequirement2.RQ.002)
+RQ:ComplianceRequirement2 - Requirement specifying compliance constraints (ComplianceRequirement2.RQ.002)
+RQ:AccuracyRequirement2 - Requirement specifying accuracy constraints (AccuracyRequirement2.RQ.002)
+RQ:PerformanceRequirement3 - Requirement specifying performance constraints (PerformanceRequirement3.RQ.002)
+RQ:ReliabilityRequirement3 - Requirement specifying reliability constraints (ReliabilityRequirement3.RQ.002)
+RQ:SafetyRequirement3 - Requirement specifying safety constraints (SafetyRequirement3.RQ.002)
+RQ:EfficiencyRequirement3 - Requirement specifying efficiency constraints (EfficiencyRequirement3.RQ.002)
+RQ:UsabilityRequirement3 - Requirement specifying usability constraints (UsabilityRequirement3.RQ.002)
+RQ:MaintainabilityRequirement3 - Requirement specifying maintainability constraints (MaintainabilityRequiremen.RQ.013)
+RQ:ScalabilityRequirement3 - Requirement specifying scalability constraints (ScalabilityRequirement3.RQ.002)
+RQ:SecurityRequirement3 - Requirement specifying security constraints (SecurityRequirement3.RQ.002)
+RQ:ComplianceRequirement3 - Requirement specifying compliance constraints (ComplianceRequirement3.RQ.002)
+RQ:AccuracyRequirement3 - Requirement specifying accuracy constraints (AccuracyRequirement3.RQ.002)
+RQ:PerformanceRequirement4 - Requirement specifying performance constraints (PerformanceRequirement4.RQ.002)
+RQ:ReliabilityRequirement4 - Requirement specifying reliability constraints (ReliabilityRequirement4.RQ.002)
+RQ:SafetyRequirement4 - Requirement specifying safety constraints (SafetyRequirement4.RQ.002)
+RQ:EfficiencyRequirement4 - Requirement specifying efficiency constraints (EfficiencyRequirement4.RQ.002)
+RQ:UsabilityRequirement4 - Requirement specifying usability constraints (UsabilityRequirement4.RQ.002)
+RQ:MaintainabilityRequirement4 - Requirement specifying maintainability constraints (MaintainabilityRequiremen.RQ.014)
+RQ:ScalabilityRequirement4 - Requirement specifying scalability constraints (ScalabilityRequirement4.RQ.002)
+RQ:SecurityRequirement4 - Requirement specifying security constraints (SecurityRequirement4.RQ.002)
+RQ:ComplianceRequirement4 - Requirement specifying compliance constraints (ComplianceRequirement4.RQ.002)
+RQ:AccuracyRequirement4 - Requirement specifying accuracy constraints (AccuracyRequirement4.RQ.002)
+
+## Tests
+TS:UnitTest - Test validating unit behavior (UnitTest.TS.004)
+TS:IntegrationTest - Test validating integration behavior (IntegrationTest.TS.004)
+TS:SystemTest - Test validating system behavior (SystemTest.TS.004)
+TS:PerformanceTest - Test validating performance behavior (PerformanceTest.TS.004)
+TS:SafetyTest - Test validating safety behavior (SafetyTest.TS.004)
+TS:RegressionTest - Test validating regression behavior (RegressionTest.TS.004)
+TS:AcceptanceTest - Test validating acceptance behavior (AcceptanceTest.TS.004)
+TS:StressTest - Test validating stress behavior (StressTest.TS.004)
+TS:UnitTest1 - Test validating unit behavior (UnitTest1.TS.004)
+TS:IntegrationTest1 - Test validating integration behavior (IntegrationTest1.TS.004)
+TS:SystemTest1 - Test validating system behavior (SystemTest1.TS.004)
+TS:PerformanceTest1 - Test validating performance behavior (PerformanceTest1.TS.004)
+TS:SafetyTest1 - Test validating safety behavior (SafetyTest1.TS.004)
+TS:RegressionTest1 - Test validating regression behavior (RegressionTest1.TS.004)
+TS:AcceptanceTest1 - Test validating acceptance behavior (AcceptanceTest1.TS.004)
+TS:StressTest1 - Test validating stress behavior (StressTest1.TS.004)
+TS:UnitTest2 - Test validating unit behavior (UnitTest2.TS.004)
+TS:IntegrationTest2 - Test validating integration behavior (IntegrationTest2.TS.004)
+TS:SystemTest2 - Test validating system behavior (SystemTest2.TS.004)
+TS:PerformanceTest2 - Test validating performance behavior (PerformanceTest2.TS.004)
+TS:SafetyTest2 - Test validating safety behavior (SafetyTest2.TS.004)
+TS:RegressionTest2 - Test validating regression behavior (RegressionTest2.TS.004)
+TS:AcceptanceTest2 - Test validating acceptance behavior (AcceptanceTest2.TS.004)
+TS:StressTest2 - Test validating stress behavior (StressTest2.TS.002)
+TS:UnitTest3 - Test validating unit behavior (UnitTest3.TS.002)
+TS:IntegrationTest3 - Test validating integration behavior (IntegrationTest3.TS.002)
+TS:SystemTest3 - Test validating system behavior (SystemTest3.TS.002)
+TS:PerformanceTest3 - Test validating performance behavior (PerformanceTest3.TS.002)
+TS:SafetyTest3 - Test validating safety behavior (SafetyTest3.TS.002)
+TS:RegressionTest3 - Test validating regression behavior (RegressionTest3.TS.002)
+TS:AcceptanceTest3 - Test validating acceptance behavior (AcceptanceTest3.TS.002)
+TS:StressTest3 - Test validating stress behavior (StressTest3.TS.002)
+TS:UnitTest4 - Test validating unit behavior (UnitTest4.TS.002)
+TS:IntegrationTest4 - Test validating integration behavior (IntegrationTest4.TS.002)
+TS:SystemTest4 - Test validating system behavior (SystemTest4.TS.002)
+TS:PerformanceTest4 - Test validating performance behavior (PerformanceTest4.TS.002)
+TS:SafetyTest4 - Test validating safety behavior (SafetyTest4.TS.002)
+TS:RegressionTest4 - Test validating regression behavior (RegressionTest4.TS.002)
+TS:AcceptanceTest4 - Test validating acceptance behavior (AcceptanceTest4.TS.002)
+TS:StressTest4 - Test validating stress behavior (StressTest4.TS.002)
+TS:UnitTest5 - Test validating unit behavior (UnitTest5.TS.002)
+TS:IntegrationTest5 - Test validating integration behavior (IntegrationTest5.TS.002)
+TS:SystemTest5 - Test validating system behavior (SystemTest5.TS.002)
+TS:PerformanceTest5 - Test validating performance behavior (PerformanceTest5.TS.002)
+TS:SafetyTest5 - Test validating safety behavior (SafetyTest5.TS.002)
+TS:RegressionTest5 - Test validating regression behavior (RegressionTest5.TS.002)
+TS:AcceptanceTest5 - Test validating acceptance behavior (AcceptanceTest5.TS.002)
+TS:StressTest5 - Test validating stress behavior (StressTest5.TS.002)
+TS:UnitTest6 - Test validating unit behavior (UnitTest6.TS.002)
+TS:IntegrationTest6 - Test validating integration behavior (IntegrationTest6.TS.002)
+TS:SystemTest6 - Test validating system behavior (SystemTest6.TS.002)
+TS:PerformanceTest6 - Test validating performance behavior (PerformanceTest6.TS.002)
+TS:SafetyTest6 - Test validating safety behavior (SafetyTest6.TS.002)
+TS:RegressionTest6 - Test validating regression behavior (RegressionTest6.TS.002)
+TS:AcceptanceTest6 - Test validating acceptance behavior (AcceptanceTest6.TS.002)
+TS:StressTest6 - Test validating stress behavior (StressTest6.TS.002)
+TS:UnitTest7 - Test validating unit behavior (UnitTest7.TS.002)
+TS:IntegrationTest7 - Test validating integration behavior (IntegrationTest7.TS.002)
+TS:SystemTest7 - Test validating system behavior (SystemTest7.TS.002)
+TS:PerformanceTest7 - Test validating performance behavior (PerformanceTest7.TS.002)
+TS:SafetyTest7 - Test validating safety behavior (SafetyTest7.TS.002)
+TS:RegressionTest7 - Test validating regression behavior (RegressionTest7.TS.002)
+TS:AcceptanceTest7 - Test validating acceptance behavior (AcceptanceTest7.TS.002)
+TS:StressTest7 - Test validating stress behavior (StressTest7.TS.002)
+TS:UnitTest8 - Test validating unit behavior (UnitTest8.TS.002)
+TS:IntegrationTest8 - Test validating integration behavior (IntegrationTest8.TS.002)
+TS:SystemTest8 - Test validating system behavior (SystemTest8.TS.002)
+TS:PerformanceTest8 - Test validating performance behavior (PerformanceTest8.TS.002)
+TS:SafetyTest8 - Test validating safety behavior (SafetyTest8.TS.002)
+TS:RegressionTest8 - Test validating regression behavior (RegressionTest8.TS.002)
+TS:AcceptanceTest8 - Test validating acceptance behavior (AcceptanceTest8.TS.002)
+TS:StressTest8 - Test validating stress behavior (StressTest8.TS.002)
+TS:UnitTest9 - Test validating unit behavior (UnitTest9.TS.002)
+TS:IntegrationTest9 - Test validating integration behavior (IntegrationTest9.TS.002)
+TS:SystemTest9 - Test validating system behavior (SystemTest9.TS.002)
+TS:PerformanceTest9 - Test validating performance behavior (PerformanceTest9.TS.002)
+TS:SafetyTest9 - Test validating safety behavior (SafetyTest9.TS.002)
+TS:RegressionTest9 - Test validating regression behavior (RegressionTest9.TS.002)
+
+## Modules
+MD:NavigationModule - Module responsible for navigation functionality (NavigationModule.MD.004)
+MD:EnergyModule - Module responsible for energy functionality (EnergyModule.MD.004)
+MD:SafetyModule - Module responsible for safety functionality (SafetyModule.MD.004)
+MD:ComfortModule - Module responsible for comfort functionality (ComfortModule.MD.004)
+MD:ConnectivityModule - Module responsible for connectivity functionality (ConnectivityModule.MD.004)
+MD:DiagnosticsModule - Module responsible for diagnostics functionality (DiagnosticsModule.MD.002)
+MD:StorageModule - Module responsible for storage functionality (StorageModule.MD.002)
+MD:ClimateModule - Module responsible for climate functionality (ClimateModule.MD.002)
+MD:PowertrainModule - Module responsible for powertrain functionality (PowertrainModule.MD.002)
+MD:SensorModule - Module responsible for sensor functionality (SensorModule.MD.002)
+MD:ActuatorModule - Module responsible for actuator functionality (ActuatorModule.MD.002)
+MD:ControlModule - Module responsible for control functionality (ControlModule.MD.002)
+MD:NavigationModule1 - Module responsible for navigation1 functionality (NavigationModule1.MD.002)
+MD:EnergyModule1 - Module responsible for energy1 functionality (EnergyModule1.MD.002)
+MD:SafetyModule1 - Module responsible for safety1 functionality (SafetyModule1.MD.002)
+
+## Schemas
+SC:UserCredentials {username:str, password:str, token:str?}
+SC:SessionData {session_id:str, user_id:int, expires:datetime}
+SC:VehicleState {speed:float, position:gps, battery_level:float}
+SC:NavigationRoute {waypoints:list[gps], distance:float, duration:int}
+SC:EnergyMetrics {consumption:float, efficiency:float, range:float}
+SC:SensorReadings {timestamp:datetime, sensor_id:str, value:float}
+SC:ControlCommands {command_type:enum, parameters:dict, priority:int}
+
+## Relationships
+
+### Satisfy
+FN:DashDisplayInfo → RQ:SystemAnalysis
+SY:UrbanMobilityVehicle → RQ:SystemAnalysis
+FN:NavReceiveDestination → RQ:SystemAnalysis
+FN:ParkAssistManeuver → RQ:SystemAnalysis
+FN:EnergyOptimizeDrive → RQ:SystemAnalysis
+FN:CargoSecureItems → RQ:SystemAnalysis
+FN:WeathrProtectOccupants → RQ:SystemAnalysis
+FN:HighwayManageSafety → RQ:SystemAnalysis
+FN:DistMonitorCapacity → RQ:SystemAnalysis
+FN:CityExchangeData → RQ:SystemAnalysis
+FN:DashReceiveInput → RQ:SystemAnalysis
+FN:EnergyMonitorUsage → RQ:SystemAnalysis
+FN:DashAlertMaintenance → RQ:SystemAnalysis
+FN:DistOptimizeRange → RQ:SystemAnalysis
+FN:ParkIdentifySpaces → RQ:SystemAnalysis
+FN:CityConnectServices → RQ:SystemAnalysis
+FN:NavCalculateRoute → RQ:SystemAnalysis
+FN:WeathrRegulateClimate → RQ:SystemAnalysis
+FN:CargoConfigureSpace → RQ:SystemAnalysis
+FN:NavProvideDirections → RQ:SystemAnalysis
+FN:EnergyReportStatus → RQ:SystemAnalysis
+FN:HighwayMaintainSpeed → RQ:SystemAnalysis
+
+### Verify
+RQ:ReliabilityRequirement1 → TS:UnitTest
+RQ:SafetyRequirement4 → TS:IntegrationTest
+RQ:SafetyRequirement3 → TS:SystemTest
+RQ:ScalabilityRequirement2 → TS:PerformanceTest
+RQ:PerformanceRequirement4 → TS:SafetyTest
+RQ:ComplianceRequirement → TS:RegressionTest
+RQ:EfficiencyRequirement3 → TS:AcceptanceTest
+RQ:SecurityRequirement3 → TS:StressTest
+RQ:MaintainabilityRequirement → TS:UnitTest1
+RQ:UsabilityRequirement4 → TS:IntegrationTest1
+RQ:EfficiencyRequirement → TS:SystemTest1
+RQ:SafetyRequirement2 → TS:PerformanceTest1
+RQ:ComplianceRequirement3 → TS:SafetyTest1
+RQ:ScalabilityRequirement4 → TS:RegressionTest1
+RQ:ReliabilityRequirement3 → TS:AcceptanceTest1
+RQ:SafetyRequirement1 → TS:StressTest1
+RQ:ReliabilityRequirement2 → TS:UnitTest2
+RQ:ComplianceRequirement2 → TS:IntegrationTest2
+RQ:AccuracyRequirement3 → TS:SystemTest2
+RQ:SecurityRequirement2 → TS:PerformanceTest2
+RQ:EfficiencyRequirement1 → TS:SafetyTest2
+RQ:SecurityRequirement1 → TS:RegressionTest2
+RQ:UsabilityRequirement1 → TS:AcceptanceTest2
+RQ:UsabilityRequirement2 → TS:StressTest2
+RQ:SystemAnalysis → TS:UnitTest3
+RQ:AccuracyRequirement2 → TS:IntegrationTest3
+RQ:ScalabilityRequirement → TS:SystemTest3
+RQ:AccuracyRequirement → TS:PerformanceTest3
+RQ:UsabilityRequirement3 → TS:SafetyTest3
+RQ:SafetyRequirement → TS:RegressionTest3
+RQ:ReliabilityRequirement4 → TS:AcceptanceTest3
+RQ:EfficiencyRequirement4 → TS:StressTest3
+RQ:MaintainabilityRequirement4 → TS:UnitTest4
+RQ:PerformanceRequirement → TS:IntegrationTest4
+RQ:MaintainabilityRequirement3 → TS:SystemTest4
+RQ:MaintainabilityRequirement1 → TS:PerformanceTest4
+RQ:AccuracyRequirement4 → TS:SafetyTest4
+RQ:PerformanceRequirement1 → TS:RegressionTest4
+RQ:EfficiencyRequirement2 → TS:AcceptanceTest4
+RQ:MaintainabilityRequirement2 → TS:StressTest4
+RQ:ComplianceRequirement1 → TS:UnitTest5
+RQ:PerformanceRequirement3 → TS:IntegrationTest5
+RQ:SecurityRequirement4 → TS:SystemTest5
+RQ:PerformanceRequirement2 → TS:PerformanceTest5
+RQ:AccuracyRequirement1 → TS:SafetyTest5
+RQ:ScalabilityRequirement3 → TS:RegressionTest5
+RQ:UsabilityRequirement → TS:AcceptanceTest5
+RQ:SecurityRequirement → TS:StressTest5
+RQ:ComplianceRequirement4 → TS:UnitTest6
+RQ:ScalabilityRequirement1 → TS:IntegrationTest6
+RQ:ReliabilityRequirement → TS:SystemTest6
+RQ:SystemAnalysis → TS:PerformanceTest6
+RQ:PerformanceRequirement → TS:SafetyTest6
+RQ:ReliabilityRequirement → TS:RegressionTest6
+RQ:SafetyRequirement → TS:AcceptanceTest6
+RQ:EfficiencyRequirement → TS:StressTest6
+RQ:UsabilityRequirement → TS:UnitTest7
+RQ:MaintainabilityRequirement → TS:IntegrationTest7
+RQ:ScalabilityRequirement → TS:SystemTest7
+RQ:SecurityRequirement → TS:PerformanceTest7
+RQ:ComplianceRequirement → TS:SafetyTest7
+RQ:AccuracyRequirement → TS:RegressionTest7
+RQ:PerformanceRequirement1 → TS:AcceptanceTest7
+RQ:ReliabilityRequirement1 → TS:StressTest7
+RQ:SafetyRequirement1 → TS:UnitTest8
+RQ:EfficiencyRequirement1 → TS:IntegrationTest8
+RQ:UsabilityRequirement1 → TS:SystemTest8
+RQ:MaintainabilityRequirement1 → TS:PerformanceTest8
+RQ:ScalabilityRequirement1 → TS:SafetyTest8
+RQ:SecurityRequirement1 → TS:RegressionTest8
+RQ:ComplianceRequirement1 → TS:AcceptanceTest8
+RQ:AccuracyRequirement1 → TS:StressTest8
+RQ:PerformanceRequirement2 → TS:UnitTest9
+RQ:ReliabilityRequirement2 → TS:IntegrationTest9
+RQ:SafetyRequirement2 → TS:SystemTest9
+RQ:EfficiencyRequirement2 → TS:PerformanceTest9
+RQ:UsabilityRequirement2 → TS:SafetyTest9
+RQ:MaintainabilityRequirement2 → TS:RegressionTest9
+
+### Allocate
+MD:StorageModule → FN:DashReceiveInput
+MD:StorageModule → FN:EnergyMonitorUsage
+MD:StorageModule → FN:DashAlertMaintenance
+MD:StorageModule → FN:CargoSecureItems
+MD:StorageModule → FN:DistOptimizeRange
+MD:StorageModule → FN:DistMonitorCapacity
+MD:StorageModule → FN:NavCalculateRoute
+MD:StorageModule → FN:CargoConfigureSpace
+MD:StorageModule → FN:NavProvideDirections
+MD:StorageModule → FN:WeathrProtectOccupants
+MD:StorageModule → FN:HighwayManageSafety
+MD:StorageModule → FN:EnergyReportStatus
+MD:StorageModule → FN:HighwayMaintainSpeed
+MD:StorageModule → FN:EnergyOptimizeDrive
+MD:StorageModule → FN:CityExchangeData
+MD:StorageModule → FN:ParkAssistManeuver
+MD:StorageModule → FN:ParkIdentifySpaces
+MD:StorageModule → FN:CityConnectServices
+MD:StorageModule → FN:WeathrRegulateClimate
+MD:StorageModule → FN:DashDisplayInfo
+MD:StorageModule → FN:NavReceiveDestination
+
+### Flow Chains
+AC:UrbanDriver → FN:NavReceiveDestination (Destination input)
+AC:UrbanDriver → FN:EnergyMonitorUsage (Driving behavior)
+AC:UrbanDriver → FN:CargoConfigureSpace (Storage request)
+AC:UrbanDriver → FN:WeathrRegulateClimate (Comfort settings)
+AC:UrbanDriver → FN:HighwayMaintainSpeed (Speed request)
+AC:UrbanDriver → FN:DashReceiveInput (User commands)
+AC:UrbanDriver → FN:CityConnectServices (Service request)
+AC:UrbanInfrastructure → FN:NavCalculateRoute (Traffic data)
+AC:UrbanInfrastructure → FN:ParkIdentifySpaces (Parking data)
+AC:UrbanInfrastructure → FN:CityExchangeData (Urban data)
+AC:EnvironmentalSystems → FN:EnergyReportStatus (System status)
+AC:EnvironmentalSystems → FN:DistMonitorCapacity (Energy data)
+AC:UrbanCommuter → FN:DistOptimizeRange (Commute request)
+AC:WeatherProtectionSystem → FN:WeathrProtectOccupants (System status)
+AC:CargoManagementSystem → FN:CargoSecureItems (Cargo status)
+AC:PowertrainSystem → AC:UrbanCommuter (Range assurance)
+AC:PowertrainSystem → FN:HighwayManageSafety (Speed data)
+FN:NavReceiveDestination → FN:NavCalculateRoute (Location data)
+FN:NavCalculateRoute → FN:NavProvideDirections (Route plan)
+FN:NavProvideDirections → AC:Passenger (Navigation guidance)
+FN:ParkIdentifySpaces → FN:ParkAssistManeuver (Space location)
+FN:ParkAssistManeuver → AC:UrbanDriver (Parking guidance)
+FN:EnergyMonitorUsage → FN:EnergyOptimizeDrive (Usage metrics)
+FN:EnergyOptimizeDrive → AC:EnvironmentalSystems (Efficiency commands)
+FN:EnergyReportStatus → AC:UrbanDriver (Efficiency report)
+FN:CargoConfigureSpace → AC:CargoManagementSystem (Layout command)
+FN:CargoSecureItems → AC:UrbanDriver (Secured confirmation)
+FN:WeathrRegulateClimate → AC:WeatherProtectionSystem (Climate commands)
+FN:WeathrProtectOccupants → AC:Passenger (Comfort environment)
+FN:HighwayMaintainSpeed → AC:PowertrainSystem (Power command)
+FN:HighwayManageSafety → AC:UrbanDriver (Safety status)
+FN:DistOptimizeRange → AC:EnvironmentalSystems (Efficiency mode)
+FN:DistMonitorCapacity → AC:PowertrainSystem (Range parameters)
+FN:DashDisplayInfo → AC:UrbanDriver (Vehicle info)
+FN:DashDisplayInfo → FN:DashAlertMaintenance (System status)
+FN:DashReceiveInput → FN:DashDisplayInfo (Display request)
+FN:DashAlertMaintenance → AC:MaintenancePersonnel (Service alert)
+FN:CityConnectServices → AC:UrbanInfrastructure (Access request)
+FN:CityExchangeData → AC:UrbanDriver (Service info)

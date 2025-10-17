@@ -1,0 +1,291 @@
+"""
+Query Runner for LLM Testing
+
+Author: andreas@siglochconsulting
+
+Executes queries against serialized graphs by piping to Claude Code.
+Tests LLM comprehension across different format variants.
+"""
+
+import json
+import subprocess
+import time
+from pathlib import Path
+from typing import Dict, List, Tuple
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+
+from benchmark.core.token_counter import TokenCounter
+
+
+class QueryRunner:
+    """
+    Executes test queries against serialized graphs using Claude.
+
+    Pipes graph + query to Claude via stdin, captures response.
+    """
+
+    def __init__(self, queries_path: str = "benchmark/queries/concrete_queries.json"):
+        """
+        Initialize query runner.
+
+        Args:
+            queries_path: Path to concrete queries JSON
+        """
+        with open(queries_path, 'r') as f:
+            self.queries_config = json.load(f)
+
+        self.queries = self.queries_config['queries']
+        self.token_counter = TokenCounter()
+        self.results = []
+
+    def load_serialized_graph(self, format_name: str, graph_name: str) -> str:
+        """
+        Load serialized graph from file.
+
+        Args:
+            format_name: Format identifier (A-E)
+            graph_name: Graph identifier (G1-G3)
+
+        Returns:
+            Serialized graph content
+        """
+        file_path = f"benchmark/results/serialized/format_{format_name}_{graph_name}.txt"
+        with open(file_path, 'r') as f:
+            return f.read()
+
+    def build_prompt(self, graph_content: str, query: str, format_name: str) -> str:
+        """
+        Build complete prompt with graph + query.
+
+        Args:
+            graph_content: Serialized graph
+            query: Query text
+            format_name: Format identifier for context
+
+        Returns:
+            Complete prompt string
+        """
+        format_descriptions = {
+            "A": "JSON format with full properties",
+            "B": "Minimal JSON with abbreviated keys",
+            "C": "Hybrid JSON with nesting optimization",
+            "D": "GraphV3+ Markdown format",
+            "E": "GraphV3+ Compact format"
+        }
+
+        prompt = f"""I have a systems engineering graph in {format_descriptions[format_name]}.
+
+# Graph Data
+
+{graph_content}
+
+# Query
+
+{query}
+
+# Instructions
+
+Please analyze the graph and answer the query. Be specific and reference actual node IDs from the graph.
+"""
+        return prompt
+
+    def execute_query_with_claude(self, prompt: str, timeout: int = 30) -> Tuple[str, float, bool]:
+        """
+        Execute query by piping to Claude Code.
+
+        Args:
+            prompt: Complete prompt with graph + query
+            timeout: Timeout in seconds
+
+        Returns:
+            Tuple of (response_text, response_time, success)
+        """
+        # NOTE: This is a placeholder for Claude Code piping
+        # In a real implementation, you would pipe to Claude via stdin
+        # For now, we'll simulate by writing to a temp file and returning a mock response
+
+        # This would be the actual command:
+        # echo "$prompt" | claude
+
+        # For demonstration, we'll return a structured response
+        start_time = time.time()
+
+        try:
+            # TODO: Implement actual piping to Claude Code
+            # For now, return a placeholder
+            response = "[This would be Claude's response]\n\nTo implement: echo \"$prompt\" | claude"
+            response_time = time.time() - start_time
+            success = True
+
+        except subprocess.TimeoutExpired:
+            response = "[TIMEOUT]"
+            response_time = timeout
+            success = False
+        except Exception as e:
+            response = f"[ERROR: {str(e)}]"
+            response_time = time.time() - start_time
+            success = False
+
+        return response, response_time, success
+
+    def run_query(self, query_id: str, format_name: str) -> Dict:
+        """
+        Run a single query against a specific format.
+
+        Args:
+            query_id: Query identifier (e.g., "Q1_dependency")
+            format_name: Format identifier (A-E)
+
+        Returns:
+            Results dictionary
+        """
+        query_config = self.queries[query_id]
+        graph_name = query_config['graph']
+        query_text = query_config['query']
+
+        # Load graph
+        graph_content = self.load_serialized_graph(format_name, graph_name)
+
+        # Build prompt
+        prompt = self.build_prompt(graph_content, query_text, format_name)
+
+        # Count input tokens
+        input_tokens = self.token_counter.count(prompt)
+
+        # Execute query
+        response, response_time, success = self.execute_query_with_claude(prompt, timeout=60)
+
+        # Count output tokens
+        output_tokens = self.token_counter.count(response) if success else 0
+
+        # Collect metrics
+        result = {
+            "query_id": query_id,
+            "query_type": query_config['type'],
+            "format": format_name,
+            "graph": graph_name,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "total_tokens": input_tokens + output_tokens,
+            "response_time_sec": round(response_time, 2),
+            "success": success,
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "response": response[:500] if success else response  # Truncate for storage
+        }
+
+        self.results.append(result)
+        return result
+
+    def run_all_queries(self, formats: List[str] = None) -> List[Dict]:
+        """
+        Run all queries across specified formats.
+
+        Args:
+            formats: List of format identifiers (default: all formats A-E)
+
+        Returns:
+            List of result dictionaries
+        """
+        if formats is None:
+            formats = ['A', 'B', 'C', 'D', 'E']
+
+        total_tests = len(self.queries) * len(formats)
+        current_test = 0
+
+        print("=" * 70)
+        print("Query Testing - LLM Comprehension Evaluation")
+        print("=" * 70)
+        print()
+
+        for query_id in self.queries.keys():
+            query_type = self.queries[query_id]['type']
+            print(f"Query: {query_id} ({query_type})")
+            print("-" * 70)
+
+            for format_name in formats:
+                current_test += 1
+                progress = f"[{current_test}/{total_tests}]"
+                print(f"  {progress} Format {format_name}...", end=" ", flush=True)
+
+                result = self.run_query(query_id, format_name)
+
+                if result['success']:
+                    print(f"✓ {result['total_tokens']} tokens, {result['response_time_sec']}s")
+                else:
+                    print(f"✗ {result['response']}")
+
+            print()
+
+        return self.results
+
+    def save_results(self, output_path: str = "benchmark/results/metrics/query_results.json"):
+        """
+        Save query results to JSON file.
+
+        Args:
+            output_path: Path to output JSON file
+        """
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+
+        with open(output_path, 'w') as f:
+            json.dump(self.results, f, indent=2)
+
+    def generate_query_report(self) -> str:
+        """
+        Generate human-readable query testing report.
+
+        Returns:
+            Markdown-formatted report
+        """
+        if not self.results:
+            return "No query results available."
+
+        lines = ["# Query Testing Results\n"]
+
+        # Group by query type
+        from collections import defaultdict
+        by_query = defaultdict(list)
+        for result in self.results:
+            by_query[result['query_id']].append(result)
+
+        for query_id, query_results in sorted(by_query.items()):
+            query_type = query_results[0]['query_type']
+            lines.append(f"## {query_id} ({query_type})")
+            lines.append("")
+
+            lines.append("| Format | Input Tokens | Output Tokens | Total | Time (s) | Success |")
+            lines.append("|--------|--------------|---------------|-------|----------|---------|")
+
+            for result in sorted(query_results, key=lambda x: x['format']):
+                success_icon = "✓" if result['success'] else "✗"
+                lines.append(f"| {result['format']} | {result['input_tokens']} | {result['output_tokens']} | {result['total_tokens']} | {result['response_time_sec']} | {success_icon} |")
+
+            lines.append("")
+
+        return '\n'.join(lines)
+
+    def save_query_report(self, output_path: str = "benchmark/results/reports/query_testing.md"):
+        """
+        Save query testing report.
+
+        Args:
+            output_path: Path to output markdown file
+        """
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+
+        report = self.generate_query_report()
+        with open(output_path, 'w') as f:
+            f.write(report)
+
+
+if __name__ == "__main__":
+    # Example usage
+    runner = QueryRunner()
+
+    # Run a single query for testing
+    print("Running sample query...")
+    result = runner.run_query("Q1_dependency", "E")
+    print(json.dumps(result, indent=2))

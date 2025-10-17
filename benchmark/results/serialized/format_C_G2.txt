@@ -1,0 +1,1054 @@
+{
+  "nodes": [
+    {
+      "i": "UrbanMobilityVehicle.SY.004",
+      "d": "A vehicle system designed specifically for efficient, sustainable urban transportation, addressing the unique challenges of city environments while prioritizing user experience, environmental impact, and integration with urban infrastructure."
+    },
+    {
+      "i": "AccessMobilityDashboard.UC.004",
+      "d": "User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations."
+    },
+    {
+      "i": "UrbanDriver.AC.004",
+      "d": "Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility."
+    },
+    {
+      "i": "MaintenancePersonnel.AC.004",
+      "d": "Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service."
+    },
+    {
+      "i": "DashboardOperation.FC.004",
+      "d": "Provides interface for vehicle control and monitoring"
+    },
+    {
+      "i": "DashReceiveInput.FN.004",
+      "d": "Processes user interface commands"
+    },
+    {
+      "i": "DashDisplayInfo.FN.004",
+      "d": "Presents critical vehicle information"
+    },
+    {
+      "i": "SystemAnalysis.RQ.004",
+      "d": "System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.\n\nPrimary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.\n\nKey Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.\n\nCritical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization."
+    },
+    {
+      "i": "DashAlertMaintenance.FN.004",
+      "d": "Notifies of service requirements"
+    },
+    {
+      "i": "EnjoyAllWeatherProtection.UC.004",
+      "d": "Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options."
+    },
+    {
+      "i": "Passenger.AC.004",
+      "d": "Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit."
+    },
+    {
+      "i": "WeatherProtectionSystem.AC.004",
+      "d": "Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort."
+    },
+    {
+      "i": "WeatherProtection.FC.004",
+      "d": "Ensures comfort in all climate conditions"
+    },
+    {
+      "i": "WeathrRegulateClimate.FN.004",
+      "d": "Maintains comfortable interior environment"
+    },
+    {
+      "i": "WeathrProtectOccupants.FN.004",
+      "d": "Shields from external elements"
+    },
+    {
+      "i": "IntegrateWithCityServices.UC.004",
+      "d": "User connects with urban infrastructure to enhance the overall mobility experience. The vehicle communicates with traffic systems, parking services, and public transportation networks to create a seamless urban journey."
+    },
+    {
+      "i": "UrbanInfrastructure.AC.004",
+      "d": "City systems including traffic management, parking facilities, and smart city technologies. Acts as both triggering actor (sending signals) and receiving actor (receiving vehicle data) for urban integration use cases."
+    },
+    {
+      "i": "CityIntegration.FC.004",
+      "d": "Connects with urban services and infrastructure"
+    },
+    {
+      "i": "CityConnectServices.FN.004",
+      "d": "Interfaces with urban infrastructure"
+    },
+    {
+      "i": "CityExchangeData.FN.004",
+      "d": "Shares and receives city information"
+    },
+    {
+      "i": "MaintainHighwaySpeeds.UC.004",
+      "d": "Driver seamlessly transitions between city streets and highways without performance compromise. Unlike typical micro-vehicles, this system provides the confidence and capability to merge with expressway traffic safely and comfortably."
+    },
+    {
+      "i": "PowertrainSystem.AC.004",
+      "d": "Components responsible for vehicle propulsion and performance. Serves as receiving actor for highway speed and extended distance use cases, delivering appropriate power while maintaining efficiency."
+    },
+    {
+      "i": "HighwayOperation.FC.004",
+      "d": "Enables confident highway travel"
+    },
+    {
+      "i": "HighwayMaintainSpeed.FN.004",
+      "d": "Sustains higher velocity for expressways"
+    },
+    {
+      "i": "HighwayManageSafety.FN.004",
+      "d": "Ensures safe operation at highway speeds"
+    },
+    {
+      "i": "NavigateUrbanEnvironment.UC.004",
+      "d": "Driver efficiently navigates through congested city streets to reach destinations quickly and stress-free. The system provides optimal routing considering real-time traffic, construction, and events while adapting to driver preferences for scenic or efficient routes."
+    },
+    {
+      "i": "UrbanNavigation.FC.004",
+      "d": "Guides driver through urban environment"
+    },
+    {
+      "i": "NavReceiveDestination.FN.004",
+      "d": "Processes destination input from driver"
+    },
+    {
+      "i": "NavCalculateRoute.FN.004",
+      "d": "Determines optimal route based on traffic and preferences"
+    },
+    {
+      "i": "NavProvideDirections.FN.004",
+      "d": "Delivers turn-by-turn guidance to driver"
+    },
+    {
+      "i": "OptimizeEnergyUsage.UC.004",
+      "d": "User maximizes vehicle range and efficiency while reducing environmental impact. The system intelligently manages energy consumption based on driving conditions, route topography, and user preferences, extending range while minimizing ecological footprint."
+    },
+    {
+      "i": "EnvironmentalSystems.AC.004",
+      "d": "Vehicle components managing energy consumption and environmental impact. Serves as receiving actor for energy optimization commands while providing feedback on efficiency metrics."
+    },
+    {
+      "i": "EnergyOptimization.FC.004",
+      "d": "Maximizes range while minimizing environmental impact"
+    },
+    {
+      "i": "EnergyMonitorUsage.FN.004",
+      "d": "Tracks real-time energy consumption"
+    },
+    {
+      "i": "EnergyOptimizeDrive.FN.004",
+      "d": "Adjusts systems for maximum efficiency"
+    },
+    {
+      "i": "EnergyReportStatus.FN.004",
+      "d": "Provides feedback on efficiency metrics"
+    },
+    {
+      "i": "ParkInLimitedSpaces.UC.004",
+      "d": "Driver easily secures parking in crowded urban environments with minimal stress and time investment. The system assists in identifying, navigating to, and maneuvering into tight parking spaces that conventional vehicles would find challenging."
+    },
+    {
+      "i": "CompactParking.FC.004",
+      "d": "Enables parking in limited urban spaces"
+    },
+    {
+      "i": "ParkIdentifySpaces.FN.004",
+      "d": "Detects available parking spots"
+    },
+    {
+      "i": "ParkAssistManeuver.FN.004",
+      "d": "Guides driver into tight parking spaces"
+    },
+    {
+      "i": "TransportEverydayItems.UC.004",
+      "d": "Urban driver easily carries groceries, sports equipment, and bulky items despite the vehicle's compact size. The intelligently designed cargo space accommodates surprising volume while maintaining the vehicle's small footprint for urban maneuverability."
+    },
+    {
+      "i": "CargoManagementSystem.AC.004",
+      "d": "Storage and organization features of the vehicle. Acts as receiving actor for cargo transport use cases, providing flexible configuration options to accommodate various load types and sizes."
+    },
+    {
+      "i": "CargoManagement.FC.004",
+      "d": "Facilitates transport of everyday items"
+    },
+    {
+      "i": "CargoConfigureSpace.FN.004",
+      "d": "Adjusts internal storage layout"
+    },
+    {
+      "i": "CargoSecureItems.FN.004",
+      "d": "Safely stores transported goods"
+    },
+    {
+      "i": "TravelExtendedDistance.UC.004",
+      "d": "Urban commuter confidently completes longer trips (up to 65km one-way) without range anxiety. The efficient powertrain provides reliable performance for both daily commutes and occasional longer journeys within the metropolitan region."
+    },
+    {
+      "i": "UrbanCommuter.AC.004",
+      "d": "Regular traveler making consistent journeys between home and work or study. Acts as triggering actor for extended distance travel use cases, seeking reliable transportation for daily commutes up to 65km each way."
+    },
+    {
+      "i": "ExtendedTravel.FC.004",
+      "d": "Supports longer commutes up to 65km"
+    },
+    {
+      "i": "DistMonitorCapacity.FN.004",
+      "d": "Tracks remaining range accurately"
+    },
+    {
+      "i": "DistOptimizeRange.FN.004",
+      "d": "Maximizes distance per energy unit"
+    },
+    {
+      "i": "NavigationModule.MD.002",
+      "d": "Module responsible for navigation functionality"
+    },
+    {
+      "i": "EnergyModule.MD.002",
+      "d": "Module responsible for energy functionality"
+    },
+    {
+      "i": "SafetyModule.MD.002",
+      "d": "Module responsible for safety functionality"
+    },
+    {
+      "i": "ComfortModule.MD.002",
+      "d": "Module responsible for comfort functionality"
+    },
+    {
+      "i": "ConnectivityModule.MD.002",
+      "d": "Module responsible for connectivity functionality"
+    },
+    {
+      "i": "PerformanceRequirement.RQ.002",
+      "d": "Requirement specifying performance constraints"
+    },
+    {
+      "i": "ReliabilityRequirement.RQ.002",
+      "d": "Requirement specifying reliability constraints"
+    },
+    {
+      "i": "SafetyRequirement.RQ.002",
+      "d": "Requirement specifying safety constraints"
+    },
+    {
+      "i": "EfficiencyRequirement.RQ.002",
+      "d": "Requirement specifying efficiency constraints"
+    },
+    {
+      "i": "UsabilityRequirement.RQ.002",
+      "d": "Requirement specifying usability constraints"
+    },
+    {
+      "i": "MaintainabilityRequiremen.RQ.003",
+      "d": "Requirement specifying maintainability constraints"
+    },
+    {
+      "i": "ScalabilityRequirement.RQ.002",
+      "d": "Requirement specifying scalability constraints"
+    },
+    {
+      "i": "SecurityRequirement.RQ.002",
+      "d": "Requirement specifying security constraints"
+    },
+    {
+      "i": "ComplianceRequirement.RQ.002",
+      "d": "Requirement specifying compliance constraints"
+    },
+    {
+      "i": "AccuracyRequirement.RQ.002",
+      "d": "Requirement specifying accuracy constraints"
+    },
+    {
+      "i": "PerformanceRequirement1.RQ.002",
+      "d": "Requirement specifying performance constraints"
+    },
+    {
+      "i": "ReliabilityRequirement1.RQ.002",
+      "d": "Requirement specifying reliability constraints"
+    },
+    {
+      "i": "SafetyRequirement1.RQ.002",
+      "d": "Requirement specifying safety constraints"
+    },
+    {
+      "i": "EfficiencyRequirement1.RQ.002",
+      "d": "Requirement specifying efficiency constraints"
+    },
+    {
+      "i": "UsabilityRequirement1.RQ.002",
+      "d": "Requirement specifying usability constraints"
+    },
+    {
+      "i": "MaintainabilityRequiremen.RQ.004",
+      "d": "Requirement specifying maintainability constraints"
+    },
+    {
+      "i": "ScalabilityRequirement1.RQ.002",
+      "d": "Requirement specifying scalability constraints"
+    },
+    {
+      "i": "SecurityRequirement1.RQ.002",
+      "d": "Requirement specifying security constraints"
+    },
+    {
+      "i": "ComplianceRequirement1.RQ.002",
+      "d": "Requirement specifying compliance constraints"
+    },
+    {
+      "i": "AccuracyRequirement1.RQ.002",
+      "d": "Requirement specifying accuracy constraints"
+    },
+    {
+      "i": "UnitTest.TS.002",
+      "d": "Test validating unit behavior"
+    },
+    {
+      "i": "IntegrationTest.TS.002",
+      "d": "Test validating integration behavior"
+    },
+    {
+      "i": "SystemTest.TS.002",
+      "d": "Test validating system behavior"
+    },
+    {
+      "i": "PerformanceTest.TS.002",
+      "d": "Test validating performance behavior"
+    },
+    {
+      "i": "SafetyTest.TS.002",
+      "d": "Test validating safety behavior"
+    },
+    {
+      "i": "RegressionTest.TS.002",
+      "d": "Test validating regression behavior"
+    },
+    {
+      "i": "AcceptanceTest.TS.002",
+      "d": "Test validating acceptance behavior"
+    },
+    {
+      "i": "StressTest.TS.002",
+      "d": "Test validating stress behavior"
+    },
+    {
+      "i": "UnitTest1.TS.002",
+      "d": "Test validating unit behavior"
+    },
+    {
+      "i": "IntegrationTest1.TS.002",
+      "d": "Test validating integration behavior"
+    },
+    {
+      "i": "SystemTest1.TS.002",
+      "d": "Test validating system behavior"
+    },
+    {
+      "i": "PerformanceTest1.TS.002",
+      "d": "Test validating performance behavior"
+    },
+    {
+      "i": "SafetyTest1.TS.002",
+      "d": "Test validating safety behavior"
+    },
+    {
+      "i": "RegressionTest1.TS.002",
+      "d": "Test validating regression behavior"
+    },
+    {
+      "i": "AcceptanceTest1.TS.002",
+      "d": "Test validating acceptance behavior"
+    },
+    {
+      "i": "StressTest1.TS.002",
+      "d": "Test validating stress behavior"
+    },
+    {
+      "i": "UnitTest2.TS.002",
+      "d": "Test validating unit behavior"
+    },
+    {
+      "i": "IntegrationTest2.TS.002",
+      "d": "Test validating integration behavior"
+    },
+    {
+      "i": "SystemTest2.TS.002",
+      "d": "Test validating system behavior"
+    },
+    {
+      "i": "PerformanceTest2.TS.002",
+      "d": "Test validating performance behavior"
+    },
+    {
+      "i": "SafetyTest2.TS.002",
+      "d": "Test validating safety behavior"
+    },
+    {
+      "i": "RegressionTest2.TS.002",
+      "d": "Test validating regression behavior"
+    },
+    {
+      "i": "AcceptanceTest2.TS.002",
+      "d": "Test validating acceptance behavior"
+    },
+    {
+      "i": "UserCredentials.SC.002",
+      "d": "Data structure definition for UserCredentials",
+      "s": "username:str|password:str|token:str?"
+    },
+    {
+      "i": "SessionData.SC.002",
+      "d": "Data structure definition for SessionData",
+      "s": "session_id:str|user_id:int|expires:datetime"
+    }
+  ],
+  "nesting": {
+    "UrbanMobilityVehicle.SY.004": {
+      "cp": [
+        "AccessMobilityDashboard.UC.004",
+        "EnjoyAllWeatherProtection.UC.004",
+        "IntegrateWithCityServices.UC.004",
+        "MaintainHighwaySpeeds.UC.004",
+        "NavigateUrbanEnvironment.UC.004",
+        "OptimizeEnergyUsage.UC.004",
+        "ParkInLimitedSpaces.UC.004",
+        "TransportEverydayItems.UC.004",
+        "TravelExtendedDistance.UC.004",
+        "NavigationModule.MD.002",
+        "EnergyModule.MD.002",
+        "SafetyModule.MD.002",
+        "ComfortModule.MD.002",
+        "ConnectivityModule.MD.002"
+      ],
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "AccessMobilityDashboard.UC.004": {
+      "cp": [
+        "UrbanDriver.AC.004",
+        "MaintenancePersonnel.AC.004",
+        "DashboardOperation.FC.004"
+      ]
+    },
+    "DashboardOperation.FC.004": {
+      "cp": [
+        "DashReceiveInput.FN.004",
+        "DashDisplayInfo.FN.004",
+        "DashAlertMaintenance.FN.004",
+        "UrbanDriver.AC.004",
+        "MaintenancePersonnel.AC.004"
+      ]
+    },
+    "DashDisplayInfo.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "EnjoyAllWeatherProtection.UC.004": {
+      "cp": [
+        "Passenger.AC.004",
+        "WeatherProtectionSystem.AC.004",
+        "WeatherProtection.FC.004",
+        "UrbanDriver.AC.004"
+      ]
+    },
+    "WeatherProtection.FC.004": {
+      "cp": [
+        "WeathrRegulateClimate.FN.004",
+        "WeathrProtectOccupants.FN.004",
+        "UrbanDriver.AC.004",
+        "Passenger.AC.004",
+        "WeatherProtectionSystem.AC.004"
+      ]
+    },
+    "IntegrateWithCityServices.UC.004": {
+      "cp": [
+        "UrbanInfrastructure.AC.004",
+        "CityIntegration.FC.004",
+        "UrbanDriver.AC.004"
+      ]
+    },
+    "CityIntegration.FC.004": {
+      "cp": [
+        "CityConnectServices.FN.004",
+        "CityExchangeData.FN.004",
+        "UrbanDriver.AC.004",
+        "UrbanInfrastructure.AC.004"
+      ]
+    },
+    "MaintainHighwaySpeeds.UC.004": {
+      "cp": [
+        "PowertrainSystem.AC.004",
+        "HighwayOperation.FC.004",
+        "UrbanDriver.AC.004"
+      ]
+    },
+    "HighwayOperation.FC.004": {
+      "cp": [
+        "HighwayMaintainSpeed.FN.004",
+        "HighwayManageSafety.FN.004",
+        "UrbanDriver.AC.004",
+        "PowertrainSystem.AC.004"
+      ]
+    },
+    "NavigateUrbanEnvironment.UC.004": {
+      "cp": [
+        "UrbanNavigation.FC.004",
+        "UrbanDriver.AC.004",
+        "Passenger.AC.004",
+        "UrbanInfrastructure.AC.004"
+      ]
+    },
+    "UrbanNavigation.FC.004": {
+      "cp": [
+        "NavReceiveDestination.FN.004",
+        "NavCalculateRoute.FN.004",
+        "NavProvideDirections.FN.004",
+        "UrbanDriver.AC.004",
+        "Passenger.AC.004",
+        "UrbanInfrastructure.AC.004"
+      ]
+    },
+    "OptimizeEnergyUsage.UC.004": {
+      "cp": [
+        "EnvironmentalSystems.AC.004",
+        "EnergyOptimization.FC.004",
+        "UrbanDriver.AC.004"
+      ]
+    },
+    "EnergyOptimization.FC.004": {
+      "cp": [
+        "EnergyMonitorUsage.FN.004",
+        "EnergyOptimizeDrive.FN.004",
+        "EnergyReportStatus.FN.004",
+        "UrbanDriver.AC.004",
+        "EnvironmentalSystems.AC.004"
+      ]
+    },
+    "ParkInLimitedSpaces.UC.004": {
+      "cp": [
+        "CompactParking.FC.004",
+        "UrbanDriver.AC.004",
+        "UrbanInfrastructure.AC.004"
+      ]
+    },
+    "CompactParking.FC.004": {
+      "cp": [
+        "ParkIdentifySpaces.FN.004",
+        "ParkAssistManeuver.FN.004",
+        "UrbanDriver.AC.004",
+        "UrbanInfrastructure.AC.004"
+      ]
+    },
+    "TransportEverydayItems.UC.004": {
+      "cp": [
+        "CargoManagementSystem.AC.004",
+        "CargoManagement.FC.004",
+        "UrbanDriver.AC.004"
+      ]
+    },
+    "CargoManagement.FC.004": {
+      "cp": [
+        "CargoConfigureSpace.FN.004",
+        "CargoSecureItems.FN.004",
+        "UrbanDriver.AC.004",
+        "CargoManagementSystem.AC.004"
+      ]
+    },
+    "TravelExtendedDistance.UC.004": {
+      "cp": [
+        "UrbanCommuter.AC.004",
+        "ExtendedTravel.FC.004",
+        "EnvironmentalSystems.AC.004",
+        "PowertrainSystem.AC.004"
+      ]
+    },
+    "ExtendedTravel.FC.004": {
+      "cp": [
+        "DistMonitorCapacity.FN.004",
+        "DistOptimizeRange.FN.004",
+        "EnvironmentalSystems.AC.004",
+        "UrbanCommuter.AC.004",
+        "PowertrainSystem.AC.004"
+      ]
+    },
+    "NavReceiveDestination.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "ParkAssistManeuver.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "EnergyOptimizeDrive.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "CargoSecureItems.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "WeathrProtectOccupants.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "HighwayManageSafety.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "DistMonitorCapacity.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "CityExchangeData.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "EnergyModule.MD.002": {
+      "al": [
+        "DashReceiveInput.FN.004",
+        "EnergyMonitorUsage.FN.004",
+        "DashAlertMaintenance.FN.004",
+        "CargoSecureItems.FN.004",
+        "DistOptimizeRange.FN.004",
+        "DistMonitorCapacity.FN.004",
+        "NavCalculateRoute.FN.004",
+        "CargoConfigureSpace.FN.004",
+        "NavProvideDirections.FN.004",
+        "WeathrProtectOccupants.FN.004",
+        "HighwayManageSafety.FN.004",
+        "EnergyReportStatus.FN.004",
+        "HighwayMaintainSpeed.FN.004",
+        "EnergyOptimizeDrive.FN.004",
+        "CityExchangeData.FN.004",
+        "ParkAssistManeuver.FN.004",
+        "ParkIdentifySpaces.FN.004",
+        "CityConnectServices.FN.004",
+        "WeathrRegulateClimate.FN.004",
+        "DashDisplayInfo.FN.004",
+        "NavReceiveDestination.FN.004"
+      ]
+    },
+    "DashReceiveInput.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "EnergyMonitorUsage.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "DashAlertMaintenance.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "DistOptimizeRange.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "ParkIdentifySpaces.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "CityConnectServices.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "NavCalculateRoute.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "WeathrRegulateClimate.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "CargoConfigureSpace.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "NavProvideDirections.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "EnergyReportStatus.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    },
+    "HighwayMaintainSpeed.FN.004": {
+      "sf": [
+        "SystemAnalysis.RQ.004"
+      ]
+    }
+  },
+  "edges": [
+    [
+      "UrbanDriver.AC.004",
+      "NavReceiveDestination.FN.004",
+      "fl",
+      "Destination input"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "EnergyMonitorUsage.FN.004",
+      "fl",
+      "Driving behavior"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "CargoConfigureSpace.FN.004",
+      "fl",
+      "Storage request"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "WeathrRegulateClimate.FN.004",
+      "fl",
+      "Comfort settings"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "HighwayMaintainSpeed.FN.004",
+      "fl",
+      "Speed request"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "DashReceiveInput.FN.004",
+      "fl",
+      "User commands"
+    ],
+    [
+      "UrbanDriver.AC.004",
+      "CityConnectServices.FN.004",
+      "fl",
+      "Service request"
+    ],
+    [
+      "UrbanInfrastructure.AC.004",
+      "NavCalculateRoute.FN.004",
+      "fl",
+      "Traffic data"
+    ],
+    [
+      "UrbanInfrastructure.AC.004",
+      "ParkIdentifySpaces.FN.004",
+      "fl",
+      "Parking data"
+    ],
+    [
+      "UrbanInfrastructure.AC.004",
+      "CityExchangeData.FN.004",
+      "fl",
+      "Urban data"
+    ],
+    [
+      "EnvironmentalSystems.AC.004",
+      "EnergyReportStatus.FN.004",
+      "fl",
+      "System status"
+    ],
+    [
+      "EnvironmentalSystems.AC.004",
+      "DistMonitorCapacity.FN.004",
+      "fl",
+      "Energy data"
+    ],
+    [
+      "UrbanCommuter.AC.004",
+      "DistOptimizeRange.FN.004",
+      "fl",
+      "Commute request"
+    ],
+    [
+      "WeatherProtectionSystem.AC.004",
+      "WeathrProtectOccupants.FN.004",
+      "fl",
+      "System status"
+    ],
+    [
+      "CargoManagementSystem.AC.004",
+      "CargoSecureItems.FN.004",
+      "fl",
+      "Cargo status"
+    ],
+    [
+      "PowertrainSystem.AC.004",
+      "UrbanCommuter.AC.004",
+      "fl",
+      "Range assurance"
+    ],
+    [
+      "PowertrainSystem.AC.004",
+      "HighwayManageSafety.FN.004",
+      "fl",
+      "Speed data"
+    ],
+    [
+      "NavReceiveDestination.FN.004",
+      "NavCalculateRoute.FN.004",
+      "fl",
+      "Location data"
+    ],
+    [
+      "NavCalculateRoute.FN.004",
+      "NavProvideDirections.FN.004",
+      "fl",
+      "Route plan"
+    ],
+    [
+      "NavProvideDirections.FN.004",
+      "Passenger.AC.004",
+      "fl",
+      "Navigation guidance"
+    ],
+    [
+      "ParkIdentifySpaces.FN.004",
+      "ParkAssistManeuver.FN.004",
+      "fl",
+      "Space location"
+    ],
+    [
+      "ParkAssistManeuver.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Parking guidance"
+    ],
+    [
+      "EnergyMonitorUsage.FN.004",
+      "EnergyOptimizeDrive.FN.004",
+      "fl",
+      "Usage metrics"
+    ],
+    [
+      "EnergyOptimizeDrive.FN.004",
+      "EnvironmentalSystems.AC.004",
+      "fl",
+      "Efficiency commands"
+    ],
+    [
+      "EnergyReportStatus.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Efficiency report"
+    ],
+    [
+      "CargoConfigureSpace.FN.004",
+      "CargoManagementSystem.AC.004",
+      "fl",
+      "Layout command"
+    ],
+    [
+      "CargoSecureItems.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Secured confirmation"
+    ],
+    [
+      "WeathrRegulateClimate.FN.004",
+      "WeatherProtectionSystem.AC.004",
+      "fl",
+      "Climate commands"
+    ],
+    [
+      "WeathrProtectOccupants.FN.004",
+      "Passenger.AC.004",
+      "fl",
+      "Comfort environment"
+    ],
+    [
+      "HighwayMaintainSpeed.FN.004",
+      "PowertrainSystem.AC.004",
+      "fl",
+      "Power command"
+    ],
+    [
+      "HighwayManageSafety.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Safety status"
+    ],
+    [
+      "DistOptimizeRange.FN.004",
+      "EnvironmentalSystems.AC.004",
+      "fl",
+      "Efficiency mode"
+    ],
+    [
+      "DistMonitorCapacity.FN.004",
+      "PowertrainSystem.AC.004",
+      "fl",
+      "Range parameters"
+    ],
+    [
+      "DashDisplayInfo.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Vehicle info"
+    ],
+    [
+      "DashDisplayInfo.FN.004",
+      "DashAlertMaintenance.FN.004",
+      "fl",
+      "System status"
+    ],
+    [
+      "DashReceiveInput.FN.004",
+      "DashDisplayInfo.FN.004",
+      "fl",
+      "Display request"
+    ],
+    [
+      "DashAlertMaintenance.FN.004",
+      "MaintenancePersonnel.AC.004",
+      "fl",
+      "Service alert"
+    ],
+    [
+      "CityConnectServices.FN.004",
+      "UrbanInfrastructure.AC.004",
+      "fl",
+      "Access request"
+    ],
+    [
+      "CityExchangeData.FN.004",
+      "UrbanDriver.AC.004",
+      "fl",
+      "Service info"
+    ],
+    [
+      "MaintainabilityRequiremen.RQ.004",
+      "UnitTest.TS.002",
+      "vf"
+    ],
+    [
+      "ScalabilityRequirement.RQ.002",
+      "IntegrationTest.TS.002",
+      "vf"
+    ],
+    [
+      "ReliabilityRequirement.RQ.002",
+      "SystemTest.TS.002",
+      "vf"
+    ],
+    [
+      "ReliabilityRequirement1.RQ.002",
+      "PerformanceTest.TS.002",
+      "vf"
+    ],
+    [
+      "UsabilityRequirement.RQ.002",
+      "SafetyTest.TS.002",
+      "vf"
+    ],
+    [
+      "SystemAnalysis.RQ.004",
+      "RegressionTest.TS.002",
+      "vf"
+    ],
+    [
+      "UsabilityRequirement1.RQ.002",
+      "AcceptanceTest.TS.002",
+      "vf"
+    ],
+    [
+      "ComplianceRequirement1.RQ.002",
+      "StressTest.TS.002",
+      "vf"
+    ],
+    [
+      "SafetyRequirement1.RQ.002",
+      "UnitTest1.TS.002",
+      "vf"
+    ],
+    [
+      "ScalabilityRequirement1.RQ.002",
+      "IntegrationTest1.TS.002",
+      "vf"
+    ],
+    [
+      "SafetyRequirement.RQ.002",
+      "SystemTest1.TS.002",
+      "vf"
+    ],
+    [
+      "EfficiencyRequirement.RQ.002",
+      "PerformanceTest1.TS.002",
+      "vf"
+    ],
+    [
+      "SecurityRequirement1.RQ.002",
+      "SafetyTest1.TS.002",
+      "vf"
+    ],
+    [
+      "MaintainabilityRequiremen.RQ.003",
+      "RegressionTest1.TS.002",
+      "vf"
+    ],
+    [
+      "SecurityRequirement.RQ.002",
+      "AcceptanceTest1.TS.002",
+      "vf"
+    ],
+    [
+      "AccuracyRequirement.RQ.002",
+      "StressTest1.TS.002",
+      "vf"
+    ],
+    [
+      "PerformanceRequirement1.RQ.002",
+      "UnitTest2.TS.002",
+      "vf"
+    ],
+    [
+      "AccuracyRequirement1.RQ.002",
+      "IntegrationTest2.TS.002",
+      "vf"
+    ],
+    [
+      "ComplianceRequirement.RQ.002",
+      "SystemTest2.TS.002",
+      "vf"
+    ],
+    [
+      "PerformanceRequirement.RQ.002",
+      "PerformanceTest2.TS.002",
+      "vf"
+    ],
+    [
+      "EfficiencyRequirement1.RQ.002",
+      "SafetyTest2.TS.002",
+      "vf"
+    ],
+    [
+      "SystemAnalysis.RQ.004",
+      "RegressionTest2.TS.002",
+      "vf"
+    ],
+    [
+      "PerformanceRequirement.RQ.002",
+      "AcceptanceTest2.TS.002",
+      "vf"
+    ]
+  ]
+}

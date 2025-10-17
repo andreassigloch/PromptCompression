@@ -29,7 +29,9 @@ Thumbs.db
 tmp/
 temp/
 output/
-results/
+
+# Allow benchmark results (they're test outputs)
+!benchmark/results/
 
 # Neo4j
 .neo4j/

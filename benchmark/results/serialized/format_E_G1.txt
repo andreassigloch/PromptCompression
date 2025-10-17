@@ -1,0 +1,79 @@
+## Nodes
+SY:UrbanMobilityVehicle.002
+UC:AccessMobilityDashboard.002|UC:EnjoyAllWeatherProtection.002|UC:IntegrateWithCityServices.002|UC:MaintainHighwaySpeeds.002|UC:NavigateUrbanEnvironment.002|UC:OptimizeEnergyUsage.002|UC:ParkInLimitedSpaces.002|UC:TransportEverydayItems.002|UC:TravelExtendedDistance.002
+AC:UrbanDriver.002|AC:MaintenancePersonnel.002|AC:Passenger.002|AC:WeatherProtectionSystem.002|AC:UrbanInfrastructure.002|AC:PowertrainSystem.002|AC:EnvironmentalSystems.002|AC:CargoManagementSystem.002|AC:UrbanCommuter.002
+FC:DashboardOperation.002|FC:WeatherProtection.002|FC:CityIntegration.002|FC:HighwayOperation.002|FC:UrbanNavigation.002|FC:EnergyOptimization.002|FC:CompactParking.002|FC:CargoManagement.002|FC:ExtendedTravel.002
+FN:DashReceiveInput.002|FN:DashDisplayInfo.002|FN:DashAlertMaintenance.002|FN:WeathrRegulateClimate.002|FN:WeathrProtectOccupants.002|FN:CityConnectServices.002|FN:CityExchangeData.002|FN:HighwayMaintainSpeed.002|FN:HighwayManageSafety.002|FN:NavReceiveDestination.002|FN:NavCalculateRoute.002|FN:NavProvideDirections.002|FN:EnergyMonitorUsage.002|FN:EnergyOptimizeDrive.002|FN:EnergyReportStatus.002|FN:ParkIdentifySpaces.002|FN:ParkAssistManeuver.002|FN:CargoConfigureSpace.002|FN:CargoSecureItems.002|FN:DistMonitorCapacity.002|FN:DistOptimizeRange.002
+RQ:SystemAnalysis.002
+
+## Flows
+AC:UrbanDriver.002 → FN:NavReceiveDestination.002 (Destination input)
+AC:UrbanDriver.002 → FN:EnergyMonitorUsage.002 (Driving behavior)
+AC:UrbanDriver.002 → FN:CargoConfigureSpace.002 (Storage request)
+AC:UrbanDriver.002 → FN:WeathrRegulateClimate.002 (Comfort settings)
+AC:UrbanDriver.002 → FN:HighwayMaintainSpeed.002 (Speed request)
+AC:UrbanDriver.002 → FN:DashReceiveInput.002 (User commands)
+AC:UrbanDriver.002 → FN:CityConnectServices.002 (Service request)
+AC:UrbanInfrastructure.002 → FN:NavCalculateRoute.002 (Traffic data)
+AC:UrbanInfrastructure.002 → FN:ParkIdentifySpaces.002 (Parking data)
+AC:UrbanInfrastructure.002 → FN:CityExchangeData.002 (Urban data)
+AC:EnvironmentalSystems.002 → FN:EnergyReportStatus.002 (System status)
+AC:EnvironmentalSystems.002 → FN:DistMonitorCapacity.002 (Energy data)
+AC:UrbanCommuter.002 → FN:DistOptimizeRange.002 (Commute request)
+AC:WeatherProtectionSystem.002 → FN:WeathrProtectOccupants.002 (System status)
+AC:CargoManagementSystem.002 → FN:CargoSecureItems.002 (Cargo status)
+AC:PowertrainSystem.002 → AC:UrbanCommuter.002 (Range assurance)
+AC:PowertrainSystem.002 → FN:HighwayManageSafety.002 (Speed data)
+FN:NavReceiveDestination.002 → FN:NavCalculateRoute.002 (Location data)
+FN:NavCalculateRoute.002 → FN:NavProvideDirections.002 (Route plan)
+FN:NavProvideDirections.002 → AC:Passenger.002 (Navigation guidance)
+FN:ParkIdentifySpaces.002 → FN:ParkAssistManeuver.002 (Space location)
+FN:ParkAssistManeuver.002 → AC:UrbanDriver.002 (Parking guidance)
+FN:EnergyMonitorUsage.002 → FN:EnergyOptimizeDrive.002 (Usage metrics)
+FN:EnergyOptimizeDrive.002 → AC:EnvironmentalSystems.002 (Efficiency commands)
+FN:EnergyReportStatus.002 → AC:UrbanDriver.002 (Efficiency report)
+FN:CargoConfigureSpace.002 → AC:CargoManagementSystem.002 (Layout command)
+FN:CargoSecureItems.002 → AC:UrbanDriver.002 (Secured confirmation)
+FN:WeathrRegulateClimate.002 → AC:WeatherProtectionSystem.002 (Climate commands)
+FN:WeathrProtectOccupants.002 → AC:Passenger.002 (Comfort environment)
+FN:HighwayMaintainSpeed.002 → AC:PowertrainSystem.002 (Power command)
+FN:HighwayManageSafety.002 → AC:UrbanDriver.002 (Safety status)
+FN:DistOptimizeRange.002 → AC:EnvironmentalSystems.002 (Efficiency mode)
+FN:DistMonitorCapacity.002 → AC:PowertrainSystem.002 (Range parameters)
+FN:DashDisplayInfo.002 → AC:UrbanDriver.002 (Vehicle info)
+FN:DashDisplayInfo.002 → FN:DashAlertMaintenance.002 (System status)
+FN:DashReceiveInput.002 → FN:DashDisplayInfo.002 (Display request)
+FN:DashAlertMaintenance.002 → AC:MaintenancePersonnel.002 (Service alert)
+FN:CityConnectServices.002 → AC:UrbanInfrastructure.002 (Access request)
+FN:CityExchangeData.002 → AC:UrbanDriver.002 (Service info)
+
+## Links
+FN:DashDisplayInfo.002 --sf→ RQ:SystemAnalysis.002
+SY:UrbanMobilityVehicle.002 --sf→ RQ:SystemAnalysis.002
+FN:NavReceiveDestination.002 --sf→ RQ:SystemAnalysis.002
+FN:ParkAssistManeuver.002 --sf→ RQ:SystemAnalysis.002
+FN:EnergyOptimizeDrive.002 --sf→ RQ:SystemAnalysis.002
+FN:CargoSecureItems.002 --sf→ RQ:SystemAnalysis.002
+FN:WeathrProtectOccupants.002 --sf→ RQ:SystemAnalysis.002
+FN:HighwayManageSafety.002 --sf→ RQ:SystemAnalysis.002
+FN:DistMonitorCapacity.002 --sf→ RQ:SystemAnalysis.002
+FN:CityExchangeData.002 --sf→ RQ:SystemAnalysis.002
+SY:UrbanMobilityVehicle.002 --cp→ [UC:AccessMobilityDashboard.002, UC:EnjoyAllWeatherProtection.002, UC:IntegrateWithCityServices.002, UC:MaintainHighwaySpeeds.002, UC:NavigateUrbanEnvironment.002, ...+4]
+UC:AccessMobilityDashboard.002 --cp→ [AC:UrbanDriver.002, AC:MaintenancePersonnel.002, FC:DashboardOperation.002]
+FC:DashboardOperation.002 --cp→ [FN:DashReceiveInput.002, FN:DashDisplayInfo.002, FN:DashAlertMaintenance.002, AC:UrbanDriver.002, AC:MaintenancePersonnel.002]
+UC:EnjoyAllWeatherProtection.002 --cp→ [AC:Passenger.002, AC:WeatherProtectionSystem.002, FC:WeatherProtection.002, AC:UrbanDriver.002]
+FC:WeatherProtection.002 --cp→ [FN:WeathrRegulateClimate.002, FN:WeathrProtectOccupants.002, AC:UrbanDriver.002, AC:Passenger.002, AC:WeatherProtectionSystem.002]
+UC:IntegrateWithCityServices.002 --cp→ [AC:UrbanInfrastructure.002, FC:CityIntegration.002, AC:UrbanDriver.002]
+FC:CityIntegration.002 --cp→ [FN:CityConnectServices.002, FN:CityExchangeData.002, AC:UrbanDriver.002, AC:UrbanInfrastructure.002]
+UC:MaintainHighwaySpeeds.002 --cp→ [AC:PowertrainSystem.002, FC:HighwayOperation.002, AC:UrbanDriver.002]
+FC:HighwayOperation.002 --cp→ [FN:HighwayMaintainSpeed.002, FN:HighwayManageSafety.002, AC:UrbanDriver.002, AC:PowertrainSystem.002]
+UC:NavigateUrbanEnvironment.002 --cp→ [FC:UrbanNavigation.002, AC:UrbanDriver.002, AC:Passenger.002, AC:UrbanInfrastructure.002]
+FC:UrbanNavigation.002 --cp→ [FN:NavReceiveDestination.002, FN:NavCalculateRoute.002, FN:NavProvideDirections.002, AC:UrbanDriver.002, AC:Passenger.002, ...+1]
+UC:OptimizeEnergyUsage.002 --cp→ [AC:EnvironmentalSystems.002, FC:EnergyOptimization.002, AC:UrbanDriver.002]
+FC:EnergyOptimization.002 --cp→ [FN:EnergyMonitorUsage.002, FN:EnergyOptimizeDrive.002, FN:EnergyReportStatus.002, AC:UrbanDriver.002, AC:EnvironmentalSystems.002]
+UC:ParkInLimitedSpaces.002 --cp→ [FC:CompactParking.002, AC:UrbanDriver.002, AC:UrbanInfrastructure.002]
+FC:CompactParking.002 --cp→ [FN:ParkIdentifySpaces.002, FN:ParkAssistManeuver.002, AC:UrbanDriver.002, AC:UrbanInfrastructure.002]
+UC:TransportEverydayItems.002 --cp→ [AC:CargoManagementSystem.002, FC:CargoManagement.002, AC:UrbanDriver.002]
+FC:CargoManagement.002 --cp→ [FN:CargoConfigureSpace.002, FN:CargoSecureItems.002, AC:UrbanDriver.002, AC:CargoManagementSystem.002]
+UC:TravelExtendedDistance.002 --cp→ [AC:UrbanCommuter.002, FC:ExtendedTravel.002, AC:EnvironmentalSystems.002, AC:PowertrainSystem.002]
+FC:ExtendedTravel.002 --cp→ [FN:DistMonitorCapacity.002, FN:DistOptimizeRange.002, AC:EnvironmentalSystems.002, AC:UrbanCommuter.002, AC:PowertrainSystem.002]

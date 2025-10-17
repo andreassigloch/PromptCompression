@@ -1,0 +1,48 @@
+{
+  "schema_path": "ontology_schema.json",
+  "test_graphs": {
+    "G1": {
+      "size": 50,
+      "nesting_percent": 20,
+      "description": "Simple graph with 50 nodes"
+    },
+    "G2": {
+      "size": 100,
+      "nesting_percent": 40,
+      "description": "Medium graph with 100 nodes"
+    },
+    "G3": {
+      "size": 150,
+      "nesting_percent": 60,
+      "description": "Complex graph with 150 nodes"
+    }
+  },
+  "formats": {
+    "A": "flat_json",
+    "B": "minimal_json",
+    "C": "hybrid_json",
+    "D": "graphv3_markdown",
+    "E": "graphv3_compact"
+  },
+  "query_types": {
+    "Q1": "dependency",
+    "Q2": "impact",
+    "Q3": "flow_trace",
+    "Q4": "requirements",
+    "Q5": "update",
+    "Q6": "create",
+    "Q7": "delete",
+    "Q8": "validation"
+  },
+  "token_targets": {
+    "tokens_per_node": 12,
+    "max_context_window": 200000,
+    "overhead_percent": 20
+  },
+  "output_paths": {
+    "graphs": "benchmark/results/graphs",
+    "serialized": "benchmark/results/serialized",
+    "metrics": "benchmark/results/metrics",
+    "reports": "benchmark/results/reports"
+  }
+}

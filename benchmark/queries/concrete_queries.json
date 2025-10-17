@@ -1,0 +1,101 @@
+{
+  "description": "Concrete query instances using actual nodes from test graphs",
+  "queries": {
+    "Q1_dependency": {
+      "type": "dependency",
+      "graph": "G1",
+      "query": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+      "target_node": "NavCalculateRoute.FN.001",
+      "expected_dependencies": [
+        "NavReceiveDestination.FN.001",
+        "UrbanInfrastructure.AC.001"
+      ]
+    },
+    "Q2_impact": {
+      "type": "impact",
+      "graph": "G1",
+      "query": "Given this graph, what would be affected if I modify or remove DashReceiveInput? List all downstream impacts (functions that use it, requirements it satisfies, tests that validate it).",
+      "target_node": "DashReceiveInput.FN.001",
+      "expected_impacts": [
+        "DashDisplayInfo.FN.001",
+        "SystemAnalysis.RQ.001"
+      ]
+    },
+    "Q3_flow_trace": {
+      "type": "flow_trace",
+      "graph": "G1",
+      "query": "Given this graph, trace the complete data flow from UrbanDriver to Passenger through navigation. Show all functions in the path and describe what data flows between them.",
+      "source_actor": "UrbanDriver.AC.001",
+      "target_actor": "Passenger.AC.001",
+      "expected_path": [
+        "UrbanDriver.AC.001",
+        "NavReceiveDestination.FN.001",
+        "NavCalculateRoute.FN.001",
+        "NavProvideDirections.FN.001",
+        "Passenger.AC.001"
+      ]
+    },
+    "Q4_module_requirements": {
+      "type": "requirements",
+      "graph": "G2",
+      "query": "Given this graph, what requirements are satisfied by functions in NavigationModule? List all requirements linked to functions in this module.",
+      "target_module": "NavigationModule.MD.001",
+      "expected_requirements": [
+        "SystemAnalysis.RQ.001"
+      ]
+    },
+    "Q5_rename": {
+      "type": "update",
+      "graph": "G1",
+      "query": "Given this graph, rename NavCalculateRoute to ComputeOptimalRoute. Return the modified graph in the same format with updated semantic IDs (should become ComputeOptimalRoute.FN.001) and all relationship references.",
+      "old_name": "NavCalculateRoute",
+      "new_name": "ComputeOptimalRoute",
+      "old_id": "NavCalculateRoute.FN.001",
+      "new_id": "ComputeOptimalRoute.FN.001",
+      "affected_relationships": [
+        "flow from NavReceiveDestination",
+        "flow to NavProvideDirections"
+      ]
+    },
+    "Q6_create": {
+      "type": "create",
+      "graph": "G1",
+      "query": "Given this graph, add a new function named ValidateDestination with description 'Validates destination address format and accessibility'. The function should:\n- Take input from NavReceiveDestination\n- Output to NavCalculateRoute  \n- Satisfy requirement SystemAnalysis\n- Be allocated to NavigationModule\n\nReturn the complete modified graph in the same format.",
+      "new_function": {
+        "name": "ValidateDestination",
+        "semantic_id": "ValidateDestination.FN.002",
+        "description": "Validates destination address format and accessibility",
+        "input_from": "NavReceiveDestination.FN.001",
+        "output_to": "NavCalculateRoute.FN.001",
+        "satisfies": "SystemAnalysis.RQ.001",
+        "allocated_to": "NavigationModule.MD.001"
+      }
+    },
+    "Q7_delete": {
+      "type": "delete",
+      "graph": "G1",
+      "query": "Given this graph, check if it's safe to remove EnergyReportStatus. Analyze:\n- Does it leave any requirements without functions?\n- Does it break any flow chains?\n- Would any actor lose its output?\n\nIf safe, return the modified graph. If unsafe, explain which ontology rules would be violated.",
+      "target_node": "EnergyReportStatus.FN.001",
+      "expected_analysis": "Check flow chain integrity, REQ satisfaction"
+    },
+    "Q8_validation": {
+      "type": "validation",
+      "graph": "G1",
+      "query": "Given this graph, validate it against these ontology rules:\n1. All FUNC nodes must have at least one REQ (satisfy relationship)\n2. All FUNC nodes must have exactly one MOD allocation (allocate relationship)\n3. All REQ nodes must have at least one TEST (verify relationship)\n4. Flow relationships must form valid chains (ACTOR → FUNC → ... → ACTOR)\n5. No isolated nodes (all nodes must have at least one relationship)\n\nFor each rule, either confirm compliance or list specific violations with node IDs.",
+      "expected_violations": [
+        "FUNC nodes without MOD allocation",
+        "REQ nodes without TEST"
+      ]
+    }
+  },
+  "test_execution": {
+    "note": "Each query should be executed against its specified graph format (A-E) to compare comprehension across formats",
+    "example_test": {
+      "query_id": "Q1_dependency",
+      "format": "E",
+      "graph": "G1",
+      "input_file": "benchmark/results/serialized/format_E_G1.txt",
+      "prompt": "Here is a graph in compact format:\n\n[GRAPH CONTENT]\n\nQuestion: Given this graph, what does NavCalculateRoute depend on? List all direct dependencies."
+    }
+  }
+}
