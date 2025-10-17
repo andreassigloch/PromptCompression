@@ -178,13 +178,15 @@ Please analyze the graph and answer the query. Be specific and reference actual 
             "query_type": query_config['type'],
             "format": format_name,
             "graph": graph_name,
+            "query_text": query_text,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
             "total_tokens": input_tokens + output_tokens,
             "response_time_sec": round(response_time, 2),
             "success": success,
             "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "response": response[:500] if success else response  # Truncate for storage
+            "response": response if success else response,  # Full response
+            "response_preview": response[:500] if len(response) > 500 else response  # Preview for logs
         }
 
         self.results.append(result)
@@ -264,9 +266,16 @@ Please analyze the graph and answer the query. Be specific and reference actual 
 
         for query_id, query_results in sorted(by_query.items()):
             query_type = query_results[0]['query_type']
+            query_text = query_results[0]['query_text']
+
             lines.append(f"## {query_id} ({query_type})")
             lines.append("")
+            lines.append(f"**Question:**")
+            lines.append(f"> {query_text}")
+            lines.append("")
 
+            lines.append("### Results Summary")
+            lines.append("")
             lines.append("| Format | Input Tokens | Output Tokens | Total | Time (s) | Success |")
             lines.append("|--------|--------------|---------------|-------|----------|---------|")
 
@@ -274,6 +283,25 @@ Please analyze the graph and answer the query. Be specific and reference actual 
                 success_icon = "✓" if result['success'] else "✗"
                 lines.append(f"| {result['format']} | {result['input_tokens']} | {result['output_tokens']} | {result['total_tokens']} | {result['response_time_sec']} | {success_icon} |")
 
+            lines.append("")
+
+            # Add detailed responses for each format
+            lines.append("### Responses by Format")
+            lines.append("")
+
+            for result in sorted(query_results, key=lambda x: x['format']):
+                lines.append(f"#### Format {result['format']}")
+                lines.append("")
+                if result['success']:
+                    lines.append("**Answer:**")
+                    lines.append("```")
+                    lines.append(result['response'])
+                    lines.append("```")
+                else:
+                    lines.append(f"**Error:** {result['response']}")
+                lines.append("")
+
+            lines.append("---")
             lines.append("")
 
         return '\n'.join(lines)

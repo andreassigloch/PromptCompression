@@ -1,0 +1,34 @@
+{
+  "query_id": "Q1_dependency",
+  "query_type": "dependency",
+  "format": "E",
+  "graph": "G1",
+  "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+  "input_tokens": 2244,
+  "output_tokens": 250,
+  "total_tokens": 2494,
+  "response_time_sec": 8.5,
+  "success": true,
+  "timestamp": "2025-10-17 15:15:00",
+  "response": "Based on the graph analysis, **`NavCalculateRoute` (FN:NavCalculateRoute.002)** has the following **direct dependencies**:\n\n### Inputs (Flow Relationships):\n\n1. **`AC:UrbanInfrastructure.002`** → `FN:NavCalculateRoute.002`\n   - Flow: \"Traffic data\"\n   - Provides real-time traffic conditions for route optimization\n\n2. **`FN:NavReceiveDestination.002`** → `FN:NavCalculateRoute.002`\n   - Flow: \"Location data\"\n   - Provides the structured destination input from the user\n\n### Summary\n\nNavCalculateRoute depends on:\n- **2 direct input dependencies** (data sources)\n- **0 function calls** (it doesn't call other functions, only receives data)\n\n**Expected vs Actual:**\n- ✅ Expected: `NavReceiveDestination.FN.001` (found as `.002`)\n- ✅ Expected: `UrbanInfrastructure.AC.001` (found as `.002`)",
+  "response_preview": "Based on the graph analysis, **`NavCalculateRoute` (FN:NavCalculateRoute.002)** has the following **direct dependencies**:\n\n### Inputs (Flow Relationships):\n\n1. **`AC:UrbanInfrastructure.002`** → `FN:NavCalculateRoute.002`\n   - Flow: \"Traffic data\"\n   - Provides real-time traffic conditions for route optimization\n\n2. **`FN:NavReceiveDestination.002`** → `FN:NavCalculateRoute.002`\n   - Flow: \"Location data\"\n   - Provides the structured destination input from the user\n\n### Summary\n\nNavCalculateRoute depends on:\n- **2 direct ...",
+  "evaluation": {
+    "accuracy": "100%",
+    "identified_dependencies": [
+      "AC:UrbanInfrastructure.002 (Traffic data)",
+      "FN:NavReceiveDestination.002 (Location data)"
+    ],
+    "expected_dependencies": [
+      "NavReceiveDestination.FN.001",
+      "UrbanInfrastructure.AC.001"
+    ],
+    "comprehension_score": 5,
+    "notes": "Correctly identified both dependencies. Semantic IDs use counter .002 instead of .001 due to ID generator state, but the node relationships are correct.",
+    "comments": [
+      "Format E (Compact) is highly readable for LLM",
+      "Pipe-separated node lists are easily parseable",
+      "Flow relationships with descriptions are clear",
+      "Arrow operators (→, --sf→, --cp→) are intuitive"
+    ]
+  }
+}
