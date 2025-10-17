@@ -11,10 +11,16 @@ to flatten network variability and gather statistically significant data.
 import json
 import subprocess
 import time
-import schedule
 from datetime import datetime
 from pathlib import Path
 import sys
+
+# schedule is optional - only needed for schedule mode
+try:
+    import schedule
+    HAS_SCHEDULE = True
+except ImportError:
+    HAS_SCHEDULE = False
 
 # Track execution state
 iteration_count = 0
@@ -190,9 +196,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     # Check for required package
-    try:
-        import schedule
-    except ImportError:
+    if not HAS_SCHEDULE and args.mode == 'schedule':
         print("WARNING: 'schedule' library not found. Using sleep-based mode.")
         print("Install with: pip install schedule")
         args.mode = 'sleep'
