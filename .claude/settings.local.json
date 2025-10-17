@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/andreas/Documents/Projekte/dev/aise/aise/static/config/schema/**)",
+      "Read(//Users/andreas/Documents/Projekte/dev/aise/ClaudeGraph/**)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
