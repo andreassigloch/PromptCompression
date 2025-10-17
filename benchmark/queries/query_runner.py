@@ -92,7 +92,7 @@ Please analyze the graph and answer the query. Be specific and reference actual 
 """
         return prompt
 
-    def execute_query_with_claude(self, prompt: str, timeout: int = 30) -> Tuple[str, float, bool]:
+    def execute_query_with_claude(self, prompt: str, timeout: int = 120) -> Tuple[str, float, bool]:
         """
         Execute query by piping to Claude Code.
 
@@ -167,7 +167,7 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         input_tokens = self.token_counter.count(prompt)
 
         # Execute query
-        response, response_time, success = self.execute_query_with_claude(prompt, timeout=60)
+        response, response_time, success = self.execute_query_with_claude(prompt, timeout=120)
 
         # Count output tokens
         output_tokens = self.token_counter.count(response) if success else 0

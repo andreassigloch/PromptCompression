@@ -32,6 +32,9 @@ output/
 
 # Allow benchmark results (they're test outputs)
 !benchmark/results/
+# But ignore large scheduled test iterations
+benchmark/results/scheduled/
+benchmark_log.txt
 
 # Neo4j
 .neo4j/
