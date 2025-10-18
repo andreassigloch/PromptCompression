@@ -57,6 +57,15 @@
         "flow to NavProvideDirections"
       ]
     },
+    "Q5_rename_optimized": {
+      "type": "update",
+      "graph": "G1",
+      "query": "Given this graph, rename the function \"NavCalculateRoute\" to \"ComputeOptimalRoute\".\n\nIMPORTANT: Do NOT return the complete graph. Return ONLY the changes in this format:\n\n## Changes Required\n\n### Node Rename\n- Old ID: NavCalculateRoute.FN.001\n- New ID: ComputeOptimalRoute.FN.001\n- Description: [keep same or update if needed]\n\n### Affected Relationships\nList ONLY the edges that reference this node (before → after):\n\n1. Source relationships (edges pointing TO this node):\n   - [SourceID] -type-> NavCalculateRoute.FN.001\n   BECOMES:\n   - [SourceID] -type-> ComputeOptimalRoute.FN.001\n\n2. Target relationships (edges FROM this node):\n   - NavCalculateRoute.FN.001 -type-> [TargetID]\n   BECOMES:\n   - ComputeOptimalRoute.FN.001 -type-> [TargetID]\n\n### Summary\nTotal edges modified: [count]",
+      "old_name": "NavCalculateRoute",
+      "new_name": "ComputeOptimalRoute",
+      "old_id": "NavCalculateRoute.FN.001",
+      "new_id": "ComputeOptimalRoute.FN.001"
+    },
     "Q6_create": {
       "type": "create",
       "graph": "G1",
@@ -71,12 +80,39 @@
         "allocated_to": "NavigationModule.MD.001"
       }
     },
+    "Q6_create_optimized": {
+      "type": "create",
+      "graph": "G1",
+      "query": "Given this graph, add a new function \"ValidateDestination\" between NavReceiveDestination and NavCalculateRoute.\n\nIMPORTANT: Do NOT return the complete graph. Return ONLY the changes:\n\n## New Node to Add\n\n```\nFN:ValidateDestination.003\nDescription: Validates destination address format and accessibility\n```\n\n## New Edges to Add\n\n```\n# Flow chain insertion\nFN:NavReceiveDestination.001 -fl-> FN:ValidateDestination.003 (validated location)\nFN:ValidateDestination.003 -fl-> FN:NavCalculateRoute.001 (verified destination)\n\n# Requirement satisfaction\nFN:ValidateDestination.003 -sf-> RQ:SystemAnalysis.001\n\n# Module allocation\nMD:NavigationModule.001 -al-> FN:ValidateDestination.003\n```\n\n## Edge to Modify\n\n```\n# REMOVE this direct flow:\nFN:NavReceiveDestination.001 -fl-> FN:NavCalculateRoute.001\n\n# REASON: Replaced by two-step flow through ValidateDestination\n```\n\n## Ontology Compliance Check\n\n- ✓ Function has REQ (satisfies SystemAnalysis)\n- ✓ Function has MOD allocation (NavigationModule)\n- ✓ Function has input/output flows\n- ✓ Maintains valid flow chain: ACTOR → NavReceive → Validate → NavCalc → ... → ACTOR\n\n## Summary\n- Nodes added: 1\n- Edges added: 4\n- Edges removed: 1\n- Net change: +1 node, +3 edges",
+      "new_function": {
+        "name": "ValidateDestination",
+        "semantic_id": "ValidateDestination.FN.003",
+        "description": "Validates destination address format and accessibility",
+        "input_from": "NavReceiveDestination.FN.001",
+        "output_to": "NavCalculateRoute.FN.001",
+        "satisfies": "SystemAnalysis.RQ.001",
+        "allocated_to": "NavigationModule.MD.001"
+      }
+    },
     "Q7_delete": {
       "type": "delete",
       "graph": "G1",
       "query": "Given this graph, check if it's safe to remove EnergyReportStatus. Analyze:\n- Does it leave any requirements without functions?\n- Does it break any flow chains?\n- Would any actor lose its output?\n\nIf safe, return the modified graph. If unsafe, explain which ontology rules would be violated.",
       "target_node": "EnergyReportStatus.FN.001",
       "expected_analysis": "Check flow chain integrity, REQ satisfaction"
+    },
+    "Q7a_safety_check": {
+      "type": "safety_analysis",
+      "graph": "G1",
+      "query": "Given this graph, analyze the safety of removing function \"EnergyReportStatus\".\n\nReturn your analysis in this EXACT format:\n\n## Node Analysis: EnergyReportStatus.FN.001\n\n### Incoming Dependencies (who uses this function?)\n[List all edges pointing TO this node]\n\n### Outgoing Dependencies (what does this function use?)\n[List all edges FROM this node]\n\n### Requirement Satisfaction\n- Requirements satisfied by this function: [list or \"NONE\"]\n- Impact if removed: [specific REQ nodes left unsatisfied, or \"NONE\"]\n\n### Flow Chain Analysis\n- Is this node part of any Actor→Function→Actor chain? [YES/NO]\n- If YES, list the chains: [list]\n- Impact if removed: [chain broken, or \"NONE\"]\n\n### Module Allocation\n- Allocated to module: [module ID or \"NONE\"]\n\n## Safety Verdict\n\n**Can this function be safely removed?** [YES / NO]\n\n**Reason:**\n[1-2 sentence explanation]\n\n**Ontology violations if removed:**\n[List specific rule violations, or \"NONE\" if safe]",
+      "target_node": "EnergyReportStatus.FN.001"
+    },
+    "Q7b_delete_execution": {
+      "type": "delete",
+      "graph": "G1",
+      "query": "Given this graph and the safety analysis that confirmed removal is safe, remove function \"EnergyReportStatus\".\n\nReturn ONLY the changes:\n\n## Node to Remove\n\n```\nFN:EnergyReportStatus.001\n```\n\n## Edges to Remove\n\n[List all edges that reference this node]\n\n## Summary\n- Nodes removed: 1\n- Edges removed: [count]\n- Ontology compliance: ✓ (verified by safety analysis)",
+      "target_node": "EnergyReportStatus.FN.001",
+      "note": "Only execute if Q7a returns 'YES' for safe deletion"
     },
     "Q8_validation": {
       "type": "validation",
