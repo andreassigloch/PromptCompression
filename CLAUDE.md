@@ -139,6 +139,130 @@ This project follows Python best practices:
 - Always use virtual environment (see global CLAUDE.md rules)
 - Neo4j driver for graph queries
 - Pandas for metrics aggregation
+- tiktoken for token counting
+
+### Virtual Environment Setup
+```bash
+# Check if venv exists
+ls -la | grep venv
+
+# Activate venv (REQUIRED before running any Python scripts)
+source venv/bin/activate
+
+# Verify activation
+which python  # Should show ./venv/bin/python
+```
+
+## Common Development Commands
+
+### 1. Serialization Benchmark (Format Efficiency)
+Measures how efficiently formats serialize graph data (tokens/node, serialization time).
+
+```bash
+# Run full serialization benchmark
+source venv/bin/activate && python3 run_benchmark.py
+
+# Output: benchmark/results/reports/serialization_benchmark.md
+# Metrics: tokens/node, serialization time (ms), file size
+```
+
+### 2. LLM Query Benchmark (Comprehension Testing)
+Tests how well LLMs understand and answer queries about graphs in different formats.
+
+```bash
+# Single query with specific format
+source venv/bin/activate && python3 run_queries.py --query Q1_dependency --format E
+
+# All queries with one format
+source venv/bin/activate && python3 run_queries.py --format E
+
+# Single query across all formats
+source venv/bin/activate && python3 run_queries.py --query Q1_dependency
+
+# Full test suite (all queries × all formats)
+source venv/bin/activate && python3 run_queries.py --all
+
+# Output: benchmark/results/reports/llm_query_benchmark.md
+# Metrics: LLM response time (s), success rate, token counts
+```
+
+**Available Queries:**
+- Q1_dependency - Find dependencies of a function
+- Q2_impact - Analyze downstream impacts
+- Q3_flow_trace - Trace data flow chains
+- Q4_module_requirements - List requirements by module
+- Q5_rename / Q5_rename_optimized - Rename function (diff-based)
+- Q6_create / Q6_create_optimized - Add new function (diff-based)
+- Q7_delete / Q7a_safety_check - Safety analysis for deletion
+- Q8_validation - Validate graph against ontology rules
+
+**Note:** Use `_optimized` variants for modification queries (Q5, Q6, Q7) - they request diffs instead of complete graphs, eliminating timeouts.
+
+### 3. Scheduled Benchmark (24-Hour Testing)
+Runs LLM query benchmarks every 2 hours for 24 hours.
+
+```bash
+# Start in background
+nohup python3 run_scheduled_benchmark.py > benchmark_log.txt 2>&1 &
+
+# Monitor progress
+tail -f benchmark_log.txt
+
+# Check if running
+ps aux | grep run_scheduled_benchmark
+```
+
+### 4. Benchmark Iterations (Multiple Runs)
+Runs serialization benchmarks multiple times for consistency testing.
+
+```bash
+source venv/bin/activate && python3 run_benchmark_iterations.py
+```
+
+## Benchmark Types (Critical Distinction)
+
+**Two separate benchmarks measure different aspects:**
+
+| Aspect | Serialization Benchmark | LLM Query Benchmark |
+|--------|------------------------|---------------------|
+| Script | `run_benchmark.py` | `run_queries.py` |
+| Measures | Format efficiency | LLM comprehension |
+| Time metric | Serialization (ms) | LLM response (seconds) |
+| Primary KPI | Tokens/node | Success rate + response time |
+| Duration | ~1 second | ~5-10 minutes |
+| Cost | Free (local) | API costs (Claude) |
+| Report file | `serialization_benchmark.md` | `llm_query_benchmark.md` |
+
+**Key insight:** LLM response time (34.81s) is 45,000× longer than serialization time (0.76ms). Format optimization impacts LLM performance, not serialization speed.
+
+## Query Optimization Pattern (Diff-Based Modifications)
+
+For graph modification queries (rename, create, delete), use the **diff-based pattern** to avoid timeouts:
+
+**Problem:** Original queries requested complete graph regeneration (7,000+ tokens), causing 120s+ timeouts.
+
+**Solution:** Request ONLY changes (diffs), reducing output to 400-600 tokens.
+
+**Template:**
+```
+Given this graph, [perform modification].
+
+IMPORTANT: Do NOT return the complete graph. Return ONLY the changes:
+
+## Changes Required
+[Structured template for specific change type]
+
+## Summary
+- Nodes added/modified/removed: [count]
+- Edges added/modified/removed: [count]
+```
+
+**Results:**
+- Success rate: 41.7% → 100%
+- Response time: 120s+ timeout → 15-27s (87% faster)
+- Output tokens: 7,000+ → 400-600 (93% reduction)
+
+See [QUERY_OPTIMIZATION_RESULTS.md](QUERY_OPTIMIZATION_RESULTS.md) for detailed analysis.
 
 ## Key Design Principles
 
@@ -147,12 +271,66 @@ This project follows Python best practices:
 3. **Readability matters**: Balance compactness with LLM/human comprehension
 4. **Real-world testing**: Use actual Neo4j data, not mock data
 5. **Systematic comparison**: Test multiple formats, sizes, and query types
+6. **Diff-based modifications**: Request changes only, not complete graphs
+
+## Code Architecture
+
+### Core Components
+
+**benchmark/core/**
+- `benchmark_runner.py` - Serialization benchmark orchestration
+- `token_counter.py` - tiktoken-based token counting for Claude models
+- `semantic_id.py` - Semantic ID generation ({Name}.{Type}.{Counter})
+
+**benchmark/formats/**
+- `base_serializer.py` - Abstract base class for all serializers
+- `format_a_flat_json.py` - Full JSON (87-140 tokens/node)
+- `format_b_minimal_json.py` - Abbreviated JSON (45-80 tokens/node)
+- `format_d_graphv3_markdown.py` - Markdown format (33-45 tokens/node)
+- `format_e_graphv3_compact.py` - Ultra-compact (26-43 tokens/node) **RECOMMENDED**
+
+**benchmark/queries/**
+- `query_runner.py` - LLM query execution via Claude CLI
+- `concrete_queries.json` - Query definitions with optimized variants
+
+**benchmark/generators/**
+- `graph_extender.py` - Generates test graphs with name collision scenarios
+
+### Entry Points
+
+**Top-level scripts:**
+- `run_benchmark.py` - Serialization benchmark (format efficiency)
+- `run_queries.py` - LLM query benchmark (comprehension testing)
+- `run_scheduled_benchmark.py` - 24-hour scheduled testing
+- `run_benchmark_iterations.py` - Multiple serialization runs
+
+### Data Flow
+
+```
+1. Load test graphs (G1/G2/G3) from benchmark/test_data/
+2. Serialize to all formats using benchmark/formats/*_serializer.py
+3. Save to benchmark/results/serialized/format_*_*.txt
+4. Execute queries via query_runner.py (pipes to Claude CLI)
+5. Aggregate metrics and generate reports
+6. Save to benchmark/results/reports/
+```
 
 ## Documentation Files
 
-- [uid.md](uid.md) - Detailed analysis of ID strategies and token costs
-- [formateval.md](formateval.md) - Format evaluation test architecture and workflow
+**Core Documentation:**
+- [CLAUDE.md](CLAUDE.md) - This file (project guidance)
 - [ontology_schema.json](ontology_schema.json) - Complete ontology definition (canonical reference)
+- [uid.md](uid.md) - Detailed analysis of ID strategies and token costs
+- [formateval.md](formateval.md) - Format evaluation test architecture
+
+**Benchmark Analysis:**
+- [BENCHMARK_TYPES.md](BENCHMARK_TYPES.md) - Explains serialization vs LLM benchmarks
+- [QUERY_OPTIMIZATION_RESULTS.md](QUERY_OPTIMIZATION_RESULTS.md) - Diff-based optimization analysis
+- [LLM_ANSWER_CONSISTENCY_ANALYSIS.md](LLM_ANSWER_CONSISTENCY_ANALYSIS.md) - Cross-run consistency study
+- [SCHEDULED_TESTING.md](SCHEDULED_TESTING.md) - 24-hour testing workflow
+
+**Research:**
+- [STRUCTURED_OUTPUT_RESEARCH.md](STRUCTURED_OUTPUT_RESEARCH.md) - Format E as structured output format
 
 ## Important Constraints
 
@@ -160,3 +338,5 @@ This project follows Python best practices:
 - All functions must satisfy ontology connectivity rules
 - Flow relationships must form valid chains (Actor input → Functions → Actor output)
 - External data structures must be defined via SCHEMA nodes
+- Always activate venv before running Python scripts
+- Use optimized query variants (_optimized suffix) for modification operations
