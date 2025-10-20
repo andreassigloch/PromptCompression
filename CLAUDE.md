@@ -197,7 +197,9 @@ source venv/bin/activate && python3 run_queries.py --all --model local
 ```
 
 **Model Options:**
-- `--model claude` (default) - Uses Claude CLI
+- `--model claude` (default) - Uses Claude CLI (current default model)
+- `--model haiku-4.5` - Uses Claude Haiku 4.5 (fast, cost-effective)
+- `--model sonnet-4.5` - Uses Claude Sonnet 4.5 (balanced performance)
 - `--model local` - Uses local LLM at http://192.168.78.202:1234/v1/ (OpenAI-compatible API)
 
 **Available Queries:**
@@ -212,7 +214,35 @@ source venv/bin/activate && python3 run_queries.py --all --model local
 
 **Note:** Use `_optimized` variants for modification queries (Q5, Q6, Q7) - they request diffs instead of complete graphs, eliminating timeouts.
 
-### 3. Scheduled Benchmark (24-Hour Testing)
+### 3. LLM Model Comparison Benchmark
+Comprehensive comparison of Haiku 4.5, Sonnet 4.5, and Local LLM across all queries and formats.
+
+```bash
+# Full benchmark (all models, all formats, all queries)
+source venv/bin/activate && python3 run_llm_benchmark.py
+
+# Test only Format E (most efficient)
+source venv/bin/activate && python3 run_llm_benchmark.py --formats E
+
+# Test specific models
+source venv/bin/activate && python3 run_llm_benchmark.py --models haiku-4.5 sonnet-4.5
+
+# Test specific query across all models
+source venv/bin/activate && python3 run_llm_benchmark.py --query Q1_dependency
+
+# Output:
+# - benchmark/results/metrics/llm_benchmark_consolidated_TIMESTAMP.json
+# - benchmark/results/reports/llm_benchmark_comparison_TIMESTAMP.md
+# - Intermediate results per model: llm_benchmark_MODEL_TIMESTAMP.json
+```
+
+**Use Cases:**
+- Compare cost vs performance (Haiku 4.5 vs Sonnet 4.5)
+- Validate local LLM quality against Claude models
+- Optimize format selection per model type
+- Generate model performance reports
+
+### 4. Scheduled Benchmark (24-Hour Testing)
 Runs LLM query benchmarks every 2 hours for 24 hours.
 
 ```bash
@@ -226,7 +256,7 @@ tail -f benchmark_log.txt
 ps aux | grep run_scheduled_benchmark
 ```
 
-### 4. Benchmark Iterations (Multiple Runs)
+### 5. Benchmark Iterations (Multiple Runs)
 Runs serialization benchmarks multiple times for consistency testing.
 
 ```bash
@@ -235,19 +265,23 @@ source venv/bin/activate && python3 run_benchmark_iterations.py
 
 ## Benchmark Types (Critical Distinction)
 
-**Two separate benchmarks measure different aspects:**
+**Three separate benchmarks measure different aspects:**
 
-| Aspect | Serialization Benchmark | LLM Query Benchmark |
-|--------|------------------------|---------------------|
-| Script | `run_benchmark.py` | `run_queries.py` |
-| Measures | Format efficiency | LLM comprehension |
-| Time metric | Serialization (ms) | LLM response (seconds) |
-| Primary KPI | Tokens/node | Success rate + response time |
-| Duration | ~1 second | ~5-10 minutes |
-| Cost | Free (local) | API costs (Claude) |
-| Report file | `serialization_benchmark.md` | `llm_query_benchmark.md` |
+| Aspect | Serialization Benchmark | LLM Query Benchmark | LLM Model Comparison |
+|--------|------------------------|---------------------|----------------------|
+| Script | `run_benchmark.py` | `run_queries.py` | `run_llm_benchmark.py` |
+| Measures | Format efficiency | LLM comprehension (single model) | Cross-model performance |
+| Time metric | Serialization (ms) | LLM response (seconds) | LLM response (seconds) |
+| Primary KPI | Tokens/node | Success rate + response time | Model accuracy + cost efficiency |
+| Duration | ~1 second | ~5-10 minutes | ~15-30 minutes (3 models) |
+| Cost | Free (local) | API costs (single model) | API costs (multiple models) |
+| Report file | `serialization_benchmark.md` | `llm_query_benchmark.md` | `llm_benchmark_comparison.md` |
+| Models tested | N/A | 1 (specified) | 3 (Haiku 4.5, Sonnet 4.5, Local) |
 
-**Key insight:** LLM response time (34.81s) is 45,000× longer than serialization time (0.76ms). Format optimization impacts LLM performance, not serialization speed.
+**Key insights:**
+- LLM response time (34.81s) is 45,000× longer than serialization time (0.76ms)
+- Format optimization impacts LLM performance, not serialization speed
+- Model comparison reveals cost vs quality tradeoffs across Haiku, Sonnet, and local models
 
 ## Query Optimization Pattern (Diff-Based Modifications)
 

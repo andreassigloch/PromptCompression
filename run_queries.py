@@ -94,9 +94,9 @@ Available Formats:
     parser.add_argument(
         '--model',
         type=str,
-        choices=['claude', 'local'],
+        choices=['claude', 'haiku-4.5', 'sonnet-4.5', 'local'],
         default='claude',
-        help='Model to use: claude (default) or local (http://192.168.78.202:1234/v1/)'
+        help='Model to use: claude (default), haiku-4.5, sonnet-4.5, or local (http://192.168.78.202:1234/v1/)'
     )
 
     args = parser.parse_args()

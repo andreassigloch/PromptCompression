@@ -148,13 +148,14 @@ Please analyze the graph and answer the query. Be specific and reference actual 
 
         return response_text, response_time, success
 
-    def execute_query_with_claude(self, prompt: str, timeout: int = 120) -> Tuple[str, float, bool]:
+    def execute_query_with_claude(self, prompt: str, timeout: int = 120, model: str = None) -> Tuple[str, float, bool]:
         """
         Execute query by piping to Claude Code.
 
         Args:
             prompt: Complete prompt with graph + query
             timeout: Timeout in seconds
+            model: Specific Claude model (e.g., 'claude-opus-4-20250514', 'claude-haiku-4-20250528')
 
         Returns:
             Tuple of (response_text, response_time, success)
@@ -162,9 +163,14 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         start_time = time.time()
 
         try:
+            # Build command with optional model specification
+            cmd = ['claude']
+            if model:
+                cmd.extend(['--model', model])
+
             # Pipe prompt to Claude via stdin
             process = subprocess.Popen(
-                ['claude'],  # Assumes 'claude' CLI is in PATH
+                cmd,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -225,7 +231,14 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         # Execute query with selected model
         if self.model == 'local':
             response, response_time, success = self.execute_query_with_local_llm(prompt, timeout=120)
-        else:  # default to claude
+        elif self.model in ['haiku-4.5', 'sonnet-4.5']:
+            # Map friendly names to actual model IDs
+            model_map = {
+                'haiku-4.5': 'claude-haiku-4-5-20250605',
+                'sonnet-4.5': 'claude-sonnet-4-5-20250605'
+            }
+            response, response_time, success = self.execute_query_with_claude(prompt, timeout=120, model=model_map[self.model])
+        else:  # default to claude (current/default model)
             response, response_time, success = self.execute_query_with_claude(prompt, timeout=120)
 
         # Count output tokens
