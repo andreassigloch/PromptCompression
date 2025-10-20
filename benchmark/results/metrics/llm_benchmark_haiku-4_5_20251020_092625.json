@@ -1,0 +1,18 @@
+[
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "haiku-4.5",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 0,
+    "total_tokens": 2319,
+    "response_time_sec": 8.06,
+    "success": false,
+    "timestamp": "2025-10-20 09:26:25",
+    "response": "[ERROR: Claude returned code 1]\n",
+    "response_preview": "[ERROR: Claude returned code 1]\n"
+  }
+]

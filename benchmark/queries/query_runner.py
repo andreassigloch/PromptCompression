@@ -164,7 +164,8 @@ Please analyze the graph and answer the query. Be specific and reference actual 
 
         try:
             # Build command with optional model specification
-            cmd = ['claude']
+            # Note: --print is required for piping (non-interactive mode)
+            cmd = ['claude', '--print']
             if model:
                 cmd.extend(['--model', model])
 
@@ -234,8 +235,8 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         elif self.model in ['haiku-4.5', 'sonnet-4.5']:
             # Map friendly names to actual model IDs
             model_map = {
-                'haiku-4.5': 'claude-haiku-4-5-20250605',
-                'sonnet-4.5': 'claude-sonnet-4-5-20250605'
+                'haiku-4.5': 'claude-haiku-4-5-20251001',
+                'sonnet-4.5': 'claude-sonnet-4-5-20250929'
             }
             response, response_time, success = self.execute_query_with_claude(prompt, timeout=120, model=model_map[self.model])
         else:  # default to claude (current/default model)

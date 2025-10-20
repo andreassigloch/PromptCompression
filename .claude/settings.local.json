@@ -14,7 +14,11 @@
       "Bash(git commit -m \"$(cat <<''EOF''\nAdd structured output research for Format E\n\nResearch findings on using Format E as structured output format for LLMs:\n\nKey Findings:\n- OpenAI GPT-4: Native JSON schema enforcement (strict mode), 100% accuracy\n- Anthropic Claude: Soft enforcement via prompts, supports custom formats\n- Format E: Excellent for INPUT (87.5% success), not for OUTPUT (no schema)\n\nRecommendations:\n1. Use Format E for LLM input context (proven 69% token savings)\n2. Use JSON structured outputs for LLM responses (validated, type-safe)\n3. Hybrid approach: Format E input → JSON output (best of both worlds)\n\nToken Efficiency:\n- Format E: 900 tokens for 20-node graph\n- JSON strict: 2,800 tokens for same graph\n- Savings: 69% ($57/month at 10K queries)\n\nAlternative Formats Analyzed:\n- TSV: Best for tabular data, poor for graphs\n- XML: Schema validation possible, verbose\n- Columnar JSON: More compact, less readable\n- Grammar-based (vLLM): True enforcement, self-hosted only\n\nDocument includes practical guidelines, implementation examples, and\nfuture predictions for custom format support in LLM APIs.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
       "Bash(git commit:*)",
       "Bash(for:*)",
-      "Bash(do echo \"=== $file ===\" echo \"Q1 responses:\" grep -A 3 \"Format E\" \"$file\")"
+      "Bash(do echo \"=== $file ===\" echo \"Q1 responses:\" grep -A 3 \"Format E\" \"$file\")",
+      "Bash(claude --model haiku --print)",
+      "Bash(claude --model sonnet --print:*)",
+      "Bash(claude --model claude-haiku-4-5-20251001)",
+      "Bash(claude:*)"
     ],
     "deny": [],
     "ask": []
