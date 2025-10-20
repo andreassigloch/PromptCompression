@@ -18,7 +18,9 @@
       "Bash(claude --model haiku --print)",
       "Bash(claude --model sonnet --print:*)",
       "Bash(claude --model claude-haiku-4-5-20251001)",
-      "Bash(claude:*)"
+      "Bash(claude:*)",
+      "Bash(tee:*)",
+      "Read(//private/tmp/**)"
     ],
     "deny": [],
     "ask": []

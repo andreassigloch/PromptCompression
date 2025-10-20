@@ -1,14 +1,14 @@
 [
   {
-    "timestamp": 1760825826984,
+    "timestamp": 1760947577075,
     "memoryTotal": 51539607552,
-    "memoryUsed": 46837923840,
-    "memoryFree": 4701683712,
-    "memoryUsagePercent": 90.87753295898438,
-    "memoryEfficiency": 9.122467041015625,
+    "memoryUsed": 48050814976,
+    "memoryFree": 3488792576,
+    "memoryUsagePercent": 93.23085149129233,
+    "memoryEfficiency": 6.769148508707673,
     "cpuCount": 14,
-    "cpuLoad": 0.40586635044642855,
+    "cpuLoad": 0.21372767857142858,
     "platform": "darwin",
-    "uptime": 471959
+    "uptime": 58758
   }
 ]
