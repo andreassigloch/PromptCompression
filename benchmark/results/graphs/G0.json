@@ -1,0 +1,266 @@
+{
+  "nodes": [
+    {
+      "uuid": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "type": "SYS",
+      "Name": "UrbanMobilityVehicle",
+      "Descr": "A vehicle system designed specifically for efficient, sustainable urban transportation, addressing the unique challenges of city environments while prioritizing user experience, environmental impact, and integration with urban infrastructure."
+    },
+    {
+      "uuid": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "type": "UC",
+      "Name": "AccessMobilityDashboard",
+      "Descr": "User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations."
+    },
+    {
+      "uuid": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "type": "ACTOR",
+      "Name": "UrbanDriver",
+      "Descr": "Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility."
+    },
+    {
+      "uuid": "ef56265d-c388-4fd6-a78f-7bc4a017b928",
+      "type": "ACTOR",
+      "Name": "MaintenancePersonnel",
+      "Descr": "Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service."
+    },
+    {
+      "uuid": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "type": "FCHAIN",
+      "Name": "DashboardOperation",
+      "Descr": "Provides interface for vehicle control and monitoring"
+    },
+    {
+      "uuid": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "type": "FUNC",
+      "Name": "DashReceiveInput",
+      "Descr": "Processes user interface commands"
+    },
+    {
+      "uuid": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "type": "FUNC",
+      "Name": "DashDisplayInfo",
+      "Descr": "Presents critical vehicle information"
+    },
+    {
+      "uuid": "78a177ee-dad6-45cc-b979-d7b1cb556e76",
+      "type": "REQ",
+      "Name": "SystemAnalysis",
+      "Descr": "System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.\n\nPrimary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.\n\nKey Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.\n\nCritical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization."
+    },
+    {
+      "uuid": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "type": "FUNC",
+      "Name": "DashAlertMaintenance",
+      "Descr": "Notifies of service requirements"
+    },
+    {
+      "uuid": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "type": "UC",
+      "Name": "EnjoyAllWeatherProtection",
+      "Descr": "Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options."
+    },
+    {
+      "uuid": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514",
+      "type": "ACTOR",
+      "Name": "Passenger",
+      "Descr": "Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit."
+    },
+    {
+      "uuid": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2",
+      "type": "ACTOR",
+      "Name": "WeatherProtectionSystem",
+      "Descr": "Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort."
+    },
+    {
+      "uuid": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "type": "FCHAIN",
+      "Name": "WeatherProtection",
+      "Descr": "Ensures comfort in all climate conditions"
+    },
+    {
+      "uuid": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "type": "FUNC",
+      "Name": "WeathrRegulateClimate",
+      "Descr": "Maintains comfortable interior environment"
+    }
+  ],
+  "relationships": [
+    {
+      "uuid": "fc21c785-c1cf-4a7b-a096-98ef8fb9c94f",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "9a5c11ba-363d-415d-b31e-a9c430634b6f"
+    },
+    {
+      "uuid": "b65e78de-1dd3-42c0-ad9d-1393ee63a2e1",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "5b40318e-57b0-4402-88f2-7f9747c4e013",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928"
+    },
+    {
+      "uuid": "44ef6260-b6d5-4327-9cd4-824424660c6d",
+      "type": "compose",
+      "source": "9a5c11ba-363d-415d-b31e-a9c430634b6f",
+      "target": "49dc6361-3f0f-4a85-a96f-d73614d05c40"
+    },
+    {
+      "uuid": "7db95501-4017-4856-8d35-0de64d665b8e",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "a746c487-9fe4-47da-9436-8327c22b8b04"
+    },
+    {
+      "uuid": "3e1ba466-b020-43ab-8f63-62c6cd52ef05",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "0067aafd-0513-4320-b94b-974cc331cd84"
+    },
+    {
+      "uuid": "c2579474-7a00-4ff4-b010-e46b0cb28849",
+      "type": "satisfy",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "a570877a-ec4a-4a2f-aa98-f1652d3f6c8f",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3"
+    },
+    {
+      "uuid": "1dec8e59-8667-4305-be19-9655d6162bb6",
+      "type": "compose",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "00383498-a763-45a6-92cd-070101aa8b8d"
+    },
+    {
+      "uuid": "b8701497-c662-49aa-beda-e14e204d2ef4",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "a1f4a3aa-b7b4-4b08-ad2f-f2a608eb1fc4",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2"
+    },
+    {
+      "uuid": "e51980bd-18bb-4e1a-becf-b7003963b879",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "7c9df2fd-a621-4809-b458-d933147e4a5f"
+    },
+    {
+      "uuid": "e0670920-92b1-4d8a-b0d1-f377f9df3a27",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "c5b516cb-a3a5-4c99-a358-b50efada28d8"
+    },
+    {
+      "uuid": "f27b0765-9b67-4cf6-9d75-0e3cfecf7bcb",
+      "type": "satisfy",
+      "source": "27ad2791-d826-4ac6-8def-bfcc6a9e088d",
+      "target": "78a177ee-dad6-45cc-b979-d7b1cb556e76"
+    },
+    {
+      "uuid": "cfb63981-fc73-4c1a-a409-94fc301a3358",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "FlowDescr": "Comfort settings",
+      "FlowDef": "Temperature preferences"
+    },
+    {
+      "uuid": "dd5d76d5-e83b-4bbe-81c2-b6ae61ab757e",
+      "type": "flow",
+      "source": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "target": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "FlowDescr": "User commands",
+      "FlowDef": "Interface interactions"
+    },
+    {
+      "uuid": "fd0b8ef9-f80d-4516-a9ab-e8ed7b67d44a",
+      "type": "compose",
+      "source": "00383498-a763-45a6-92cd-070101aa8b8d",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "16f2e819-6965-4804-9239-3967f62ff7e4",
+      "type": "flow",
+      "source": "c5b516cb-a3a5-4c99-a358-b50efada28d8",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2",
+      "FlowDescr": "Climate commands",
+      "FlowDef": "HVAC control signals"
+    },
+    {
+      "uuid": "08011b8f-7b33-40db-8513-e263b39daf47",
+      "type": "flow",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d",
+      "FlowDescr": "Vehicle info",
+      "FlowDef": "Status visualization"
+    },
+    {
+      "uuid": "eb640d4a-c8ec-472f-b8e2-cfa35e700f51",
+      "type": "flow",
+      "source": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "target": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "FlowDescr": "System status",
+      "FlowDef": "Maintenance indicators"
+    },
+    {
+      "uuid": "c95d070a-344b-49df-bd3e-e3a1b117d5b3",
+      "type": "flow",
+      "source": "a746c487-9fe4-47da-9436-8327c22b8b04",
+      "target": "0067aafd-0513-4320-b94b-974cc331cd84",
+      "FlowDescr": "Display request",
+      "FlowDef": "Information query"
+    },
+    {
+      "uuid": "a37da523-f96b-4889-a70b-0a055a4e2df6",
+      "type": "flow",
+      "source": "84dd17f9-eda9-45f3-93b0-6ce3dec5faf3",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928",
+      "FlowDescr": "Service alert",
+      "FlowDef": "Maintenance notification"
+    },
+    {
+      "uuid": "4f28b21b-3c8d-4da1-ad5d-70c507031904",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "5d062f31-eb62-4159-8e1c-49c75392773e",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "b0eb25c4-2dc4-4519-a53f-879d6b1fe514"
+    },
+    {
+      "uuid": "b7a0d877-6563-4c47-8b4c-5be2b29304f9",
+      "type": "compose",
+      "source": "7c9df2fd-a621-4809-b458-d933147e4a5f",
+      "target": "b3ff75c4-f7da-4a5a-800e-c8e2bbb46de2"
+    },
+    {
+      "uuid": "8143d94a-6b04-401a-831d-f4876a45af49",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "e1244649-28ba-4d78-9d87-12d6e967a13d"
+    },
+    {
+      "uuid": "ea7e417a-4ba5-44d2-aac3-44ea2dded975",
+      "type": "compose",
+      "source": "49dc6361-3f0f-4a85-a96f-d73614d05c40",
+      "target": "ef56265d-c388-4fd6-a78f-7bc4a017b928"
+    }
+  ]
+}

@@ -5,10 +5,12 @@ Main Benchmark Script
 Author: andreas@siglochconsulting
 
 Runs complete benchmark suite:
-1. Extends base graph to target sizes (G1: 50, G2: 100, G3: 150+ nodes)
-2. Serializes graphs in all formats (A-E)
+1. Uses pre-generated graphs (G0: 14 nodes for local models, G1: 50 nodes, G3: 200 nodes)
+2. Serializes graphs in active formats (A, D, E - B and C removed)
 3. Collects token metrics
 4. Generates comparison report
+
+Note: G2 (100 nodes) removed from test cycle to streamline testing.
 """
 
 import json
@@ -18,9 +20,7 @@ from pathlib import Path
 # Add benchmark module to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from benchmark.generators.graph_extender import GraphExtender
 from benchmark.formats.format_a_flat_json import FormatASerializer
-from benchmark.formats.format_b_minimal_json import FormatBSerializer
 from benchmark.formats.format_d_graphv3_markdown import FormatDSerializer
 from benchmark.formats.format_e_graphv3_compact import FormatESerializer
 from benchmark.core.benchmark_runner import BenchmarkRunner
@@ -46,75 +46,32 @@ def main():
     print(f"  ✓ Loaded schema version {schema['version']}")
     print()
 
-    # Initialize graph extender
-    print("Initializing graph extender...")
-    extender = GraphExtender(schema)
-    print("  ✓ Graph extender ready")
-    print()
-
-    # Load base graph
-    base_graph_path = "UrbanMobilityVehicle-2.json"
-    print(f"Loading base graph: {base_graph_path}")
-    base_graph = extender.load_graph(base_graph_path)
-    base_node_count = len(base_graph['nodes'])
-    print(f"  ✓ Loaded {base_node_count} nodes, {len(base_graph['relationships'])} relationships")
-    print()
-
-    # Generate test graphs
-    test_graphs = {
-        "G1": {"size": 50, "nesting_percent": 20},
-        "G2": {"size": 100, "nesting_percent": 40},
-        "G3": {"size": 200, "nesting_percent": 60}
-    }
+    # Load pre-generated test graphs (G0, G1, G3 - G2 removed)
+    test_graph_ids = ["G0", "G1", "G3"]
 
     graphs = {}
-    print("Generating test graphs...")
-    for graph_id, config in test_graphs.items():
-        target_size = config["size"]
-        nesting_pct = config["nesting_percent"]
-
-        if base_node_count >= target_size:
-            # Use subset of base graph
-            print(f"  {graph_id}: Using first {target_size} nodes from base graph")
-            graph = {
-                "nodes": base_graph["nodes"][:target_size],
-                "relationships": [
-                    r for r in base_graph["relationships"]
-                    if r["source"] in [n["uuid"] for n in base_graph["nodes"][:target_size]]
-                    and r["target"] in [n["uuid"] for n in base_graph["nodes"][:target_size]]
-                ],
-                "systemUuid": base_graph["systemUuid"]
-            }
-        else:
-            # Extend base graph
-            print(f"  {graph_id}: Extending to {target_size} nodes (target nesting: {nesting_pct}%)")
-            graph = extender.extend_to_target(
-                json.loads(json.dumps(base_graph)),  # Deep copy
-                target_size,
-                nesting_pct
-            )
+    print("Loading test graphs...")
+    for graph_id in test_graph_ids:
+        graph_path = f"benchmark/results/graphs/{graph_id}.json"
+        print(f"  {graph_id}: Loading from {graph_path}")
+        with open(graph_path, 'r') as f:
+            graph = json.load(f)
 
         graphs[graph_id] = graph
         actual_size = len(graph["nodes"])
         actual_edges = len(graph["relationships"])
-        print(f"    ✓ Generated {actual_size} nodes, {actual_edges} relationships")
-
-        # Save generated graph
-        output_dir = Path("benchmark/results/graphs")
-        output_dir.mkdir(parents=True, exist_ok=True)
-        extender.save_graph(graph, str(output_dir / f"{graph_id}.json"))
+        print(f"    ✓ Loaded {actual_size} nodes, {actual_edges} relationships")
 
     print()
 
-    # Initialize format serializers (Format C removed - underperformed vs Format B)
+    # Initialize format serializers (B and C removed from test suite)
     print("Initializing format serializers...")
     serializers = {
         "A": FormatASerializer(schema),
-        "B": FormatBSerializer(schema),
         "D": FormatDSerializer(schema),
         "E": FormatESerializer(schema)
     }
-    print(f"  ✓ Loaded {len(serializers)} format serializers")
+    print(f"  ✓ Loaded {len(serializers)} format serializers (A, D, E)")
     print()
 
     # Initialize benchmark runner

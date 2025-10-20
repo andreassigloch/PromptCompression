@@ -75,16 +75,20 @@ The repository is designed to test multiple serialization formats:
 
 ### Active Format Variants
 1. **Format A: Flat JSON** - Baseline with full properties (~87-140 tokens/node)
-2. **Format B: Minimal JSON** - Abbreviated keys, 2-char codes (~45-80 tokens/node)
-3. **Format D: GraphV3+ Markdown** - Human-readable text format (~33-45 tokens/node)
-4. **Format E: GraphV3+ Compact** - Ultra-efficient pipe-separated (~26-43 tokens/node)
+2. **Format D: GraphV3+ Markdown** - Human-readable text format (~33-45 tokens/node)
+3. **Format E: GraphV3+ Compact** - Ultra-efficient pipe-separated (~26-43 tokens/node)
 
-**Note:** Format C (Hybrid JSON with nesting optimization) was removed after benchmarking showed it consistently underperformed Format B by 20-33% in token efficiency while adding structural complexity.
+**Removed Formats:**
+- **Format B**: Minimal JSON removed from test cycle (2025-10-20)
+- **Format C**: Hybrid JSON removed after underperforming Format B by 20-33%
 
 ### Test Matrix Dimensions
-- **Graph sizes**: 50, 100, 150 nodes
+- **Graph sizes**: G0 (14 nodes for local models), G1 (50 nodes), G3 (200 nodes)
+- **Models**: Claude (default), Local LLM via http://192.168.78.202:1234/v1/
 - **Name collision rates**: 0%, 15% (tests counter effectiveness)
 - **Query types**: Dependency queries, impact analysis, data flow tracing
+
+**Note:** G2 (100 nodes) removed from test cycle to streamline testing (2025-10-20)
 
 ### Expected Token Costs (per node)
 - Full UUID: ~25 tokens
@@ -170,8 +174,11 @@ source venv/bin/activate && python3 run_benchmark.py
 Tests how well LLMs understand and answer queries about graphs in different formats.
 
 ```bash
-# Single query with specific format
+# Single query with specific format (default: Claude)
 source venv/bin/activate && python3 run_queries.py --query Q1_dependency --format E
+
+# Test with local LLM instead of Claude
+source venv/bin/activate && python3 run_queries.py --query Q1_dependency --format E --model local
 
 # All queries with one format
 source venv/bin/activate && python3 run_queries.py --format E
@@ -179,12 +186,19 @@ source venv/bin/activate && python3 run_queries.py --format E
 # Single query across all formats
 source venv/bin/activate && python3 run_queries.py --query Q1_dependency
 
-# Full test suite (all queries × all formats)
+# Full test suite (all queries × all formats × Claude)
 source venv/bin/activate && python3 run_queries.py --all
 
+# Full test suite with local LLM
+source venv/bin/activate && python3 run_queries.py --all --model local
+
 # Output: benchmark/results/reports/llm_query_benchmark.md
-# Metrics: LLM response time (s), success rate, token counts
+# Metrics: LLM response time (s), success rate, token counts, model used
 ```
+
+**Model Options:**
+- `--model claude` (default) - Uses Claude CLI
+- `--model local` - Uses local LLM at http://192.168.78.202:1234/v1/ (OpenAI-compatible API)
 
 **Available Queries:**
 - Q1_dependency - Find dependencies of a function

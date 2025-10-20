@@ -37,7 +37,7 @@
     },
     "Q4_module_requirements": {
       "type": "requirements",
-      "graph": "G2",
+      "graph": "G1",
       "query": "Given this graph, what requirements are satisfied by functions in NavigationModule? List all requirements linked to functions in this module.",
       "target_module": "NavigationModule.MD.001",
       "expected_requirements": [

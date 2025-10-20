@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 import sys
 import os
+import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -27,12 +28,13 @@ class QueryRunner:
     Pipes graph + query to Claude via stdin, captures response.
     """
 
-    def __init__(self, queries_path: str = "benchmark/queries/concrete_queries.json"):
+    def __init__(self, queries_path: str = "benchmark/queries/concrete_queries.json", model: str = "claude"):
         """
         Initialize query runner.
 
         Args:
             queries_path: Path to concrete queries JSON
+            model: Model to use ('claude' or 'local')
         """
         with open(queries_path, 'r') as f:
             self.queries_config = json.load(f)
@@ -40,6 +42,7 @@ class QueryRunner:
         self.queries = self.queries_config['queries']
         self.token_counter = TokenCounter()
         self.results = []
+        self.model = model
 
     def load_serialized_graph(self, format_name: str, graph_name: str) -> str:
         """
@@ -91,6 +94,59 @@ class QueryRunner:
 Please analyze the graph and answer the query. Be specific and reference actual node IDs from the graph.
 """
         return prompt
+
+    def execute_query_with_local_llm(self, prompt: str, timeout: int = 120) -> Tuple[str, float, bool]:
+        """
+        Execute query using local LLM via OpenAI-compatible API.
+
+        Args:
+            prompt: Complete prompt with graph + query
+            timeout: Timeout in seconds
+
+        Returns:
+            Tuple of (response_text, response_time, success)
+        """
+        start_time = time.time()
+
+        try:
+            # Call local LLM API (OpenAI-compatible endpoint)
+            response = requests.post(
+                'http://192.168.78.202:1234/v1/chat/completions',
+                json={
+                    'model': 'local-model',  # Model name doesn't matter for most local servers
+                    'messages': [
+                        {'role': 'user', 'content': prompt}
+                    ],
+                    'temperature': 0.7,
+                    'max_tokens': 4096
+                },
+                timeout=timeout
+            )
+
+            response_time = time.time() - start_time
+
+            if response.status_code == 200:
+                data = response.json()
+                response_text = data['choices'][0]['message']['content']
+                success = True
+            else:
+                response_text = f"[ERROR: Local LLM returned status {response.status_code}]\n{response.text}"
+                success = False
+
+        except requests.Timeout:
+            response_text = "[TIMEOUT: Query exceeded time limit]"
+            response_time = timeout
+            success = False
+        except requests.ConnectionError:
+            response_text = "[ERROR: Could not connect to local LLM at http://192.168.78.202:1234/v1/]"
+            response_time = time.time() - start_time
+            success = False
+        except Exception as e:
+            response_text = f"[ERROR: {str(e)}]"
+            response_time = time.time() - start_time
+            success = False
+
+        return response_text, response_time, success
 
     def execute_query_with_claude(self, prompt: str, timeout: int = 120) -> Tuple[str, float, bool]:
         """
@@ -166,8 +222,11 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         # Count input tokens
         input_tokens = self.token_counter.count(prompt)
 
-        # Execute query
-        response, response_time, success = self.execute_query_with_claude(prompt, timeout=120)
+        # Execute query with selected model
+        if self.model == 'local':
+            response, response_time, success = self.execute_query_with_local_llm(prompt, timeout=120)
+        else:  # default to claude
+            response, response_time, success = self.execute_query_with_claude(prompt, timeout=120)
 
         # Count output tokens
         output_tokens = self.token_counter.count(response) if success else 0
@@ -178,6 +237,7 @@ Please analyze the graph and answer the query. Be specific and reference actual 
             "query_type": query_config['type'],
             "format": format_name,
             "graph": graph_name,
+            "model": self.model,
             "query_text": query_text,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
@@ -197,13 +257,13 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         Run all queries across specified formats.
 
         Args:
-            formats: List of format identifiers (default: A, B, D, E - C removed)
+            formats: List of format identifiers (default: A, D, E - B and C removed)
 
         Returns:
             List of result dictionaries
         """
         if formats is None:
-            formats = ['A', 'B', 'D', 'E']
+            formats = ['A', 'D', 'E']
 
         total_tests = len(self.queries) * len(formats)
         current_test = 0
@@ -256,7 +316,10 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         if not self.results:
             return "No query results available."
 
-        lines = ["# Query Testing Results (LLM Performance)\n"]
+        # Get model used from first result
+        model_used = self.results[0].get('model', 'claude') if self.results else 'claude'
+
+        lines = [f"# Query Testing Results (LLM Performance - Model: {model_used})\n"]
         lines.append("**Note:** Time (s) measures actual LLM response time, not serialization.\n")
 
         # Group by query type

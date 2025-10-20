@@ -60,7 +60,6 @@ Available Queries:
 
 Available Formats:
   A - Flat JSON (baseline, verbose)
-  B - Minimal JSON (abbreviated keys)
   D - GraphV3+ Markdown (human-readable)
   E - GraphV3+ Compact (most efficient)
         """
@@ -75,8 +74,8 @@ Available Formats:
     parser.add_argument(
         '--format',
         type=str,
-        choices=['A', 'B', 'D', 'E'],
-        help='Format to test (A, B, D, E - C removed)'
+        choices=['A', 'D', 'E'],
+        help='Format to test (A, D, E - B and C removed)'
     )
 
     parser.add_argument(
@@ -92,11 +91,19 @@ Available Formats:
         help='Save results to file (default: True)'
     )
 
+    parser.add_argument(
+        '--model',
+        type=str,
+        choices=['claude', 'local'],
+        default='claude',
+        help='Model to use: claude (default) or local (http://192.168.78.202:1234/v1/)'
+    )
+
     args = parser.parse_args()
 
     # Initialize runner
     print("Initializing query runner...")
-    runner = QueryRunner()
+    runner = QueryRunner(model=args.model)
 
     available_queries = list(runner.queries.keys())
 
@@ -113,8 +120,8 @@ Available Formats:
         print("Running FULL TEST SUITE")
         print("=" * 70)
         print(f"Queries: {len(available_queries)}")
-        print(f"Formats: 4 (A, B, D, E)")
-        print(f"Total tests: {len(available_queries) * 4}")
+        print(f"Formats: 3 (A, D, E)")
+        print(f"Total tests: {len(available_queries) * 3}")
         print("=" * 70)
         print()
 
@@ -152,7 +159,7 @@ Available Formats:
         print("=" * 70)
         print()
 
-        for format_name in ['A', 'B', 'D', 'E']:
+        for format_name in ['A', 'D', 'E']:
             print(f"Format {format_name}...", end=" ", flush=True)
             result = runner.run_query(args.query, format_name)
 

@@ -1,0 +1,239 @@
+{
+  "nodes": [
+    {
+      "id": "UrbanMobilityVehicle.SY.001",
+      "Name": "UrbanMobilityVehicle",
+      "Descr": "A vehicle system designed specifically for efficient, sustainable urban transportation, addressing the unique challenges of city environments while prioritizing user experience, environmental impact, and integration with urban infrastructure.",
+      "Type": "SYS"
+    },
+    {
+      "id": "AccessMobilityDashboard.UC.001",
+      "Name": "AccessMobilityDashboard",
+      "Descr": "User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations.",
+      "Type": "UC"
+    },
+    {
+      "id": "UrbanDriver.AC.001",
+      "Name": "UrbanDriver",
+      "Descr": "Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility.",
+      "Type": "ACTOR"
+    },
+    {
+      "id": "MaintenancePersonnel.AC.001",
+      "Name": "MaintenancePersonnel",
+      "Descr": "Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service.",
+      "Type": "ACTOR"
+    },
+    {
+      "id": "DashboardOperation.FC.001",
+      "Name": "DashboardOperation",
+      "Descr": "Provides interface for vehicle control and monitoring",
+      "Type": "FCHAIN"
+    },
+    {
+      "id": "DashReceiveInput.FN.001",
+      "Name": "DashReceiveInput",
+      "Descr": "Processes user interface commands",
+      "Type": "FUNC"
+    },
+    {
+      "id": "DashDisplayInfo.FN.001",
+      "Name": "DashDisplayInfo",
+      "Descr": "Presents critical vehicle information",
+      "Type": "FUNC"
+    },
+    {
+      "id": "SystemAnalysis.RQ.001",
+      "Name": "SystemAnalysis",
+      "Descr": "System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.\n\nPrimary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.\n\nKey Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.\n\nCritical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization.",
+      "Type": "REQ"
+    },
+    {
+      "id": "DashAlertMaintenance.FN.001",
+      "Name": "DashAlertMaintenance",
+      "Descr": "Notifies of service requirements",
+      "Type": "FUNC"
+    },
+    {
+      "id": "EnjoyAllWeatherProtection.UC.001",
+      "Name": "EnjoyAllWeatherProtection",
+      "Descr": "Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options.",
+      "Type": "UC"
+    },
+    {
+      "id": "Passenger.AC.001",
+      "Name": "Passenger",
+      "Descr": "Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit.",
+      "Type": "ACTOR"
+    },
+    {
+      "id": "WeatherProtectionSystem.AC.001",
+      "Name": "WeatherProtectionSystem",
+      "Descr": "Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort.",
+      "Type": "ACTOR"
+    },
+    {
+      "id": "WeatherProtection.FC.001",
+      "Name": "WeatherProtection",
+      "Descr": "Ensures comfort in all climate conditions",
+      "Type": "FCHAIN"
+    },
+    {
+      "id": "WeathrRegulateClimate.FN.001",
+      "Name": "WeathrRegulateClimate",
+      "Descr": "Maintains comfortable interior environment",
+      "Type": "FUNC"
+    }
+  ],
+  "edges": [
+    [
+      "UrbanMobilityVehicle.SY.001",
+      "AccessMobilityDashboard.UC.001",
+      "cp"
+    ],
+    [
+      "AccessMobilityDashboard.UC.001",
+      "UrbanDriver.AC.001",
+      "cp"
+    ],
+    [
+      "AccessMobilityDashboard.UC.001",
+      "MaintenancePersonnel.AC.001",
+      "cp"
+    ],
+    [
+      "AccessMobilityDashboard.UC.001",
+      "DashboardOperation.FC.001",
+      "cp"
+    ],
+    [
+      "DashboardOperation.FC.001",
+      "DashReceiveInput.FN.001",
+      "cp"
+    ],
+    [
+      "DashboardOperation.FC.001",
+      "DashDisplayInfo.FN.001",
+      "cp"
+    ],
+    [
+      "DashDisplayInfo.FN.001",
+      "SystemAnalysis.RQ.001",
+      "sf"
+    ],
+    [
+      "DashboardOperation.FC.001",
+      "DashAlertMaintenance.FN.001",
+      "cp"
+    ],
+    [
+      "UrbanMobilityVehicle.SY.001",
+      "EnjoyAllWeatherProtection.UC.001",
+      "cp"
+    ],
+    [
+      "EnjoyAllWeatherProtection.UC.001",
+      "Passenger.AC.001",
+      "cp"
+    ],
+    [
+      "EnjoyAllWeatherProtection.UC.001",
+      "WeatherProtectionSystem.AC.001",
+      "cp"
+    ],
+    [
+      "EnjoyAllWeatherProtection.UC.001",
+      "WeatherProtection.FC.001",
+      "cp"
+    ],
+    [
+      "WeatherProtection.FC.001",
+      "WeathrRegulateClimate.FN.001",
+      "cp"
+    ],
+    [
+      "UrbanMobilityVehicle.SY.001",
+      "SystemAnalysis.RQ.001",
+      "sf"
+    ],
+    [
+      "UrbanDriver.AC.001",
+      "WeathrRegulateClimate.FN.001",
+      "fl",
+      "Comfort settings",
+      "Temperature preferences"
+    ],
+    [
+      "UrbanDriver.AC.001",
+      "DashReceiveInput.FN.001",
+      "fl",
+      "User commands",
+      "Interface interactions"
+    ],
+    [
+      "EnjoyAllWeatherProtection.UC.001",
+      "UrbanDriver.AC.001",
+      "cp"
+    ],
+    [
+      "WeathrRegulateClimate.FN.001",
+      "WeatherProtectionSystem.AC.001",
+      "fl",
+      "Climate commands",
+      "HVAC control signals"
+    ],
+    [
+      "DashDisplayInfo.FN.001",
+      "UrbanDriver.AC.001",
+      "fl",
+      "Vehicle info",
+      "Status visualization"
+    ],
+    [
+      "DashDisplayInfo.FN.001",
+      "DashAlertMaintenance.FN.001",
+      "fl",
+      "System status",
+      "Maintenance indicators"
+    ],
+    [
+      "DashReceiveInput.FN.001",
+      "DashDisplayInfo.FN.001",
+      "fl",
+      "Display request",
+      "Information query"
+    ],
+    [
+      "DashAlertMaintenance.FN.001",
+      "MaintenancePersonnel.AC.001",
+      "fl",
+      "Service alert",
+      "Maintenance notification"
+    ],
+    [
+      "WeatherProtection.FC.001",
+      "UrbanDriver.AC.001",
+      "cp"
+    ],
+    [
+      "WeatherProtection.FC.001",
+      "Passenger.AC.001",
+      "cp"
+    ],
+    [
+      "WeatherProtection.FC.001",
+      "WeatherProtectionSystem.AC.001",
+      "cp"
+    ],
+    [
+      "DashboardOperation.FC.001",
+      "UrbanDriver.AC.001",
+      "cp"
+    ],
+    [
+      "DashboardOperation.FC.001",
+      "MaintenancePersonnel.AC.001",
+      "cp"
+    ]
+  ]
+}

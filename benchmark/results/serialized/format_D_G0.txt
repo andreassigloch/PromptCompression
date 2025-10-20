@@ -1,0 +1,45 @@
+# System: UrbanMobilityVehicle
+
+## Use Cases
+UC:AccessMobilityDashboard - User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations.
+UC:EnjoyAllWeatherProtection - Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options.
+
+## Actors
+AC:UrbanDriver - Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility.
+AC:MaintenancePersonnel - Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service.
+AC:Passenger - Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit.
+AC:WeatherProtectionSystem - Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort.
+
+## Function Chains
+FC:DashboardOperation - Provides interface for vehicle control and monitoring
+FC:WeatherProtection - Ensures comfort in all climate conditions
+
+## Functions
+FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.001)
+FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.001)
+FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.001)
+FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.001)
+
+## Requirements
+RQ:SystemAnalysis - System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.
+
+Primary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.
+
+Key Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.
+
+Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.001)
+
+## Relationships
+
+### Satisfy
+FN:DashDisplayInfo → RQ:SystemAnalysis
+SY:UrbanMobilityVehicle → RQ:SystemAnalysis
+
+### Flow Chains
+AC:UrbanDriver → FN:WeathrRegulateClimate (Comfort settings)
+AC:UrbanDriver → FN:DashReceiveInput (User commands)
+FN:WeathrRegulateClimate → AC:WeatherProtectionSystem (Climate commands)
+FN:DashDisplayInfo → AC:UrbanDriver (Vehicle info)
+FN:DashDisplayInfo → FN:DashAlertMaintenance (System status)
+FN:DashReceiveInput → FN:DashDisplayInfo (Display request)
+FN:DashAlertMaintenance → AC:MaintenancePersonnel (Service alert)
