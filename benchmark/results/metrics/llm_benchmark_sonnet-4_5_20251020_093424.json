@@ -1,0 +1,34 @@
+[
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "haiku-4.5",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 0,
+    "total_tokens": 2319,
+    "response_time_sec": 12.34,
+    "success": true,
+    "timestamp": "2025-10-20 09:34:11",
+    "response": "",
+    "response_preview": ""
+  },
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "sonnet-4.5",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 370,
+    "total_tokens": 2689,
+    "response_time_sec": 12.82,
+    "success": true,
+    "timestamp": "2025-10-20 09:34:24",
+    "response": "Looking at the graph, I'll trace the dependencies of `FN:NavCalculateRoute.002`.\n\n## Direct Dependencies of NavCalculateRoute\n\n### Input Dependencies (Flow Relationships)\n\n1. **FN:NavReceiveDestination.002** - Provides location data\n   - Edge: `FN:NavReceiveDestination.002 -fl-> FN:NavCalculateRoute.002 (Location data)`\n   - This function receives the destination from the driver and passes it to NavCalculateRoute\n\n2. **AC:UrbanInfrastructure.002** - Provides traffic data\n   - Edge: `AC:UrbanInfrastructure.002 -fl-> FN:NavCalculateRoute.002 (Traffic data)`\n   - External actor providing real-time traffic and urban network information\n\n### Output Dependencies (What it serves)\n\n3. **FN:NavProvideDirections.002** - Consumes the calculated route\n   - Edge: `FN:NavCalculateRoute.002 -fl-> FN:NavProvideDirections.002 (Route plan)`\n   - Receives the route plan to provide navigation guidance\n\n### Composition Context\n\n4. **FC:UrbanNavigation.002** - Parent function chain\n   - Edge: `FC:UrbanNavigation.002 -cp-> [FN:NavReceiveDestination.002, FN:NavCalculateRoute.002, FN:NavProvideDirections.002, ...]`\n   - This function is part of the urban navigation function chain\n\n## Summary\n\n`FN:NavCalculateRoute.002` has **2 direct input dependencies**:\n- Location data from `FN:NavReceiveDestination.002`\n- Traffic data from `AC:UrbanInfrastructure.002`\n\nIt produces output for `FN:NavProvideDirections.002`, forming part of the navigation flow chain: **UrbanDriver \u2192 NavReceiveDestination \u2192 NavCalculateRoute \u2192 NavProvideDirections \u2192 Passenger**",
+    "response_preview": "Looking at the graph, I'll trace the dependencies of `FN:NavCalculateRoute.002`.\n\n## Direct Dependencies of NavCalculateRoute\n\n### Input Dependencies (Flow Relationships)\n\n1. **FN:NavReceiveDestination.002** - Provides location data\n   - Edge: `FN:NavReceiveDestination.002 -fl-> FN:NavCalculateRoute.002 (Location data)`\n   - This function receives the destination from the driver and passes it to NavCalculateRoute\n\n2. **AC:UrbanInfrastructure.002** - Provides traffic data\n   - Edge: `AC:UrbanInfr"
+  }
+]

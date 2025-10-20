@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "haiku-4.5",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 0,
+    "total_tokens": 2319,
+    "response_time_sec": 12.03,
+    "success": true,
+    "timestamp": "2025-10-20 09:37:02",
+    "response": "",
+    "response_preview": ""
+  },
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "sonnet-4.5",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 280,
+    "total_tokens": 2599,
+    "response_time_sec": 11.64,
+    "success": true,
+    "timestamp": "2025-10-20 09:37:14",
+    "response": "Looking at the graph data, I'll analyze the dependencies of `FN:NavCalculateRoute.002`.\n\n## Direct Dependencies of NavCalculateRoute\n\nBased on the edge relationships in the graph, `FN:NavCalculateRoute.002` has the following **direct dependencies** (inputs):\n\n### 1. **FN:NavReceiveDestination.002** (Function Input)\n- **Relationship**: `FN:NavReceiveDestination.002 -fl-> FN:NavCalculateRoute.002 (Location data)`\n- **Type**: Flow relationship - provides location data input\n- **Purpose**: Supplies the destination information needed to calculate a route\n\n### 2. **AC:UrbanInfrastructure.002** (External Data Source)\n- **Relationship**: `AC:UrbanInfrastructure.002 -fl-> FN:NavCalculateRoute.002 (Traffic data)`\n- **Type**: Flow relationship - provides traffic data\n- **Purpose**: Supplies real-time urban traffic information needed for route optimization\n\n## Summary\n\n`FN:NavCalculateRoute.002` depends on:\n- **1 internal function**: `FN:NavReceiveDestination.002` (location data)\n- **1 external actor**: `AC:UrbanInfrastructure.002` (traffic data)\n\nThe function takes these two inputs (destination location and current traffic conditions) and calculates an optimal route, which it then passes to `FN:NavProvideDirections.002`.",
+    "response_preview": "Looking at the graph data, I'll analyze the dependencies of `FN:NavCalculateRoute.002`.\n\n## Direct Dependencies of NavCalculateRoute\n\nBased on the edge relationships in the graph, `FN:NavCalculateRoute.002` has the following **direct dependencies** (inputs):\n\n### 1. **FN:NavReceiveDestination.002** (Function Input)\n- **Relationship**: `FN:NavReceiveDestination.002 -fl-> FN:NavCalculateRoute.002 (Location data)`\n- **Type**: Flow relationship - provides location data input\n- **Purpose**: Supplies "
+  },
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "local",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 206,
+    "total_tokens": 2525,
+    "response_time_sec": 13.54,
+    "success": true,
+    "timestamp": "2025-10-20 09:37:27",
+    "response": "To determine what `NavCalculateRoute` depends on, we need to identify the direct dependencies (inputs, data sources, or functions it calls) from the graph.\n\nBased on the provided edges:\n\n1. **NavReceiveDestination**\n    - The node `FN:NavCalculateRoute.002` (NavCalculateRoute) has a direct dependency on `FN:NavReceiveDestination.002` (NavReceiveDestination) as it receives location data from NavReceiveDestination.\n\n2. **UrbanInfrastructure**\n    - The node `AC:UrbanInfrastructure.002` (UrbanInfrastructure) provides traffic data to `FN:NavCalculateRoute.002` (NavCalculateRoute).\n\nThus, the direct dependencies for `NavCalculateRoute` are:\n1. **FN:NavReceiveDestination.002** - for location data.\n2. **AC:UrbanInfrastructure.002** - for traffic data.\n\nSo, `NavCalculateRoute` depends on:\n- **FN:NavReceiveDestination.002**\n- **AC:UrbanInfrastructure.002**",
+    "response_preview": "To determine what `NavCalculateRoute` depends on, we need to identify the direct dependencies (inputs, data sources, or functions it calls) from the graph.\n\nBased on the provided edges:\n\n1. **NavReceiveDestination**\n    - The node `FN:NavCalculateRoute.002` (NavCalculateRoute) has a direct dependency on `FN:NavReceiveDestination.002` (NavReceiveDestination) as it receives location data from NavReceiveDestination.\n\n2. **UrbanInfrastructure**\n    - The node `AC:UrbanInfrastructure.002` (UrbanInfra"
+  }
+]

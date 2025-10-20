@@ -1,0 +1,18 @@
+[
+  {
+    "query_id": "Q1_dependency",
+    "query_type": "dependency",
+    "format": "E",
+    "graph": "G1",
+    "model": "local",
+    "query_text": "Given this graph, what does NavCalculateRoute depend on? List all direct dependencies (inputs, data sources, or functions it calls).",
+    "input_tokens": 2319,
+    "output_tokens": 114,
+    "total_tokens": 2433,
+    "response_time_sec": 28.54,
+    "success": true,
+    "timestamp": "2025-10-20 09:36:39",
+    "response": "NavCalculateRoute depends on the following direct dependencies (inputs, data sources, or functions it calls):\n\n1. FN:NavReceiveDestination.002 (Location data)\n   - This is a flow dependency where FN:NavReceiveDestination.002 provides location data to FN:NavCalculateRoute.002.\n\n2. AC:UrbanInfrastructure.002 (Traffic data)\n   - This is a flow dependency where AC:UrbanInfrastructure.002 provides traffic data to FN:NavCalculateRoute.002.\n\nThese are the direct dependencies specified in the graph that NavCalculateRoute relies on.",
+    "response_preview": "NavCalculateRoute depends on the following direct dependencies (inputs, data sources, or functions it calls):\n\n1. FN:NavReceiveDestination.002 (Location data)\n   - This is a flow dependency where FN:NavReceiveDestination.002 provides location data to FN:NavCalculateRoute.002.\n\n2. AC:UrbanInfrastructure.002 (Traffic data)\n   - This is a flow dependency where AC:UrbanInfrastructure.002 provides traffic data to FN:NavCalculateRoute.002.\n\nThese are the direct dependencies specified in the graph that"
+  }
+]
