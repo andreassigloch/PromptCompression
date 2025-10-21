@@ -19,6 +19,8 @@ build/
 *.swp
 *.swo
 *~
+.claude/
+.claude-flow/
 
 # OS
 .DS_Store
