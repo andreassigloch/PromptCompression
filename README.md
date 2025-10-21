@@ -159,6 +159,48 @@ python3 run_llm_benchmark.py --formats E
 
 ---
 
+### Scheduled Testing (24-Hour Statistical Analysis)
+
+**Purpose:** Flatten network variability by running benchmarks at 2-hour intervals over 24 hours
+
+**Run:**
+```bash
+# Start 24-hour scheduled testing in background
+source venv/bin/activate
+nohup python3 run_scheduled_benchmark.py > benchmark_log.txt 2>&1 &
+
+# Monitor progress
+tail -f benchmark_log.txt
+
+# After 24 hours, generate visualizations
+python3 visualize_results.py
+```
+
+**Custom scheduling:**
+```bash
+# 6 iterations at 3-hour intervals (18 hours)
+python3 run_scheduled_benchmark.py --iterations 6 --interval 3
+
+# Quick test: 3 iterations at 5-minute intervals
+python3 run_scheduled_benchmark.py --iterations 3 --interval 0.083
+```
+
+**Statistical aggregation:**
+- 12 iterations × 32 tests = 384 total tests
+- Calculates mean, std dev, min/max, coefficient of variation
+- Generates 6 charts + statistical summary
+
+**Generated outputs:**
+- `response_times_by_format.png` - Average response times ± std dev
+- `token_usage_by_format.png` - Token efficiency
+- `success_rate_by_format.png` - Query success rates
+- `response_time_distribution.png` - Box plots (variance)
+- `query_complexity_comparison.png` - Performance by query type
+- `network_variability.png` - Consistency metrics
+- `aggregated_summary.md` - Statistical report
+
+---
+
 ## Format E: Recommended Format
 
 **Why Format E (GraphV3+ Compact)?**
@@ -366,13 +408,11 @@ tail -f benchmark_log.txt
 - **[UID_RESEARCH.md](UID_RESEARCH.md)** - Semantic ID strategy
 
 ### Analysis Reports
-- **[HAIKU_SONNET_SPEED_REALITY_CHECK.md](HAIKU_SONNET_SPEED_REALITY_CHECK.md)** - Speed comparison
-- **[LOCAL_VS_CLAUDE_FORMAT_E_ANALYSIS.md](LOCAL_VS_CLAUDE_FORMAT_E_ANALYSIS.md)** - Local model analysis
-- **[QUERY_OPTIMIZATION_RESULTS.md](QUERY_OPTIMIZATION_RESULTS.md)** - Diff-based optimization
+- **[LOCAL_VS_CLAUDE_FORMAT_E_ANALYSIS.md](LOCAL_VS_CLAUDE_FORMAT_E_ANALYSIS.md)** - Local model vs Claude (Format E only)
 
-### Workflow Documentation
-- **[SCHEDULED_TESTING.md](SCHEDULED_TESTING.md)** - 24-hour benchmark workflow
+### Research Documentation
 - **[STRUCTURED_OUTPUT_RESEARCH.md](STRUCTURED_OUTPUT_RESEARCH.md)** - Format E as structured output
+- **[UID_RESEARCH.md](UID_RESEARCH.md)** - Semantic ID strategy details
 
 ---
 
