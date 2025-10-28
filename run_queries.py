@@ -62,6 +62,7 @@ Available Formats:
   A - Flat JSON (baseline, verbose)
   D - GraphV3+ Markdown (human-readable)
   E - GraphV3+ Compact (most efficient)
+  F - Python+Markdown pseudo-code (developer-friendly)
         """
     )
 
@@ -74,8 +75,8 @@ Available Formats:
     parser.add_argument(
         '--format',
         type=str,
-        choices=['A', 'D', 'E'],
-        help='Format to test (A, D, E - B and C removed)'
+        choices=['A', 'D', 'E', 'F'],
+        help='Format to test (A, D, E, F - B and C removed)'
     )
 
     parser.add_argument(
@@ -120,8 +121,8 @@ Available Formats:
         print("Running FULL TEST SUITE")
         print("=" * 70)
         print(f"Queries: {len(available_queries)}")
-        print(f"Formats: 3 (A, D, E)")
-        print(f"Total tests: {len(available_queries) * 3}")
+        print(f"Formats: 4 (A, D, E, F)")
+        print(f"Total tests: {len(available_queries) * 4}")
         print("=" * 70)
         print()
 
@@ -159,7 +160,7 @@ Available Formats:
         print("=" * 70)
         print()
 
-        for format_name in ['A', 'D', 'E']:
+        for format_name in ['A', 'D', 'E', 'F']:
             print(f"Format {format_name}...", end=" ", flush=True)
             result = runner.run_query(args.query, format_name)
 

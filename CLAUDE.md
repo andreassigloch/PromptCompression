@@ -76,11 +76,16 @@ The repository is designed to test multiple serialization formats:
 ### Active Format Variants
 1. **Format A: Flat JSON** - Baseline with full properties (~87-140 tokens/node)
 2. **Format D: GraphV3+ Markdown** - Human-readable text format (~33-45 tokens/node)
-3. **Format E: GraphV3+ Compact** - Ultra-efficient pipe-separated (~26-43 tokens/node)
+3. **Format E: GraphV3+ Compact** - Ultra-efficient pipe-separated (~26-43 tokens/node) **← Production default**
+4. **Format F: Python+Markdown Pseudo-Code** - Developer-friendly format (~32-49 tokens/node)
 
 **Removed Formats:**
 - **Format B**: Minimal JSON removed from test cycle (2025-10-20)
 - **Format C**: Hybrid JSON removed after underperforming Format B by 20-33%
+
+**Format Selection Guide:**
+- **Format E**: Production queries (token efficiency priority, 8-22% cheaper than F)
+- **Format F**: Development workflows (human readability priority, Python-like syntax)
 
 ### Test Matrix Dimensions
 - **Graph sizes**: G0 (14 nodes for local models), G1 (50 nodes), G3 (200 nodes)
@@ -120,7 +125,7 @@ All formats should:
 - Include minimal but sufficient context (desc, file location if applicable)
 - Optimize for LLM parsing patterns
 
-### Example Format E (Compact - Recommended)
+### Example Format E (Compact - Production Default)
 ```
 ## Nodes
 FN:ParseInput.001|FN:ValidateData.001
@@ -135,7 +140,36 @@ FN:ParseInput.001 -sf-> RQ:ParseInput.001
 - ASCII-only operators (no Unicode encoding issues)
 - 26-45 tokens/node (most efficient)
 - Simple, consistent edge format: `-type->`
-- Best LLM performance (87.5% success rate, fastest response time)
+- Best LLM performance (100% success rate, fastest response time)
+
+### Example Format F (Python+Markdown - Developer-Friendly)
+```python
+# === Graph Name ===
+
+## Nodes
+
+### Functions (FUNC)
+ParseInput = "FN:ParseInput.001"  # Parse user input
+ValidateData = "FN:ValidateData.001"  # Validate parsed data
+
+### Requirements (REQ)
+ParseReq = "RQ:ParseInput.001"  # Input parsing requirement
+
+## Relationships
+
+### Flow (flow)
+ParseInput >> ValidateData: "parsed data"
+
+### Satisfy (satisfy)
+ParseInput -> ParseReq
+```
+
+**Format F Benefits:**
+- Python-like syntax (high LLM training coverage, familiar to developers)
+- Markdown structure (clear sections, IDE support)
+- 32-49 tokens/node (only 8-22% more than Format E)
+- Superior human readability
+- 100% LLM comprehension (equal to Format E)
 
 ## Python Development
 
@@ -201,6 +235,12 @@ source venv/bin/activate && python3 run_queries.py --all --model local
 - `--model haiku-4.5` - Uses Claude Haiku 4.5 (fast, cost-effective)
 - `--model sonnet-4.5` - Uses Claude Sonnet 4.5 (balanced performance)
 - `--model local` - Uses local LLM at http://192.168.78.202:1234/v1/ (OpenAI-compatible API)
+
+**Available Formats:**
+- A: Flat JSON (baseline, ~87-140 tokens/node)
+- D: GraphV3+ Markdown (~33-45 tokens/node)
+- E: GraphV3+ Compact (~26-43 tokens/node) **← Production default**
+- F: Python+Markdown Pseudo-Code (~32-49 tokens/node) **← Developer-friendly**
 
 **Available Queries:**
 - Q1_dependency - Find dependencies of a function

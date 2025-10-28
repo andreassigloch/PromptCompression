@@ -1,0 +1,469 @@
+# === Systems Engineering Graph ===
+
+## Nodes
+
+### Systems (SYS)
+UrbanMobilityVehicle = "SY:UrbanMobilityVehicle.006"  # A vehicle system designed specifically for efficient, sus...
+
+### Use Cases (UC)
+AccessMobilityDashboard = "UC:AccessMobilityDashboard.006"  # User interacts with an intuitive interface displaying cri...
+EnjoyAllWeatherProtection = "UC:EnjoyAllWeatherProtection.006"  # Driver and passengers remain comfortable regardless of cl...
+IntegrateWithCityServices = "UC:IntegrateWithCityServices.004"  # User connects with urban infrastructure to enhance the ov...
+MaintainHighwaySpeeds = "UC:MaintainHighwaySpeeds.004"  # Driver seamlessly transitions between city streets and hi...
+NavigateUrbanEnvironment = "UC:NavigateUrbanEnvironment.004"  # Driver efficiently navigates through congested city stree...
+OptimizeEnergyUsage = "UC:OptimizeEnergyUsage.004"  # User maximizes vehicle range and efficiency while reducin...
+ParkInLimitedSpaces = "UC:ParkInLimitedSpaces.004"  # Driver easily secures parking in crowded urban environmen...
+TransportEverydayItems = "UC:TransportEverydayItems.004"  # Urban driver easily carries groceries, sports equipment, ...
+TravelExtendedDistance = "UC:TravelExtendedDistance.004"  # Urban commuter confidently completes longer trips (up to ...
+
+### Actors (ACTOR)
+CargoManagementSystem = "AC:CargoManagementSystem.004"  # Storage and organization features of the vehicle. Acts as...
+EnvironmentalSystems = "AC:EnvironmentalSystems.004"  # Vehicle components managing energy consumption and enviro...
+MaintenancePersonnel = "AC:MaintenancePersonnel.006"  # Technicians responsible for vehicle upkeep and servicing....
+Passenger = "AC:Passenger.006"  # Individual transported by the vehicle who benefits from c...
+PowertrainSystem = "AC:PowertrainSystem.004"  # Components responsible for vehicle propulsion and perform...
+UrbanCommuter = "AC:UrbanCommuter.004"  # Regular traveler making consistent journeys between home ...
+UrbanDriver = "AC:UrbanDriver.006"  # Primary operator of the vehicle who navigates through cit...
+UrbanInfrastructure = "AC:UrbanInfrastructure.004"  # City systems including traffic management, parking facili...
+WeatherProtectionSystem = "AC:WeatherProtectionSystem.006"  # Vehicle components that shield occupants from environment...
+
+### Function Chains (FCHAIN)
+CargoManagement = "FC:CargoManagement.004"  # Facilitates transport of everyday items
+CityIntegration = "FC:CityIntegration.004"  # Connects with urban services and infrastructure
+CompactParking = "FC:CompactParking.004"  # Enables parking in limited urban spaces
+DashboardOperation = "FC:DashboardOperation.006"  # Provides interface for vehicle control and monitoring
+EnergyOptimization = "FC:EnergyOptimization.004"  # Maximizes range while minimizing environmental impact
+ExtendedTravel = "FC:ExtendedTravel.004"  # Supports longer commutes up to 65km
+HighwayOperation = "FC:HighwayOperation.004"  # Enables confident highway travel
+UrbanNavigation = "FC:UrbanNavigation.004"  # Guides driver through urban environment
+WeatherProtection = "FC:WeatherProtection.006"  # Ensures comfort in all climate conditions
+
+### Functions (FUNC)
+CargoConfigureSpace = "FN:CargoConfigureSpace.004"  # Adjusts internal storage layout
+CargoSecureItems = "FN:CargoSecureItems.004"  # Safely stores transported goods
+CityConnectServices = "FN:CityConnectServices.004"  # Interfaces with urban infrastructure
+CityExchangeData = "FN:CityExchangeData.004"  # Shares and receives city information
+DashAlertMaintenance = "FN:DashAlertMaintenance.006"  # Notifies of service requirements
+DashDisplayInfo = "FN:DashDisplayInfo.006"  # Presents critical vehicle information
+DashReceiveInput = "FN:DashReceiveInput.006"  # Processes user interface commands
+DistMonitorCapacity = "FN:DistMonitorCapacity.004"  # Tracks remaining range accurately
+DistOptimizeRange = "FN:DistOptimizeRange.004"  # Maximizes distance per energy unit
+EnergyMonitorUsage = "FN:EnergyMonitorUsage.004"  # Tracks real-time energy consumption
+EnergyOptimizeDrive = "FN:EnergyOptimizeDrive.004"  # Adjusts systems for maximum efficiency
+EnergyReportStatus = "FN:EnergyReportStatus.004"  # Provides feedback on efficiency metrics
+HighwayMaintainSpeed = "FN:HighwayMaintainSpeed.004"  # Sustains higher velocity for expressways
+HighwayManageSafety = "FN:HighwayManageSafety.004"  # Ensures safe operation at highway speeds
+NavCalculateRoute = "FN:NavCalculateRoute.004"  # Determines optimal route based on traffic and preferences
+NavProvideDirections = "FN:NavProvideDirections.004"  # Delivers turn-by-turn guidance to driver
+NavReceiveDestination = "FN:NavReceiveDestination.004"  # Processes destination input from driver
+ParkAssistManeuver = "FN:ParkAssistManeuver.004"  # Guides driver into tight parking spaces
+ParkIdentifySpaces = "FN:ParkIdentifySpaces.004"  # Detects available parking spots
+WeathrProtectOccupants = "FN:WeathrProtectOccupants.004"  # Shields from external elements
+WeathrRegulateClimate = "FN:WeathrRegulateClimate.006"  # Maintains comfortable interior environment
+
+### Requirements (REQ)
+AccuracyRequirement = "RQ:AccuracyRequirement.002"  # Requirement specifying accuracy constraints
+AccuracyRequirement1 = "RQ:AccuracyRequirement1.002"  # Requirement specifying accuracy constraints
+AccuracyRequirement2 = "RQ:AccuracyRequirement2.002"  # Requirement specifying accuracy constraints
+AccuracyRequirement3 = "RQ:AccuracyRequirement3.002"  # Requirement specifying accuracy constraints
+AccuracyRequirement4 = "RQ:AccuracyRequirement4.002"  # Requirement specifying accuracy constraints
+ComplianceRequirement = "RQ:ComplianceRequirement.002"  # Requirement specifying compliance constraints
+ComplianceRequirement1 = "RQ:ComplianceRequirement1.002"  # Requirement specifying compliance constraints
+ComplianceRequirement2 = "RQ:ComplianceRequirement2.002"  # Requirement specifying compliance constraints
+ComplianceRequirement3 = "RQ:ComplianceRequirement3.002"  # Requirement specifying compliance constraints
+ComplianceRequirement4 = "RQ:ComplianceRequirement4.002"  # Requirement specifying compliance constraints
+EfficiencyRequirement = "RQ:EfficiencyRequirement.002"  # Requirement specifying efficiency constraints
+EfficiencyRequirement1 = "RQ:EfficiencyRequirement1.002"  # Requirement specifying efficiency constraints
+EfficiencyRequirement2 = "RQ:EfficiencyRequirement2.002"  # Requirement specifying efficiency constraints
+EfficiencyRequirement3 = "RQ:EfficiencyRequirement3.002"  # Requirement specifying efficiency constraints
+EfficiencyRequirement4 = "RQ:EfficiencyRequirement4.002"  # Requirement specifying efficiency constraints
+MaintainabilityRequirement = "RQ:MaintainabilityRequirement.006"  # Requirement specifying maintainability constraints
+MaintainabilityRequirement1 = "RQ:MaintainabilityRequirement1.007"  # Requirement specifying maintainability constraints
+MaintainabilityRequirement2 = "RQ:MaintainabilityRequirement2.008"  # Requirement specifying maintainability constraints
+MaintainabilityRequirement3 = "RQ:MaintainabilityRequirement3.009"  # Requirement specifying maintainability constraints
+MaintainabilityRequirement4 = "RQ:MaintainabilityRequirement4.010"  # Requirement specifying maintainability constraints
+PerformanceRequirement = "RQ:PerformanceRequirement.002"  # Requirement specifying performance constraints
+PerformanceRequirement1 = "RQ:PerformanceRequirement1.002"  # Requirement specifying performance constraints
+PerformanceRequirement2 = "RQ:PerformanceRequirement2.002"  # Requirement specifying performance constraints
+PerformanceRequirement3 = "RQ:PerformanceRequirement3.002"  # Requirement specifying performance constraints
+PerformanceRequirement4 = "RQ:PerformanceRequirement4.002"  # Requirement specifying performance constraints
+ReliabilityRequirement = "RQ:ReliabilityRequirement.002"  # Requirement specifying reliability constraints
+ReliabilityRequirement1 = "RQ:ReliabilityRequirement1.002"  # Requirement specifying reliability constraints
+ReliabilityRequirement2 = "RQ:ReliabilityRequirement2.002"  # Requirement specifying reliability constraints
+ReliabilityRequirement3 = "RQ:ReliabilityRequirement3.002"  # Requirement specifying reliability constraints
+ReliabilityRequirement4 = "RQ:ReliabilityRequirement4.002"  # Requirement specifying reliability constraints
+SafetyRequirement = "RQ:SafetyRequirement.002"  # Requirement specifying safety constraints
+SafetyRequirement1 = "RQ:SafetyRequirement1.002"  # Requirement specifying safety constraints
+SafetyRequirement2 = "RQ:SafetyRequirement2.002"  # Requirement specifying safety constraints
+SafetyRequirement3 = "RQ:SafetyRequirement3.002"  # Requirement specifying safety constraints
+SafetyRequirement4 = "RQ:SafetyRequirement4.002"  # Requirement specifying safety constraints
+ScalabilityRequirement = "RQ:ScalabilityRequirement.002"  # Requirement specifying scalability constraints
+ScalabilityRequirement1 = "RQ:ScalabilityRequirement1.002"  # Requirement specifying scalability constraints
+ScalabilityRequirement2 = "RQ:ScalabilityRequirement2.002"  # Requirement specifying scalability constraints
+ScalabilityRequirement3 = "RQ:ScalabilityRequirement3.002"  # Requirement specifying scalability constraints
+ScalabilityRequirement4 = "RQ:ScalabilityRequirement4.002"  # Requirement specifying scalability constraints
+SecurityRequirement = "RQ:SecurityRequirement.002"  # Requirement specifying security constraints
+SecurityRequirement1 = "RQ:SecurityRequirement1.002"  # Requirement specifying security constraints
+SecurityRequirement2 = "RQ:SecurityRequirement2.002"  # Requirement specifying security constraints
+SecurityRequirement3 = "RQ:SecurityRequirement3.002"  # Requirement specifying security constraints
+SecurityRequirement4 = "RQ:SecurityRequirement4.002"  # Requirement specifying security constraints
+SystemAnalysis = "RQ:SystemAnalysis.006"  # System Boundaries: The UrbanMobilityVehicle encompasses t...
+UsabilityRequirement = "RQ:UsabilityRequirement.002"  # Requirement specifying usability constraints
+UsabilityRequirement1 = "RQ:UsabilityRequirement1.002"  # Requirement specifying usability constraints
+UsabilityRequirement2 = "RQ:UsabilityRequirement2.002"  # Requirement specifying usability constraints
+UsabilityRequirement3 = "RQ:UsabilityRequirement3.002"  # Requirement specifying usability constraints
+UsabilityRequirement4 = "RQ:UsabilityRequirement4.002"  # Requirement specifying usability constraints
+
+### Tests (TEST)
+AcceptanceTest = "TS:AcceptanceTest.002"  # Test validating acceptance behavior
+AcceptanceTest1 = "TS:AcceptanceTest1.002"  # Test validating acceptance behavior
+AcceptanceTest2 = "TS:AcceptanceTest2.002"  # Test validating acceptance behavior
+AcceptanceTest3 = "TS:AcceptanceTest3.002"  # Test validating acceptance behavior
+AcceptanceTest4 = "TS:AcceptanceTest4.002"  # Test validating acceptance behavior
+AcceptanceTest5 = "TS:AcceptanceTest5.002"  # Test validating acceptance behavior
+AcceptanceTest6 = "TS:AcceptanceTest6.002"  # Test validating acceptance behavior
+AcceptanceTest7 = "TS:AcceptanceTest7.002"  # Test validating acceptance behavior
+AcceptanceTest8 = "TS:AcceptanceTest8.002"  # Test validating acceptance behavior
+IntegrationTest = "TS:IntegrationTest.002"  # Test validating integration behavior
+IntegrationTest1 = "TS:IntegrationTest1.002"  # Test validating integration behavior
+IntegrationTest2 = "TS:IntegrationTest2.002"  # Test validating integration behavior
+IntegrationTest3 = "TS:IntegrationTest3.002"  # Test validating integration behavior
+IntegrationTest4 = "TS:IntegrationTest4.002"  # Test validating integration behavior
+IntegrationTest5 = "TS:IntegrationTest5.002"  # Test validating integration behavior
+IntegrationTest6 = "TS:IntegrationTest6.002"  # Test validating integration behavior
+IntegrationTest7 = "TS:IntegrationTest7.002"  # Test validating integration behavior
+IntegrationTest8 = "TS:IntegrationTest8.002"  # Test validating integration behavior
+IntegrationTest9 = "TS:IntegrationTest9.002"  # Test validating integration behavior
+PerformanceTest = "TS:PerformanceTest.002"  # Test validating performance behavior
+PerformanceTest1 = "TS:PerformanceTest1.002"  # Test validating performance behavior
+PerformanceTest2 = "TS:PerformanceTest2.002"  # Test validating performance behavior
+PerformanceTest3 = "TS:PerformanceTest3.002"  # Test validating performance behavior
+PerformanceTest4 = "TS:PerformanceTest4.002"  # Test validating performance behavior
+PerformanceTest5 = "TS:PerformanceTest5.002"  # Test validating performance behavior
+PerformanceTest6 = "TS:PerformanceTest6.002"  # Test validating performance behavior
+PerformanceTest7 = "TS:PerformanceTest7.002"  # Test validating performance behavior
+PerformanceTest8 = "TS:PerformanceTest8.002"  # Test validating performance behavior
+PerformanceTest9 = "TS:PerformanceTest9.002"  # Test validating performance behavior
+RegressionTest = "TS:RegressionTest.002"  # Test validating regression behavior
+RegressionTest1 = "TS:RegressionTest1.002"  # Test validating regression behavior
+RegressionTest2 = "TS:RegressionTest2.002"  # Test validating regression behavior
+RegressionTest3 = "TS:RegressionTest3.002"  # Test validating regression behavior
+RegressionTest4 = "TS:RegressionTest4.002"  # Test validating regression behavior
+RegressionTest5 = "TS:RegressionTest5.002"  # Test validating regression behavior
+RegressionTest6 = "TS:RegressionTest6.002"  # Test validating regression behavior
+RegressionTest7 = "TS:RegressionTest7.002"  # Test validating regression behavior
+RegressionTest8 = "TS:RegressionTest8.002"  # Test validating regression behavior
+RegressionTest9 = "TS:RegressionTest9.002"  # Test validating regression behavior
+SafetyTest = "TS:SafetyTest.002"  # Test validating safety behavior
+SafetyTest1 = "TS:SafetyTest1.002"  # Test validating safety behavior
+SafetyTest2 = "TS:SafetyTest2.002"  # Test validating safety behavior
+SafetyTest3 = "TS:SafetyTest3.002"  # Test validating safety behavior
+SafetyTest4 = "TS:SafetyTest4.002"  # Test validating safety behavior
+SafetyTest5 = "TS:SafetyTest5.002"  # Test validating safety behavior
+SafetyTest6 = "TS:SafetyTest6.002"  # Test validating safety behavior
+SafetyTest7 = "TS:SafetyTest7.002"  # Test validating safety behavior
+SafetyTest8 = "TS:SafetyTest8.002"  # Test validating safety behavior
+SafetyTest9 = "TS:SafetyTest9.002"  # Test validating safety behavior
+StressTest = "TS:StressTest.002"  # Test validating stress behavior
+StressTest1 = "TS:StressTest1.002"  # Test validating stress behavior
+StressTest2 = "TS:StressTest2.002"  # Test validating stress behavior
+StressTest3 = "TS:StressTest3.002"  # Test validating stress behavior
+StressTest4 = "TS:StressTest4.002"  # Test validating stress behavior
+StressTest5 = "TS:StressTest5.002"  # Test validating stress behavior
+StressTest6 = "TS:StressTest6.002"  # Test validating stress behavior
+StressTest7 = "TS:StressTest7.002"  # Test validating stress behavior
+StressTest8 = "TS:StressTest8.002"  # Test validating stress behavior
+SystemTest = "TS:SystemTest.002"  # Test validating system behavior
+SystemTest1 = "TS:SystemTest1.002"  # Test validating system behavior
+SystemTest2 = "TS:SystemTest2.002"  # Test validating system behavior
+SystemTest3 = "TS:SystemTest3.002"  # Test validating system behavior
+SystemTest4 = "TS:SystemTest4.002"  # Test validating system behavior
+SystemTest5 = "TS:SystemTest5.002"  # Test validating system behavior
+SystemTest6 = "TS:SystemTest6.002"  # Test validating system behavior
+SystemTest7 = "TS:SystemTest7.002"  # Test validating system behavior
+SystemTest8 = "TS:SystemTest8.002"  # Test validating system behavior
+SystemTest9 = "TS:SystemTest9.002"  # Test validating system behavior
+UnitTest = "TS:UnitTest.002"  # Test validating unit behavior
+UnitTest1 = "TS:UnitTest1.002"  # Test validating unit behavior
+UnitTest2 = "TS:UnitTest2.002"  # Test validating unit behavior
+UnitTest3 = "TS:UnitTest3.002"  # Test validating unit behavior
+UnitTest4 = "TS:UnitTest4.002"  # Test validating unit behavior
+UnitTest5 = "TS:UnitTest5.002"  # Test validating unit behavior
+UnitTest6 = "TS:UnitTest6.002"  # Test validating unit behavior
+UnitTest7 = "TS:UnitTest7.002"  # Test validating unit behavior
+UnitTest8 = "TS:UnitTest8.002"  # Test validating unit behavior
+UnitTest9 = "TS:UnitTest9.002"  # Test validating unit behavior
+
+### Modules (MOD)
+ActuatorModule = "MD:ActuatorModule.002"  # Module responsible for actuator functionality
+ClimateModule = "MD:ClimateModule.002"  # Module responsible for climate functionality
+ComfortModule = "MD:ComfortModule.002"  # Module responsible for comfort functionality
+ConnectivityModule = "MD:ConnectivityModule.002"  # Module responsible for connectivity functionality
+ControlModule = "MD:ControlModule.002"  # Module responsible for control functionality
+DiagnosticsModule = "MD:DiagnosticsModule.002"  # Module responsible for diagnostics functionality
+EnergyModule = "MD:EnergyModule.002"  # Module responsible for energy functionality
+EnergyModule1 = "MD:EnergyModule1.002"  # Module responsible for energy1 functionality
+NavigationModule = "MD:NavigationModule.002"  # Module responsible for navigation functionality
+NavigationModule1 = "MD:NavigationModule1.002"  # Module responsible for navigation1 functionality
+PowertrainModule = "MD:PowertrainModule.002"  # Module responsible for powertrain functionality
+SafetyModule = "MD:SafetyModule.002"  # Module responsible for safety functionality
+SafetyModule1 = "MD:SafetyModule1.002"  # Module responsible for safety1 functionality
+SensorModule = "MD:SensorModule.002"  # Module responsible for sensor functionality
+StorageModule = "MD:StorageModule.002"  # Module responsible for storage functionality
+
+### Schemas (SCHEMA)
+ControlCommands = "SC:ControlCommands.002"  # Data structure definition for ControlCommands
+EnergyMetrics = "SC:EnergyMetrics.002"  # Data structure definition for EnergyMetrics
+NavigationRoute = "SC:NavigationRoute.002"  # Data structure definition for NavigationRoute
+SensorReadings = "SC:SensorReadings.002"  # Data structure definition for SensorReadings
+SessionData = "SC:SessionData.002"  # Data structure definition for SessionData
+UserCredentials = "SC:UserCredentials.002"  # Data structure definition for UserCredentials
+VehicleState = "SC:VehicleState.002"  # Data structure definition for VehicleState
+
+## Relationships
+
+### Composition (compose)
+UrbanMobilityVehicle >> AccessMobilityDashboard
+AccessMobilityDashboard >> UrbanDriver
+AccessMobilityDashboard >> MaintenancePersonnel
+AccessMobilityDashboard >> DashboardOperation
+DashboardOperation >> DashReceiveInput
+DashboardOperation >> DashDisplayInfo
+DashboardOperation >> DashAlertMaintenance
+UrbanMobilityVehicle >> EnjoyAllWeatherProtection
+EnjoyAllWeatherProtection >> Passenger
+EnjoyAllWeatherProtection >> WeatherProtectionSystem
+EnjoyAllWeatherProtection >> WeatherProtection
+WeatherProtection >> WeathrRegulateClimate
+WeatherProtection >> WeathrProtectOccupants
+UrbanMobilityVehicle >> IntegrateWithCityServices
+IntegrateWithCityServices >> UrbanInfrastructure
+IntegrateWithCityServices >> CityIntegration
+CityIntegration >> CityConnectServices
+CityIntegration >> CityExchangeData
+UrbanMobilityVehicle >> MaintainHighwaySpeeds
+MaintainHighwaySpeeds >> PowertrainSystem
+MaintainHighwaySpeeds >> HighwayOperation
+HighwayOperation >> HighwayMaintainSpeed
+HighwayOperation >> HighwayManageSafety
+UrbanMobilityVehicle >> NavigateUrbanEnvironment
+NavigateUrbanEnvironment >> UrbanNavigation
+UrbanNavigation >> NavReceiveDestination
+UrbanNavigation >> NavCalculateRoute
+UrbanNavigation >> NavProvideDirections
+UrbanMobilityVehicle >> OptimizeEnergyUsage
+OptimizeEnergyUsage >> EnvironmentalSystems
+OptimizeEnergyUsage >> EnergyOptimization
+EnergyOptimization >> EnergyMonitorUsage
+EnergyOptimization >> EnergyOptimizeDrive
+EnergyOptimization >> EnergyReportStatus
+UrbanMobilityVehicle >> ParkInLimitedSpaces
+ParkInLimitedSpaces >> CompactParking
+CompactParking >> ParkIdentifySpaces
+CompactParking >> ParkAssistManeuver
+UrbanMobilityVehicle >> TransportEverydayItems
+TransportEverydayItems >> CargoManagementSystem
+TransportEverydayItems >> CargoManagement
+CargoManagement >> CargoConfigureSpace
+CargoManagement >> CargoSecureItems
+UrbanMobilityVehicle >> TravelExtendedDistance
+TravelExtendedDistance >> UrbanCommuter
+TravelExtendedDistance >> ExtendedTravel
+ExtendedTravel >> DistMonitorCapacity
+ExtendedTravel >> DistOptimizeRange
+NavigateUrbanEnvironment >> UrbanDriver
+NavigateUrbanEnvironment >> Passenger
+NavigateUrbanEnvironment >> UrbanInfrastructure
+OptimizeEnergyUsage >> UrbanDriver
+ParkInLimitedSpaces >> UrbanDriver
+ParkInLimitedSpaces >> UrbanInfrastructure
+IntegrateWithCityServices >> UrbanDriver
+TransportEverydayItems >> UrbanDriver
+EnjoyAllWeatherProtection >> UrbanDriver
+TravelExtendedDistance >> EnvironmentalSystems
+TravelExtendedDistance >> PowertrainSystem
+MaintainHighwaySpeeds >> UrbanDriver
+UrbanNavigation >> UrbanDriver
+UrbanNavigation >> Passenger
+UrbanNavigation >> UrbanInfrastructure
+CompactParking >> UrbanDriver
+CompactParking >> UrbanInfrastructure
+EnergyOptimization >> UrbanDriver
+EnergyOptimization >> EnvironmentalSystems
+CargoManagement >> UrbanDriver
+CargoManagement >> CargoManagementSystem
+WeatherProtection >> UrbanDriver
+WeatherProtection >> Passenger
+WeatherProtection >> WeatherProtectionSystem
+HighwayOperation >> UrbanDriver
+HighwayOperation >> PowertrainSystem
+ExtendedTravel >> EnvironmentalSystems
+ExtendedTravel >> UrbanCommuter
+ExtendedTravel >> PowertrainSystem
+DashboardOperation >> UrbanDriver
+DashboardOperation >> MaintenancePersonnel
+CityIntegration >> UrbanDriver
+CityIntegration >> UrbanInfrastructure
+UrbanMobilityVehicle >> NavigationModule
+UrbanMobilityVehicle >> EnergyModule
+UrbanMobilityVehicle >> SafetyModule
+UrbanMobilityVehicle >> ComfortModule
+UrbanMobilityVehicle >> ConnectivityModule
+UrbanMobilityVehicle >> DiagnosticsModule
+UrbanMobilityVehicle >> StorageModule
+UrbanMobilityVehicle >> ClimateModule
+UrbanMobilityVehicle >> PowertrainModule
+UrbanMobilityVehicle >> SensorModule
+UrbanMobilityVehicle >> ActuatorModule
+UrbanMobilityVehicle >> ControlModule
+UrbanMobilityVehicle >> NavigationModule1
+UrbanMobilityVehicle >> EnergyModule1
+UrbanMobilityVehicle >> SafetyModule1
+
+### Flow (flow)
+UrbanDriver >> NavReceiveDestination: "Destination input"
+UrbanDriver >> EnergyMonitorUsage: "Driving behavior"
+UrbanDriver >> CargoConfigureSpace: "Storage request"
+UrbanDriver >> WeathrRegulateClimate: "Comfort settings"
+UrbanDriver >> HighwayMaintainSpeed: "Speed request"
+UrbanDriver >> DashReceiveInput: "User commands"
+UrbanDriver >> CityConnectServices: "Service request"
+UrbanInfrastructure >> NavCalculateRoute: "Traffic data"
+UrbanInfrastructure >> ParkIdentifySpaces: "Parking data"
+UrbanInfrastructure >> CityExchangeData: "Urban data"
+EnvironmentalSystems >> EnergyReportStatus: "System status"
+EnvironmentalSystems >> DistMonitorCapacity: "Energy data"
+UrbanCommuter >> DistOptimizeRange: "Commute request"
+WeatherProtectionSystem >> WeathrProtectOccupants: "System status"
+CargoManagementSystem >> CargoSecureItems: "Cargo status"
+PowertrainSystem >> UrbanCommuter: "Range assurance"
+PowertrainSystem >> HighwayManageSafety: "Speed data"
+NavReceiveDestination >> NavCalculateRoute: "Location data"
+NavCalculateRoute >> NavProvideDirections: "Route plan"
+NavProvideDirections >> Passenger: "Navigation guidance"
+ParkIdentifySpaces >> ParkAssistManeuver: "Space location"
+ParkAssistManeuver >> UrbanDriver: "Parking guidance"
+EnergyMonitorUsage >> EnergyOptimizeDrive: "Usage metrics"
+EnergyOptimizeDrive >> EnvironmentalSystems: "Efficiency commands"
+EnergyReportStatus >> UrbanDriver: "Efficiency report"
+CargoConfigureSpace >> CargoManagementSystem: "Layout command"
+CargoSecureItems >> UrbanDriver: "Secured confirmation"
+WeathrRegulateClimate >> WeatherProtectionSystem: "Climate commands"
+WeathrProtectOccupants >> Passenger: "Comfort environment"
+HighwayMaintainSpeed >> PowertrainSystem: "Power command"
+HighwayManageSafety >> UrbanDriver: "Safety status"
+DistOptimizeRange >> EnvironmentalSystems: "Efficiency mode"
+DistMonitorCapacity >> PowertrainSystem: "Range parameters"
+DashDisplayInfo >> UrbanDriver: "Vehicle info"
+DashDisplayInfo >> DashAlertMaintenance: "System status"
+DashReceiveInput >> DashDisplayInfo: "Display request"
+DashAlertMaintenance >> MaintenancePersonnel: "Service alert"
+CityConnectServices >> UrbanInfrastructure: "Access request"
+CityExchangeData >> UrbanDriver: "Service info"
+
+### Satisfy (satisfy)
+DashDisplayInfo -> SystemAnalysis
+UrbanMobilityVehicle -> SystemAnalysis
+NavReceiveDestination -> SystemAnalysis
+ParkAssistManeuver -> SystemAnalysis
+EnergyOptimizeDrive -> SystemAnalysis
+CargoSecureItems -> SystemAnalysis
+WeathrProtectOccupants -> SystemAnalysis
+HighwayManageSafety -> SystemAnalysis
+DistMonitorCapacity -> SystemAnalysis
+CityExchangeData -> SystemAnalysis
+NavCalculateRoute -> SystemAnalysis
+WeathrRegulateClimate -> SystemAnalysis
+DashReceiveInput -> SystemAnalysis
+EnergyReportStatus -> SystemAnalysis
+NavProvideDirections -> SystemAnalysis
+CargoConfigureSpace -> SystemAnalysis
+HighwayMaintainSpeed -> SystemAnalysis
+EnergyMonitorUsage -> SystemAnalysis
+ParkIdentifySpaces -> SystemAnalysis
+CityConnectServices -> SystemAnalysis
+DistOptimizeRange -> SystemAnalysis
+DashAlertMaintenance -> SystemAnalysis
+
+### Verify (verify)
+PerformanceRequirement ~> UnitTest
+ScalabilityRequirement4 ~> IntegrationTest
+SystemAnalysis ~> SystemTest
+ReliabilityRequirement4 ~> PerformanceTest
+SafetyRequirement2 ~> SafetyTest
+UsabilityRequirement4 ~> RegressionTest
+ScalabilityRequirement ~> AcceptanceTest
+MaintainabilityRequirement ~> StressTest
+SecurityRequirement3 ~> UnitTest1
+AccuracyRequirement2 ~> IntegrationTest1
+ReliabilityRequirement3 ~> SystemTest1
+MaintainabilityRequirement4 ~> PerformanceTest1
+SecurityRequirement2 ~> SafetyTest1
+PerformanceRequirement1 ~> RegressionTest1
+EfficiencyRequirement4 ~> AcceptanceTest1
+SafetyRequirement3 ~> StressTest1
+EfficiencyRequirement3 ~> UnitTest2
+ComplianceRequirement ~> IntegrationTest2
+AccuracyRequirement ~> SystemTest2
+ComplianceRequirement2 ~> PerformanceTest2
+PerformanceRequirement3 ~> SafetyTest2
+ScalabilityRequirement3 ~> RegressionTest2
+SafetyRequirement1 ~> AcceptanceTest2
+EfficiencyRequirement ~> StressTest2
+ReliabilityRequirement2 ~> UnitTest3
+SecurityRequirement ~> IntegrationTest3
+PerformanceRequirement2 ~> SystemTest3
+EfficiencyRequirement2 ~> PerformanceTest3
+MaintainabilityRequirement3 ~> SafetyTest3
+AccuracyRequirement1 ~> RegressionTest3
+EfficiencyRequirement1 ~> AcceptanceTest3
+UsabilityRequirement3 ~> StressTest3
+UsabilityRequirement ~> UnitTest4
+MaintainabilityRequirement2 ~> IntegrationTest4
+UsabilityRequirement1 ~> SystemTest4
+AccuracyRequirement4 ~> PerformanceTest4
+ReliabilityRequirement1 ~> SafetyTest4
+ComplianceRequirement4 ~> RegressionTest4
+MaintainabilityRequirement1 ~> AcceptanceTest4
+UsabilityRequirement2 ~> StressTest4
+PerformanceRequirement4 ~> UnitTest5
+ScalabilityRequirement1 ~> IntegrationTest5
+SecurityRequirement4 ~> SystemTest5
+ReliabilityRequirement ~> PerformanceTest5
+ScalabilityRequirement2 ~> SafetyTest5
+ComplianceRequirement1 ~> RegressionTest5
+ComplianceRequirement3 ~> AcceptanceTest5
+SafetyRequirement4 ~> StressTest5
+AccuracyRequirement3 ~> UnitTest6
+SafetyRequirement ~> IntegrationTest6
+SecurityRequirement1 ~> SystemTest6
+SystemAnalysis ~> PerformanceTest6
+PerformanceRequirement ~> SafetyTest6
+ReliabilityRequirement ~> RegressionTest6
+SafetyRequirement ~> AcceptanceTest6
+EfficiencyRequirement ~> StressTest6
+UsabilityRequirement ~> UnitTest7
+MaintainabilityRequirement ~> IntegrationTest7
+ScalabilityRequirement ~> SystemTest7
+SecurityRequirement ~> PerformanceTest7
+ComplianceRequirement ~> SafetyTest7
+AccuracyRequirement ~> RegressionTest7
+PerformanceRequirement1 ~> AcceptanceTest7
+ReliabilityRequirement1 ~> StressTest7
+SafetyRequirement1 ~> UnitTest8
+EfficiencyRequirement1 ~> IntegrationTest8
+UsabilityRequirement1 ~> SystemTest8
+MaintainabilityRequirement1 ~> PerformanceTest8
+ScalabilityRequirement1 ~> SafetyTest8
+SecurityRequirement1 ~> RegressionTest8
+ComplianceRequirement1 ~> AcceptanceTest8
+AccuracyRequirement1 ~> StressTest8
+PerformanceRequirement2 ~> UnitTest9
+ReliabilityRequirement2 ~> IntegrationTest9
+SafetyRequirement2 ~> SystemTest9
+EfficiencyRequirement2 ~> PerformanceTest9
+UsabilityRequirement2 ~> SafetyTest9
+MaintainabilityRequirement2 ~> RegressionTest9
+
+### Allocate (allocate)
+StorageModule << [CargoConfigureSpace, CargoSecureItems, CityConnectServices, CityExchangeData, DashAlertMaintenance, DashDisplayInfo, DashReceiveInput, DistMonitorCapacity, DistOptimizeRange, EnergyMonitorUsage, EnergyOptimizeDrive, EnergyReportStatus, HighwayMaintainSpeed, HighwayManageSafety, NavCalculateRoute, NavProvideDirections, NavReceiveDestination, ParkAssistManeuver, ParkIdentifySpaces, WeathrProtectOccupants, WeathrRegulateClimate]

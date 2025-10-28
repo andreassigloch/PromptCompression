@@ -1,0 +1,203 @@
+# === Systems Engineering Graph ===
+
+## Nodes
+
+### Systems (SYS)
+UrbanMobilityVehicle = "SY:UrbanMobilityVehicle.004"  # A vehicle system designed specifically for efficient, sus...
+
+### Use Cases (UC)
+AccessMobilityDashboard = "UC:AccessMobilityDashboard.004"  # User interacts with an intuitive interface displaying cri...
+EnjoyAllWeatherProtection = "UC:EnjoyAllWeatherProtection.004"  # Driver and passengers remain comfortable regardless of cl...
+IntegrateWithCityServices = "UC:IntegrateWithCityServices.002"  # User connects with urban infrastructure to enhance the ov...
+MaintainHighwaySpeeds = "UC:MaintainHighwaySpeeds.002"  # Driver seamlessly transitions between city streets and hi...
+NavigateUrbanEnvironment = "UC:NavigateUrbanEnvironment.002"  # Driver efficiently navigates through congested city stree...
+OptimizeEnergyUsage = "UC:OptimizeEnergyUsage.002"  # User maximizes vehicle range and efficiency while reducin...
+ParkInLimitedSpaces = "UC:ParkInLimitedSpaces.002"  # Driver easily secures parking in crowded urban environmen...
+TransportEverydayItems = "UC:TransportEverydayItems.002"  # Urban driver easily carries groceries, sports equipment, ...
+TravelExtendedDistance = "UC:TravelExtendedDistance.002"  # Urban commuter confidently completes longer trips (up to ...
+
+### Actors (ACTOR)
+CargoManagementSystem = "AC:CargoManagementSystem.002"  # Storage and organization features of the vehicle. Acts as...
+EnvironmentalSystems = "AC:EnvironmentalSystems.002"  # Vehicle components managing energy consumption and enviro...
+MaintenancePersonnel = "AC:MaintenancePersonnel.004"  # Technicians responsible for vehicle upkeep and servicing....
+Passenger = "AC:Passenger.004"  # Individual transported by the vehicle who benefits from c...
+PowertrainSystem = "AC:PowertrainSystem.002"  # Components responsible for vehicle propulsion and perform...
+UrbanCommuter = "AC:UrbanCommuter.002"  # Regular traveler making consistent journeys between home ...
+UrbanDriver = "AC:UrbanDriver.004"  # Primary operator of the vehicle who navigates through cit...
+UrbanInfrastructure = "AC:UrbanInfrastructure.002"  # City systems including traffic management, parking facili...
+WeatherProtectionSystem = "AC:WeatherProtectionSystem.004"  # Vehicle components that shield occupants from environment...
+
+### Function Chains (FCHAIN)
+CargoManagement = "FC:CargoManagement.002"  # Facilitates transport of everyday items
+CityIntegration = "FC:CityIntegration.002"  # Connects with urban services and infrastructure
+CompactParking = "FC:CompactParking.002"  # Enables parking in limited urban spaces
+DashboardOperation = "FC:DashboardOperation.004"  # Provides interface for vehicle control and monitoring
+EnergyOptimization = "FC:EnergyOptimization.002"  # Maximizes range while minimizing environmental impact
+ExtendedTravel = "FC:ExtendedTravel.002"  # Supports longer commutes up to 65km
+HighwayOperation = "FC:HighwayOperation.002"  # Enables confident highway travel
+UrbanNavigation = "FC:UrbanNavigation.002"  # Guides driver through urban environment
+WeatherProtection = "FC:WeatherProtection.004"  # Ensures comfort in all climate conditions
+
+### Functions (FUNC)
+CargoConfigureSpace = "FN:CargoConfigureSpace.002"  # Adjusts internal storage layout
+CargoSecureItems = "FN:CargoSecureItems.002"  # Safely stores transported goods
+CityConnectServices = "FN:CityConnectServices.002"  # Interfaces with urban infrastructure
+CityExchangeData = "FN:CityExchangeData.002"  # Shares and receives city information
+DashAlertMaintenance = "FN:DashAlertMaintenance.004"  # Notifies of service requirements
+DashDisplayInfo = "FN:DashDisplayInfo.004"  # Presents critical vehicle information
+DashReceiveInput = "FN:DashReceiveInput.004"  # Processes user interface commands
+DistMonitorCapacity = "FN:DistMonitorCapacity.002"  # Tracks remaining range accurately
+DistOptimizeRange = "FN:DistOptimizeRange.002"  # Maximizes distance per energy unit
+EnergyMonitorUsage = "FN:EnergyMonitorUsage.002"  # Tracks real-time energy consumption
+EnergyOptimizeDrive = "FN:EnergyOptimizeDrive.002"  # Adjusts systems for maximum efficiency
+EnergyReportStatus = "FN:EnergyReportStatus.002"  # Provides feedback on efficiency metrics
+HighwayMaintainSpeed = "FN:HighwayMaintainSpeed.002"  # Sustains higher velocity for expressways
+HighwayManageSafety = "FN:HighwayManageSafety.002"  # Ensures safe operation at highway speeds
+NavCalculateRoute = "FN:NavCalculateRoute.002"  # Determines optimal route based on traffic and preferences
+NavProvideDirections = "FN:NavProvideDirections.002"  # Delivers turn-by-turn guidance to driver
+NavReceiveDestination = "FN:NavReceiveDestination.002"  # Processes destination input from driver
+ParkAssistManeuver = "FN:ParkAssistManeuver.002"  # Guides driver into tight parking spaces
+ParkIdentifySpaces = "FN:ParkIdentifySpaces.002"  # Detects available parking spots
+WeathrProtectOccupants = "FN:WeathrProtectOccupants.002"  # Shields from external elements
+WeathrRegulateClimate = "FN:WeathrRegulateClimate.004"  # Maintains comfortable interior environment
+
+### Requirements (REQ)
+SystemAnalysis = "RQ:SystemAnalysis.004"  # System Boundaries: The UrbanMobilityVehicle encompasses t...
+
+## Relationships
+
+### Composition (compose)
+UrbanMobilityVehicle >> AccessMobilityDashboard
+AccessMobilityDashboard >> UrbanDriver
+AccessMobilityDashboard >> MaintenancePersonnel
+AccessMobilityDashboard >> DashboardOperation
+DashboardOperation >> DashReceiveInput
+DashboardOperation >> DashDisplayInfo
+DashboardOperation >> DashAlertMaintenance
+UrbanMobilityVehicle >> EnjoyAllWeatherProtection
+EnjoyAllWeatherProtection >> Passenger
+EnjoyAllWeatherProtection >> WeatherProtectionSystem
+EnjoyAllWeatherProtection >> WeatherProtection
+WeatherProtection >> WeathrRegulateClimate
+WeatherProtection >> WeathrProtectOccupants
+UrbanMobilityVehicle >> IntegrateWithCityServices
+IntegrateWithCityServices >> UrbanInfrastructure
+IntegrateWithCityServices >> CityIntegration
+CityIntegration >> CityConnectServices
+CityIntegration >> CityExchangeData
+UrbanMobilityVehicle >> MaintainHighwaySpeeds
+MaintainHighwaySpeeds >> PowertrainSystem
+MaintainHighwaySpeeds >> HighwayOperation
+HighwayOperation >> HighwayMaintainSpeed
+HighwayOperation >> HighwayManageSafety
+UrbanMobilityVehicle >> NavigateUrbanEnvironment
+NavigateUrbanEnvironment >> UrbanNavigation
+UrbanNavigation >> NavReceiveDestination
+UrbanNavigation >> NavCalculateRoute
+UrbanNavigation >> NavProvideDirections
+UrbanMobilityVehicle >> OptimizeEnergyUsage
+OptimizeEnergyUsage >> EnvironmentalSystems
+OptimizeEnergyUsage >> EnergyOptimization
+EnergyOptimization >> EnergyMonitorUsage
+EnergyOptimization >> EnergyOptimizeDrive
+EnergyOptimization >> EnergyReportStatus
+UrbanMobilityVehicle >> ParkInLimitedSpaces
+ParkInLimitedSpaces >> CompactParking
+CompactParking >> ParkIdentifySpaces
+CompactParking >> ParkAssistManeuver
+UrbanMobilityVehicle >> TransportEverydayItems
+TransportEverydayItems >> CargoManagementSystem
+TransportEverydayItems >> CargoManagement
+CargoManagement >> CargoConfigureSpace
+CargoManagement >> CargoSecureItems
+UrbanMobilityVehicle >> TravelExtendedDistance
+TravelExtendedDistance >> UrbanCommuter
+TravelExtendedDistance >> ExtendedTravel
+ExtendedTravel >> DistMonitorCapacity
+ExtendedTravel >> DistOptimizeRange
+NavigateUrbanEnvironment >> UrbanDriver
+NavigateUrbanEnvironment >> Passenger
+NavigateUrbanEnvironment >> UrbanInfrastructure
+OptimizeEnergyUsage >> UrbanDriver
+ParkInLimitedSpaces >> UrbanDriver
+ParkInLimitedSpaces >> UrbanInfrastructure
+IntegrateWithCityServices >> UrbanDriver
+TransportEverydayItems >> UrbanDriver
+EnjoyAllWeatherProtection >> UrbanDriver
+TravelExtendedDistance >> EnvironmentalSystems
+TravelExtendedDistance >> PowertrainSystem
+MaintainHighwaySpeeds >> UrbanDriver
+UrbanNavigation >> UrbanDriver
+UrbanNavigation >> Passenger
+UrbanNavigation >> UrbanInfrastructure
+CompactParking >> UrbanDriver
+CompactParking >> UrbanInfrastructure
+EnergyOptimization >> UrbanDriver
+EnergyOptimization >> EnvironmentalSystems
+CargoManagement >> UrbanDriver
+CargoManagement >> CargoManagementSystem
+WeatherProtection >> UrbanDriver
+WeatherProtection >> Passenger
+WeatherProtection >> WeatherProtectionSystem
+HighwayOperation >> UrbanDriver
+HighwayOperation >> PowertrainSystem
+ExtendedTravel >> EnvironmentalSystems
+ExtendedTravel >> UrbanCommuter
+ExtendedTravel >> PowertrainSystem
+DashboardOperation >> UrbanDriver
+DashboardOperation >> MaintenancePersonnel
+CityIntegration >> UrbanDriver
+CityIntegration >> UrbanInfrastructure
+
+### Flow (flow)
+UrbanDriver >> NavReceiveDestination: "Destination input"
+UrbanDriver >> EnergyMonitorUsage: "Driving behavior"
+UrbanDriver >> CargoConfigureSpace: "Storage request"
+UrbanDriver >> WeathrRegulateClimate: "Comfort settings"
+UrbanDriver >> HighwayMaintainSpeed: "Speed request"
+UrbanDriver >> DashReceiveInput: "User commands"
+UrbanDriver >> CityConnectServices: "Service request"
+UrbanInfrastructure >> NavCalculateRoute: "Traffic data"
+UrbanInfrastructure >> ParkIdentifySpaces: "Parking data"
+UrbanInfrastructure >> CityExchangeData: "Urban data"
+EnvironmentalSystems >> EnergyReportStatus: "System status"
+EnvironmentalSystems >> DistMonitorCapacity: "Energy data"
+UrbanCommuter >> DistOptimizeRange: "Commute request"
+WeatherProtectionSystem >> WeathrProtectOccupants: "System status"
+CargoManagementSystem >> CargoSecureItems: "Cargo status"
+PowertrainSystem >> UrbanCommuter: "Range assurance"
+PowertrainSystem >> HighwayManageSafety: "Speed data"
+NavReceiveDestination >> NavCalculateRoute: "Location data"
+NavCalculateRoute >> NavProvideDirections: "Route plan"
+NavProvideDirections >> Passenger: "Navigation guidance"
+ParkIdentifySpaces >> ParkAssistManeuver: "Space location"
+ParkAssistManeuver >> UrbanDriver: "Parking guidance"
+EnergyMonitorUsage >> EnergyOptimizeDrive: "Usage metrics"
+EnergyOptimizeDrive >> EnvironmentalSystems: "Efficiency commands"
+EnergyReportStatus >> UrbanDriver: "Efficiency report"
+CargoConfigureSpace >> CargoManagementSystem: "Layout command"
+CargoSecureItems >> UrbanDriver: "Secured confirmation"
+WeathrRegulateClimate >> WeatherProtectionSystem: "Climate commands"
+WeathrProtectOccupants >> Passenger: "Comfort environment"
+HighwayMaintainSpeed >> PowertrainSystem: "Power command"
+HighwayManageSafety >> UrbanDriver: "Safety status"
+DistOptimizeRange >> EnvironmentalSystems: "Efficiency mode"
+DistMonitorCapacity >> PowertrainSystem: "Range parameters"
+DashDisplayInfo >> UrbanDriver: "Vehicle info"
+DashDisplayInfo >> DashAlertMaintenance: "System status"
+DashReceiveInput >> DashDisplayInfo: "Display request"
+DashAlertMaintenance >> MaintenancePersonnel: "Service alert"
+CityConnectServices >> UrbanInfrastructure: "Access request"
+CityExchangeData >> UrbanDriver: "Service info"
+
+### Satisfy (satisfy)
+DashDisplayInfo -> SystemAnalysis
+UrbanMobilityVehicle -> SystemAnalysis
+NavReceiveDestination -> SystemAnalysis
+ParkAssistManeuver -> SystemAnalysis
+EnergyOptimizeDrive -> SystemAnalysis
+CargoSecureItems -> SystemAnalysis
+WeathrProtectOccupants -> SystemAnalysis
+HighwayManageSafety -> SystemAnalysis
+DistMonitorCapacity -> SystemAnalysis
+CityExchangeData -> SystemAnalysis

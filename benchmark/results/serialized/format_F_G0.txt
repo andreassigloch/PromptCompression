@@ -1,0 +1,64 @@
+# === Systems Engineering Graph ===
+
+## Nodes
+
+### Systems (SYS)
+UrbanMobilityVehicle = "SY:UrbanMobilityVehicle.002"  # A vehicle system designed specifically for efficient, sus...
+
+### Use Cases (UC)
+AccessMobilityDashboard = "UC:AccessMobilityDashboard.002"  # User interacts with an intuitive interface displaying cri...
+EnjoyAllWeatherProtection = "UC:EnjoyAllWeatherProtection.002"  # Driver and passengers remain comfortable regardless of cl...
+
+### Actors (ACTOR)
+MaintenancePersonnel = "AC:MaintenancePersonnel.002"  # Technicians responsible for vehicle upkeep and servicing....
+Passenger = "AC:Passenger.002"  # Individual transported by the vehicle who benefits from c...
+UrbanDriver = "AC:UrbanDriver.002"  # Primary operator of the vehicle who navigates through cit...
+WeatherProtectionSystem = "AC:WeatherProtectionSystem.002"  # Vehicle components that shield occupants from environment...
+
+### Function Chains (FCHAIN)
+DashboardOperation = "FC:DashboardOperation.002"  # Provides interface for vehicle control and monitoring
+WeatherProtection = "FC:WeatherProtection.002"  # Ensures comfort in all climate conditions
+
+### Functions (FUNC)
+DashAlertMaintenance = "FN:DashAlertMaintenance.002"  # Notifies of service requirements
+DashDisplayInfo = "FN:DashDisplayInfo.002"  # Presents critical vehicle information
+DashReceiveInput = "FN:DashReceiveInput.002"  # Processes user interface commands
+WeathrRegulateClimate = "FN:WeathrRegulateClimate.002"  # Maintains comfortable interior environment
+
+### Requirements (REQ)
+SystemAnalysis = "RQ:SystemAnalysis.002"  # System Boundaries: The UrbanMobilityVehicle encompasses t...
+
+## Relationships
+
+### Composition (compose)
+UrbanMobilityVehicle >> AccessMobilityDashboard
+AccessMobilityDashboard >> UrbanDriver
+AccessMobilityDashboard >> MaintenancePersonnel
+AccessMobilityDashboard >> DashboardOperation
+DashboardOperation >> DashReceiveInput
+DashboardOperation >> DashDisplayInfo
+DashboardOperation >> DashAlertMaintenance
+UrbanMobilityVehicle >> EnjoyAllWeatherProtection
+EnjoyAllWeatherProtection >> Passenger
+EnjoyAllWeatherProtection >> WeatherProtectionSystem
+EnjoyAllWeatherProtection >> WeatherProtection
+WeatherProtection >> WeathrRegulateClimate
+EnjoyAllWeatherProtection >> UrbanDriver
+WeatherProtection >> UrbanDriver
+WeatherProtection >> Passenger
+WeatherProtection >> WeatherProtectionSystem
+DashboardOperation >> UrbanDriver
+DashboardOperation >> MaintenancePersonnel
+
+### Flow (flow)
+UrbanDriver >> WeathrRegulateClimate: "Comfort settings"
+UrbanDriver >> DashReceiveInput: "User commands"
+WeathrRegulateClimate >> WeatherProtectionSystem: "Climate commands"
+DashDisplayInfo >> UrbanDriver: "Vehicle info"
+DashDisplayInfo >> DashAlertMaintenance: "System status"
+DashReceiveInput >> DashDisplayInfo: "Display request"
+DashAlertMaintenance >> MaintenancePersonnel: "Service alert"
+
+### Satisfy (satisfy)
+DashDisplayInfo -> SystemAnalysis
+UrbanMobilityVehicle -> SystemAnalysis

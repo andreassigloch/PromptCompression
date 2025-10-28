@@ -1,26 +1,62 @@
 [
   {
     "format": "A",
+    "graph": "G0",
+    "node_count": 14,
+    "edge_count": 27,
+    "total_tokens": 1814,
+    "tokens_per_node": 129.57,
+    "serialization_time_ms": 0.07,
+    "serialized_size_bytes": 7633,
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 74.1
+  },
+  {
+    "format": "D",
+    "graph": "G0",
+    "node_count": 14,
+    "edge_count": 27,
+    "total_tokens": 697,
+    "tokens_per_node": 49.79,
+    "serialization_time_ms": 0.03,
+    "serialized_size_bytes": 3746,
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 74.1
+  },
+  {
+    "format": "E",
+    "graph": "G0",
+    "node_count": 14,
+    "edge_count": 27,
+    "total_tokens": 502,
+    "tokens_per_node": 35.86,
+    "serialization_time_ms": 0.05,
+    "serialized_size_bytes": 1640,
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 74.1
+  },
+  {
+    "format": "F",
+    "graph": "G0",
+    "node_count": 14,
+    "edge_count": 27,
+    "total_tokens": 635,
+    "tokens_per_node": 45.36,
+    "serialization_time_ms": 0.05,
+    "serialized_size_bytes": 2955,
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 74.1
+  },
+  {
+    "format": "A",
     "graph": "G1",
     "node_count": 50,
     "edge_count": 130,
     "total_tokens": 6981,
     "tokens_per_node": 139.62,
-    "serialization_time_ms": 0.12,
+    "serialization_time_ms": 0.15,
     "serialized_size_bytes": 27223,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 70.0
-  },
-  {
-    "format": "B",
-    "graph": "G1",
-    "node_count": 50,
-    "edge_count": 130,
-    "total_tokens": 4018,
-    "tokens_per_node": 80.36,
-    "serialization_time_ms": 0.08,
-    "serialized_size_bytes": 17249,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 70.0
   },
   {
@@ -30,9 +66,9 @@
     "edge_count": 130,
     "total_tokens": 2255,
     "tokens_per_node": 45.1,
-    "serialization_time_ms": 0.09,
+    "serialization_time_ms": 0.11,
     "serialized_size_bytes": 11146,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 70.0
   },
   {
@@ -44,56 +80,20 @@
     "tokens_per_node": 44.96,
     "serialization_time_ms": 0.22,
     "serialized_size_bytes": 7329,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 70.0
   },
   {
-    "format": "A",
-    "graph": "G2",
-    "node_count": 100,
-    "edge_count": 191,
-    "total_tokens": 10908,
-    "tokens_per_node": 109.08,
-    "serialization_time_ms": 0.28,
-    "serialized_size_bytes": 41133,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 67.5
-  },
-  {
-    "format": "B",
-    "graph": "G2",
-    "node_count": 100,
-    "edge_count": 191,
-    "total_tokens": 5984,
-    "tokens_per_node": 59.84,
-    "serialization_time_ms": 0.13,
-    "serialized_size_bytes": 24895,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 67.5
-  },
-  {
-    "format": "D",
-    "graph": "G2",
-    "node_count": 100,
-    "edge_count": 191,
-    "total_tokens": 3908,
-    "tokens_per_node": 39.08,
-    "serialization_time_ms": 0.29,
-    "serialized_size_bytes": 18085,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 67.5
-  },
-  {
-    "format": "E",
-    "graph": "G2",
-    "node_count": 100,
-    "edge_count": 191,
-    "total_tokens": 3472,
-    "tokens_per_node": 34.72,
-    "serialization_time_ms": 0.36,
-    "serialized_size_bytes": 11083,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 67.5
+    "format": "F",
+    "graph": "G1",
+    "node_count": 50,
+    "edge_count": 130,
+    "total_tokens": 2438,
+    "tokens_per_node": 48.76,
+    "serialization_time_ms": 0.24,
+    "serialized_size_bytes": 11177,
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 70.0
   },
   {
     "format": "A",
@@ -102,21 +102,9 @@
     "edge_count": 256,
     "total_tokens": 17339,
     "tokens_per_node": 86.69,
-    "serialization_time_ms": 0.27,
+    "serialization_time_ms": 0.3,
     "serialized_size_bytes": 63845,
-    "timestamp": "2025-10-17 17:52:29",
-    "nesting_percent": 54.3
-  },
-  {
-    "format": "B",
-    "graph": "G3",
-    "node_count": 200,
-    "edge_count": 256,
-    "total_tokens": 9023,
-    "tokens_per_node": 45.12,
-    "serialization_time_ms": 0.2,
-    "serialized_size_bytes": 36877,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 54.3
   },
   {
@@ -126,9 +114,9 @@
     "edge_count": 256,
     "total_tokens": 6644,
     "tokens_per_node": 33.22,
-    "serialization_time_ms": 0.71,
+    "serialization_time_ms": 0.77,
     "serialized_size_bytes": 29259,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 54.3
   },
   {
@@ -138,9 +126,21 @@
     "edge_count": 256,
     "total_tokens": 5366,
     "tokens_per_node": 26.83,
-    "serialization_time_ms": 0.76,
+    "serialization_time_ms": 0.81,
     "serialized_size_bytes": 16585,
-    "timestamp": "2025-10-17 17:52:29",
+    "timestamp": "2025-10-28 09:32:48",
+    "nesting_percent": 54.3
+  },
+  {
+    "format": "F",
+    "graph": "G3",
+    "node_count": 200,
+    "edge_count": 256,
+    "total_tokens": 6558,
+    "tokens_per_node": 32.79,
+    "serialization_time_ms": 0.83,
+    "serialized_size_bytes": 28986,
+    "timestamp": "2025-10-28 09:32:48",
     "nesting_percent": 54.3
   }
 ]

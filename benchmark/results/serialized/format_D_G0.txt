@@ -15,10 +15,10 @@ FC:DashboardOperation - Provides interface for vehicle control and monitoring
 FC:WeatherProtection - Ensures comfort in all climate conditions
 
 ## Functions
-FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.001)
-FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.001)
-FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.001)
-FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.001)
+FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.002)
+FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.002)
+FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.002)
+FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.002)
 
 ## Requirements
 RQ:SystemAnalysis - System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.
@@ -27,7 +27,7 @@ Primary Stakeholders: Drivers/riders who operate the vehicle, passengers who tra
 
 Key Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.
 
-Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.001)
+Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.002)
 
 ## Relationships
 

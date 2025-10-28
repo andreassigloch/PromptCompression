@@ -1,85 +1,85 @@
 {
   "nodes": [
     {
-      "id": "UrbanMobilityVehicle.SY.002",
+      "id": "UrbanMobilityVehicle.SY.004",
       "Name": "UrbanMobilityVehicle",
       "Descr": "A vehicle system designed specifically for efficient, sustainable urban transportation, addressing the unique challenges of city environments while prioritizing user experience, environmental impact, and integration with urban infrastructure.",
       "Type": "SYS"
     },
     {
-      "id": "AccessMobilityDashboard.UC.002",
+      "id": "AccessMobilityDashboard.UC.004",
       "Name": "AccessMobilityDashboard",
       "Descr": "User interacts with an intuitive interface displaying critical information and controls for vehicle operation. The dashboard provides personalized insights on energy usage, navigation, vehicle status, and urban mobility patterns through accessible visualizations.",
       "Type": "UC"
     },
     {
-      "id": "UrbanDriver.AC.002",
+      "id": "UrbanDriver.AC.004",
       "Name": "UrbanDriver",
       "Descr": "Primary operator of the vehicle who navigates through city environments. Acts as triggering actor for navigation, parking, and dashboard interaction use cases, seeking efficient and stress-free urban mobility.",
       "Type": "ACTOR"
     },
     {
-      "id": "MaintenancePersonnel.AC.002",
+      "id": "MaintenancePersonnel.AC.004",
       "Name": "MaintenancePersonnel",
       "Descr": "Technicians responsible for vehicle upkeep and servicing. Acts as receiving actor for dashboard information about vehicle status and maintenance needs, enabling proactive service.",
       "Type": "ACTOR"
     },
     {
-      "id": "DashboardOperation.FC.002",
+      "id": "DashboardOperation.FC.004",
       "Name": "DashboardOperation",
       "Descr": "Provides interface for vehicle control and monitoring",
       "Type": "FCHAIN"
     },
     {
-      "id": "DashReceiveInput.FN.002",
+      "id": "DashReceiveInput.FN.004",
       "Name": "DashReceiveInput",
       "Descr": "Processes user interface commands",
       "Type": "FUNC"
     },
     {
-      "id": "DashDisplayInfo.FN.002",
+      "id": "DashDisplayInfo.FN.004",
       "Name": "DashDisplayInfo",
       "Descr": "Presents critical vehicle information",
       "Type": "FUNC"
     },
     {
-      "id": "SystemAnalysis.RQ.002",
+      "id": "SystemAnalysis.RQ.004",
       "Name": "SystemAnalysis",
       "Descr": "System Boundaries: The UrbanMobilityVehicle encompasses the physical vehicle, its powertrain, user interfaces, connectivity systems, and safety features. It excludes external infrastructure like charging stations and traffic management systems, though it interfaces with them.\n\nPrimary Stakeholders: Drivers/riders who operate the vehicle, passengers who travel in it, urban planners who consider its impact, maintenance personnel who service it, and environmental advocates concerned with sustainability.\n\nKey Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.\n\nCritical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization.",
       "Type": "REQ"
     },
     {
-      "id": "DashAlertMaintenance.FN.002",
+      "id": "DashAlertMaintenance.FN.004",
       "Name": "DashAlertMaintenance",
       "Descr": "Notifies of service requirements",
       "Type": "FUNC"
     },
     {
-      "id": "EnjoyAllWeatherProtection.UC.002",
+      "id": "EnjoyAllWeatherProtection.UC.004",
       "Name": "EnjoyAllWeatherProtection",
       "Descr": "Driver and passengers remain comfortable regardless of climate conditions from Mediterranean heat to Northern European rain. The weatherproof design ensures year-round usability without the compromises typically associated with micro-mobility options.",
       "Type": "UC"
     },
     {
-      "id": "Passenger.AC.002",
+      "id": "Passenger.AC.004",
       "Name": "Passenger",
       "Descr": "Individual transported by the vehicle who benefits from comfort and convenience features. Serves as a receiving actor for navigation and energy optimization, experiencing the benefits of smooth urban transit.",
       "Type": "ACTOR"
     },
     {
-      "id": "WeatherProtectionSystem.AC.002",
+      "id": "WeatherProtectionSystem.AC.004",
       "Name": "WeatherProtectionSystem",
       "Descr": "Vehicle components that shield occupants from environmental elements. Serves as receiving actor for weather protection use cases, responding to both user settings and environmental conditions to maintain comfort.",
       "Type": "ACTOR"
     },
     {
-      "id": "WeatherProtection.FC.002",
+      "id": "WeatherProtection.FC.004",
       "Name": "WeatherProtection",
       "Descr": "Ensures comfort in all climate conditions",
       "Type": "FCHAIN"
     },
     {
-      "id": "WeathrRegulateClimate.FN.002",
+      "id": "WeathrRegulateClimate.FN.004",
       "Name": "WeathrRegulateClimate",
       "Descr": "Maintains comfortable interior environment",
       "Type": "FUNC"
@@ -303,77 +303,77 @@
   ],
   "edges": [
     [
-      "UrbanMobilityVehicle.SY.002",
-      "AccessMobilityDashboard.UC.002",
+      "UrbanMobilityVehicle.SY.004",
+      "AccessMobilityDashboard.UC.004",
       "cp"
     ],
     [
-      "AccessMobilityDashboard.UC.002",
-      "UrbanDriver.AC.002",
+      "AccessMobilityDashboard.UC.004",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
-      "AccessMobilityDashboard.UC.002",
-      "MaintenancePersonnel.AC.002",
+      "AccessMobilityDashboard.UC.004",
+      "MaintenancePersonnel.AC.004",
       "cp"
     ],
     [
-      "AccessMobilityDashboard.UC.002",
-      "DashboardOperation.FC.002",
+      "AccessMobilityDashboard.UC.004",
+      "DashboardOperation.FC.004",
       "cp"
     ],
     [
-      "DashboardOperation.FC.002",
-      "DashReceiveInput.FN.002",
+      "DashboardOperation.FC.004",
+      "DashReceiveInput.FN.004",
       "cp"
     ],
     [
-      "DashboardOperation.FC.002",
-      "DashDisplayInfo.FN.002",
+      "DashboardOperation.FC.004",
+      "DashDisplayInfo.FN.004",
       "cp"
     ],
     [
-      "DashDisplayInfo.FN.002",
-      "SystemAnalysis.RQ.002",
+      "DashDisplayInfo.FN.004",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
-      "DashboardOperation.FC.002",
-      "DashAlertMaintenance.FN.002",
+      "DashboardOperation.FC.004",
+      "DashAlertMaintenance.FN.004",
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
-      "EnjoyAllWeatherProtection.UC.002",
+      "UrbanMobilityVehicle.SY.004",
+      "EnjoyAllWeatherProtection.UC.004",
       "cp"
     ],
     [
-      "EnjoyAllWeatherProtection.UC.002",
-      "Passenger.AC.002",
+      "EnjoyAllWeatherProtection.UC.004",
+      "Passenger.AC.004",
       "cp"
     ],
     [
-      "EnjoyAllWeatherProtection.UC.002",
-      "WeatherProtectionSystem.AC.002",
+      "EnjoyAllWeatherProtection.UC.004",
+      "WeatherProtectionSystem.AC.004",
       "cp"
     ],
     [
-      "EnjoyAllWeatherProtection.UC.002",
-      "WeatherProtection.FC.002",
+      "EnjoyAllWeatherProtection.UC.004",
+      "WeatherProtection.FC.004",
       "cp"
     ],
     [
-      "WeatherProtection.FC.002",
-      "WeathrRegulateClimate.FN.002",
+      "WeatherProtection.FC.004",
+      "WeathrRegulateClimate.FN.004",
       "cp"
     ],
     [
-      "WeatherProtection.FC.002",
+      "WeatherProtection.FC.004",
       "WeathrProtectOccupants.FN.002",
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "IntegrateWithCityServices.UC.002",
       "cp"
     ],
@@ -398,7 +398,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "MaintainHighwaySpeeds.UC.002",
       "cp"
     ],
@@ -423,7 +423,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "NavigateUrbanEnvironment.UC.002",
       "cp"
     ],
@@ -448,7 +448,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "OptimizeEnergyUsage.UC.002",
       "cp"
     ],
@@ -478,7 +478,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "ParkInLimitedSpaces.UC.002",
       "cp"
     ],
@@ -498,7 +498,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "TransportEverydayItems.UC.002",
       "cp"
     ],
@@ -523,7 +523,7 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
+      "UrbanMobilityVehicle.SY.004",
       "TravelExtendedDistance.UC.002",
       "cp"
     ],
@@ -548,18 +548,18 @@
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.002",
-      "SystemAnalysis.RQ.002",
+      "UrbanMobilityVehicle.SY.004",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
       "NavigateUrbanEnvironment.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
       "NavigateUrbanEnvironment.UC.002",
-      "Passenger.AC.002",
+      "Passenger.AC.004",
       "cp"
     ],
     [
@@ -569,12 +569,12 @@
     ],
     [
       "OptimizeEnergyUsage.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
       "ParkInLimitedSpaces.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -584,53 +584,53 @@
     ],
     [
       "IntegrateWithCityServices.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "NavReceiveDestination.FN.002",
       "fl",
       "Destination input",
       "Address or location data"
     ],
     [
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "EnergyMonitorUsage.FN.002",
       "fl",
       "Driving behavior",
       "Acceleration patterns"
     ],
     [
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "CargoConfigureSpace.FN.002",
       "fl",
       "Storage request",
       "Configuration command"
     ],
     [
-      "UrbanDriver.AC.002",
-      "WeathrRegulateClimate.FN.002",
+      "UrbanDriver.AC.004",
+      "WeathrRegulateClimate.FN.004",
       "fl",
       "Comfort settings",
       "Temperature preferences"
     ],
     [
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "HighwayMaintainSpeed.FN.002",
       "fl",
       "Speed request",
       "Acceleration command"
     ],
     [
-      "UrbanDriver.AC.002",
-      "DashReceiveInput.FN.002",
+      "UrbanDriver.AC.004",
+      "DashReceiveInput.FN.004",
       "fl",
       "User commands",
       "Interface interactions"
     ],
     [
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "CityConnectServices.FN.002",
       "fl",
       "Service request",
@@ -673,12 +673,12 @@
     ],
     [
       "TransportEverydayItems.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
-      "EnjoyAllWeatherProtection.UC.002",
-      "UrbanDriver.AC.002",
+      "EnjoyAllWeatherProtection.UC.004",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -693,7 +693,7 @@
     ],
     [
       "MaintainHighwaySpeeds.UC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -704,7 +704,7 @@
       "Long-distance journey"
     ],
     [
-      "WeatherProtectionSystem.AC.002",
+      "WeatherProtectionSystem.AC.004",
       "WeathrProtectOccupants.FN.002",
       "fl",
       "System status",
@@ -740,7 +740,7 @@
     ],
     [
       "NavReceiveDestination.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
@@ -752,7 +752,7 @@
     ],
     [
       "NavProvideDirections.FN.002",
-      "Passenger.AC.002",
+      "Passenger.AC.004",
       "fl",
       "Navigation guidance",
       "Visual/audio directions"
@@ -766,14 +766,14 @@
     ],
     [
       "ParkAssistManeuver.FN.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "fl",
       "Parking guidance",
       "Steering instructions"
     ],
     [
       "ParkAssistManeuver.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
@@ -792,12 +792,12 @@
     ],
     [
       "EnergyOptimizeDrive.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
       "EnergyReportStatus.FN.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "fl",
       "Efficiency report",
       "Range and usage stats"
@@ -811,33 +811,33 @@
     ],
     [
       "CargoSecureItems.FN.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "fl",
       "Secured confirmation",
       "Cargo status report"
     ],
     [
       "CargoSecureItems.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
-      "WeathrRegulateClimate.FN.002",
-      "WeatherProtectionSystem.AC.002",
+      "WeathrRegulateClimate.FN.004",
+      "WeatherProtectionSystem.AC.004",
       "fl",
       "Climate commands",
       "HVAC control signals"
     ],
     [
       "WeathrProtectOccupants.FN.002",
-      "Passenger.AC.002",
+      "Passenger.AC.004",
       "fl",
       "Comfort environment",
       "Protected cabin space"
     ],
     [
       "WeathrProtectOccupants.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
@@ -849,14 +849,14 @@
     ],
     [
       "HighwayManageSafety.FN.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "fl",
       "Safety status",
       "Operation parameters"
     ],
     [
       "HighwayManageSafety.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
@@ -875,33 +875,33 @@
     ],
     [
       "DistMonitorCapacity.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
-      "DashDisplayInfo.FN.002",
-      "UrbanDriver.AC.002",
+      "DashDisplayInfo.FN.004",
+      "UrbanDriver.AC.004",
       "fl",
       "Vehicle info",
       "Status visualization"
     ],
     [
-      "DashDisplayInfo.FN.002",
-      "DashAlertMaintenance.FN.002",
+      "DashDisplayInfo.FN.004",
+      "DashAlertMaintenance.FN.004",
       "fl",
       "System status",
       "Maintenance indicators"
     ],
     [
-      "DashReceiveInput.FN.002",
-      "DashDisplayInfo.FN.002",
+      "DashReceiveInput.FN.004",
+      "DashDisplayInfo.FN.004",
       "fl",
       "Display request",
       "Information query"
     ],
     [
-      "DashAlertMaintenance.FN.002",
-      "MaintenancePersonnel.AC.002",
+      "DashAlertMaintenance.FN.004",
+      "MaintenancePersonnel.AC.004",
       "fl",
       "Service alert",
       "Maintenance notification"
@@ -915,24 +915,24 @@
     ],
     [
       "CityExchangeData.FN.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "fl",
       "Service info",
       "Available resources"
     ],
     [
       "CityExchangeData.FN.002",
-      "SystemAnalysis.RQ.002",
+      "SystemAnalysis.RQ.004",
       "sf"
     ],
     [
       "UrbanNavigation.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
       "UrbanNavigation.FC.002",
-      "Passenger.AC.002",
+      "Passenger.AC.004",
       "cp"
     ],
     [
@@ -942,7 +942,7 @@
     ],
     [
       "CompactParking.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -952,7 +952,7 @@
     ],
     [
       "EnergyOptimization.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -962,7 +962,7 @@
     ],
     [
       "CargoManagement.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -971,23 +971,23 @@
       "cp"
     ],
     [
-      "WeatherProtection.FC.002",
-      "UrbanDriver.AC.002",
+      "WeatherProtection.FC.004",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
-      "WeatherProtection.FC.002",
-      "Passenger.AC.002",
+      "WeatherProtection.FC.004",
+      "Passenger.AC.004",
       "cp"
     ],
     [
-      "WeatherProtection.FC.002",
-      "WeatherProtectionSystem.AC.002",
+      "WeatherProtection.FC.004",
+      "WeatherProtectionSystem.AC.004",
       "cp"
     ],
     [
       "HighwayOperation.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
@@ -1011,18 +1011,18 @@
       "cp"
     ],
     [
-      "DashboardOperation.FC.002",
-      "UrbanDriver.AC.002",
+      "DashboardOperation.FC.004",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [
-      "DashboardOperation.FC.002",
-      "MaintenancePersonnel.AC.002",
+      "DashboardOperation.FC.004",
+      "MaintenancePersonnel.AC.004",
       "cp"
     ],
     [
       "CityIntegration.FC.002",
-      "UrbanDriver.AC.002",
+      "UrbanDriver.AC.004",
       "cp"
     ],
     [

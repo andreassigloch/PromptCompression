@@ -34,10 +34,10 @@ FC:CargoManagement - Facilitates transport of everyday items
 FC:ExtendedTravel - Supports longer commutes up to 65km
 
 ## Functions
-FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.002)
-FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.002)
-FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.002)
-FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.002)
+FN:DashReceiveInput - Processes user interface commands (DashReceiveInput.FN.004)
+FN:DashDisplayInfo - Presents critical vehicle information (DashDisplayInfo.FN.004)
+FN:DashAlertMaintenance - Notifies of service requirements (DashAlertMaintenance.FN.004)
+FN:WeathrRegulateClimate - Maintains comfortable interior environment (WeathrRegulateClimate.FN.004)
 FN:WeathrProtectOccupants - Shields from external elements (WeathrProtectOccupants.FN.002)
 FN:CityConnectServices - Interfaces with urban infrastructure (CityConnectServices.FN.002)
 FN:CityExchangeData - Shares and receives city information (CityExchangeData.FN.002)
@@ -63,7 +63,7 @@ Primary Stakeholders: Drivers/riders who operate the vehicle, passengers who tra
 
 Key Interactions: The vehicle interacts with users through intuitive controls and displays, with urban infrastructure via connectivity systems, with other vehicles through safety and communication systems, and with charging/fueling systems for energy replenishment.
 
-Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.002)
+Critical Requirements: Compact design for navigating tight urban spaces, efficient energy usage for extended range, rapid charging/refueling capability, robust safety systems for dense traffic environments, and seamless connectivity for navigation and traffic optimization. (SystemAnalysis.RQ.004)
 
 ## Relationships
 

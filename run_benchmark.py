@@ -6,11 +6,12 @@ Author: andreas@siglochconsulting
 
 Runs complete benchmark suite:
 1. Uses pre-generated graphs (G0: 14 nodes for local models, G1: 50 nodes, G3: 200 nodes)
-2. Serializes graphs in active formats (A, D, E - B and C removed)
+2. Serializes graphs in active formats (A, D, E, F - B and C removed)
 3. Collects token metrics
 4. Generates comparison report
 
 Note: G2 (100 nodes) removed from test cycle to streamline testing.
+Format F is Python+Markdown pseudo-code for improved readability.
 """
 
 import json
@@ -23,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from benchmark.formats.format_a_flat_json import FormatASerializer
 from benchmark.formats.format_d_graphv3_markdown import FormatDSerializer
 from benchmark.formats.format_e_graphv3_compact import FormatESerializer
+from benchmark.formats.format_f_pseudo_python import FormatFSerializer
 from benchmark.core.benchmark_runner import BenchmarkRunner
 
 
@@ -69,9 +71,10 @@ def main():
     serializers = {
         "A": FormatASerializer(schema),
         "D": FormatDSerializer(schema),
-        "E": FormatESerializer(schema)
+        "E": FormatESerializer(schema),
+        "F": FormatFSerializer(schema)
     }
-    print(f"  ✓ Loaded {len(serializers)} format serializers (A, D, E)")
+    print(f"  ✓ Loaded {len(serializers)} format serializers (A, D, E, F)")
     print()
 
     # Initialize benchmark runner

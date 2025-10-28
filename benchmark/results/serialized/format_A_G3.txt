@@ -85,247 +85,247 @@
       "Type": "FUNC"
     },
     {
-      "id": "WeathrProtectOccupants.FN.006",
+      "id": "WeathrProtectOccupants.FN.004",
       "Name": "WeathrProtectOccupants",
       "Descr": "Shields from external elements",
       "Type": "FUNC"
     },
     {
-      "id": "IntegrateWithCityServices.UC.006",
+      "id": "IntegrateWithCityServices.UC.004",
       "Name": "IntegrateWithCityServices",
       "Descr": "User connects with urban infrastructure to enhance the overall mobility experience. The vehicle communicates with traffic systems, parking services, and public transportation networks to create a seamless urban journey.",
       "Type": "UC"
     },
     {
-      "id": "UrbanInfrastructure.AC.006",
+      "id": "UrbanInfrastructure.AC.004",
       "Name": "UrbanInfrastructure",
       "Descr": "City systems including traffic management, parking facilities, and smart city technologies. Acts as both triggering actor (sending signals) and receiving actor (receiving vehicle data) for urban integration use cases.",
       "Type": "ACTOR"
     },
     {
-      "id": "CityIntegration.FC.006",
+      "id": "CityIntegration.FC.004",
       "Name": "CityIntegration",
       "Descr": "Connects with urban services and infrastructure",
       "Type": "FCHAIN"
     },
     {
-      "id": "CityConnectServices.FN.006",
+      "id": "CityConnectServices.FN.004",
       "Name": "CityConnectServices",
       "Descr": "Interfaces with urban infrastructure",
       "Type": "FUNC"
     },
     {
-      "id": "CityExchangeData.FN.006",
+      "id": "CityExchangeData.FN.004",
       "Name": "CityExchangeData",
       "Descr": "Shares and receives city information",
       "Type": "FUNC"
     },
     {
-      "id": "MaintainHighwaySpeeds.UC.006",
+      "id": "MaintainHighwaySpeeds.UC.004",
       "Name": "MaintainHighwaySpeeds",
       "Descr": "Driver seamlessly transitions between city streets and highways without performance compromise. Unlike typical micro-vehicles, this system provides the confidence and capability to merge with expressway traffic safely and comfortably.",
       "Type": "UC"
     },
     {
-      "id": "PowertrainSystem.AC.006",
+      "id": "PowertrainSystem.AC.004",
       "Name": "PowertrainSystem",
       "Descr": "Components responsible for vehicle propulsion and performance. Serves as receiving actor for highway speed and extended distance use cases, delivering appropriate power while maintaining efficiency.",
       "Type": "ACTOR"
     },
     {
-      "id": "HighwayOperation.FC.006",
+      "id": "HighwayOperation.FC.004",
       "Name": "HighwayOperation",
       "Descr": "Enables confident highway travel",
       "Type": "FCHAIN"
     },
     {
-      "id": "HighwayMaintainSpeed.FN.006",
+      "id": "HighwayMaintainSpeed.FN.004",
       "Name": "HighwayMaintainSpeed",
       "Descr": "Sustains higher velocity for expressways",
       "Type": "FUNC"
     },
     {
-      "id": "HighwayManageSafety.FN.006",
+      "id": "HighwayManageSafety.FN.004",
       "Name": "HighwayManageSafety",
       "Descr": "Ensures safe operation at highway speeds",
       "Type": "FUNC"
     },
     {
-      "id": "NavigateUrbanEnvironment.UC.006",
+      "id": "NavigateUrbanEnvironment.UC.004",
       "Name": "NavigateUrbanEnvironment",
       "Descr": "Driver efficiently navigates through congested city streets to reach destinations quickly and stress-free. The system provides optimal routing considering real-time traffic, construction, and events while adapting to driver preferences for scenic or efficient routes.",
       "Type": "UC"
     },
     {
-      "id": "UrbanNavigation.FC.006",
+      "id": "UrbanNavigation.FC.004",
       "Name": "UrbanNavigation",
       "Descr": "Guides driver through urban environment",
       "Type": "FCHAIN"
     },
     {
-      "id": "NavReceiveDestination.FN.006",
+      "id": "NavReceiveDestination.FN.004",
       "Name": "NavReceiveDestination",
       "Descr": "Processes destination input from driver",
       "Type": "FUNC"
     },
     {
-      "id": "NavCalculateRoute.FN.006",
+      "id": "NavCalculateRoute.FN.004",
       "Name": "NavCalculateRoute",
       "Descr": "Determines optimal route based on traffic and preferences",
       "Type": "FUNC"
     },
     {
-      "id": "NavProvideDirections.FN.006",
+      "id": "NavProvideDirections.FN.004",
       "Name": "NavProvideDirections",
       "Descr": "Delivers turn-by-turn guidance to driver",
       "Type": "FUNC"
     },
     {
-      "id": "OptimizeEnergyUsage.UC.006",
+      "id": "OptimizeEnergyUsage.UC.004",
       "Name": "OptimizeEnergyUsage",
       "Descr": "User maximizes vehicle range and efficiency while reducing environmental impact. The system intelligently manages energy consumption based on driving conditions, route topography, and user preferences, extending range while minimizing ecological footprint.",
       "Type": "UC"
     },
     {
-      "id": "EnvironmentalSystems.AC.006",
+      "id": "EnvironmentalSystems.AC.004",
       "Name": "EnvironmentalSystems",
       "Descr": "Vehicle components managing energy consumption and environmental impact. Serves as receiving actor for energy optimization commands while providing feedback on efficiency metrics.",
       "Type": "ACTOR"
     },
     {
-      "id": "EnergyOptimization.FC.006",
+      "id": "EnergyOptimization.FC.004",
       "Name": "EnergyOptimization",
       "Descr": "Maximizes range while minimizing environmental impact",
       "Type": "FCHAIN"
     },
     {
-      "id": "EnergyMonitorUsage.FN.006",
+      "id": "EnergyMonitorUsage.FN.004",
       "Name": "EnergyMonitorUsage",
       "Descr": "Tracks real-time energy consumption",
       "Type": "FUNC"
     },
     {
-      "id": "EnergyOptimizeDrive.FN.006",
+      "id": "EnergyOptimizeDrive.FN.004",
       "Name": "EnergyOptimizeDrive",
       "Descr": "Adjusts systems for maximum efficiency",
       "Type": "FUNC"
     },
     {
-      "id": "EnergyReportStatus.FN.006",
+      "id": "EnergyReportStatus.FN.004",
       "Name": "EnergyReportStatus",
       "Descr": "Provides feedback on efficiency metrics",
       "Type": "FUNC"
     },
     {
-      "id": "ParkInLimitedSpaces.UC.006",
+      "id": "ParkInLimitedSpaces.UC.004",
       "Name": "ParkInLimitedSpaces",
       "Descr": "Driver easily secures parking in crowded urban environments with minimal stress and time investment. The system assists in identifying, navigating to, and maneuvering into tight parking spaces that conventional vehicles would find challenging.",
       "Type": "UC"
     },
     {
-      "id": "CompactParking.FC.006",
+      "id": "CompactParking.FC.004",
       "Name": "CompactParking",
       "Descr": "Enables parking in limited urban spaces",
       "Type": "FCHAIN"
     },
     {
-      "id": "ParkIdentifySpaces.FN.006",
+      "id": "ParkIdentifySpaces.FN.004",
       "Name": "ParkIdentifySpaces",
       "Descr": "Detects available parking spots",
       "Type": "FUNC"
     },
     {
-      "id": "ParkAssistManeuver.FN.006",
+      "id": "ParkAssistManeuver.FN.004",
       "Name": "ParkAssistManeuver",
       "Descr": "Guides driver into tight parking spaces",
       "Type": "FUNC"
     },
     {
-      "id": "TransportEverydayItems.UC.006",
+      "id": "TransportEverydayItems.UC.004",
       "Name": "TransportEverydayItems",
       "Descr": "Urban driver easily carries groceries, sports equipment, and bulky items despite the vehicle's compact size. The intelligently designed cargo space accommodates surprising volume while maintaining the vehicle's small footprint for urban maneuverability.",
       "Type": "UC"
     },
     {
-      "id": "CargoManagementSystem.AC.006",
+      "id": "CargoManagementSystem.AC.004",
       "Name": "CargoManagementSystem",
       "Descr": "Storage and organization features of the vehicle. Acts as receiving actor for cargo transport use cases, providing flexible configuration options to accommodate various load types and sizes.",
       "Type": "ACTOR"
     },
     {
-      "id": "CargoManagement.FC.006",
+      "id": "CargoManagement.FC.004",
       "Name": "CargoManagement",
       "Descr": "Facilitates transport of everyday items",
       "Type": "FCHAIN"
     },
     {
-      "id": "CargoConfigureSpace.FN.006",
+      "id": "CargoConfigureSpace.FN.004",
       "Name": "CargoConfigureSpace",
       "Descr": "Adjusts internal storage layout",
       "Type": "FUNC"
     },
     {
-      "id": "CargoSecureItems.FN.006",
+      "id": "CargoSecureItems.FN.004",
       "Name": "CargoSecureItems",
       "Descr": "Safely stores transported goods",
       "Type": "FUNC"
     },
     {
-      "id": "TravelExtendedDistance.UC.006",
+      "id": "TravelExtendedDistance.UC.004",
       "Name": "TravelExtendedDistance",
       "Descr": "Urban commuter confidently completes longer trips (up to 65km one-way) without range anxiety. The efficient powertrain provides reliable performance for both daily commutes and occasional longer journeys within the metropolitan region.",
       "Type": "UC"
     },
     {
-      "id": "UrbanCommuter.AC.006",
+      "id": "UrbanCommuter.AC.004",
       "Name": "UrbanCommuter",
       "Descr": "Regular traveler making consistent journeys between home and work or study. Acts as triggering actor for extended distance travel use cases, seeking reliable transportation for daily commutes up to 65km each way.",
       "Type": "ACTOR"
     },
     {
-      "id": "ExtendedTravel.FC.006",
+      "id": "ExtendedTravel.FC.004",
       "Name": "ExtendedTravel",
       "Descr": "Supports longer commutes up to 65km",
       "Type": "FCHAIN"
     },
     {
-      "id": "DistMonitorCapacity.FN.006",
+      "id": "DistMonitorCapacity.FN.004",
       "Name": "DistMonitorCapacity",
       "Descr": "Tracks remaining range accurately",
       "Type": "FUNC"
     },
     {
-      "id": "DistOptimizeRange.FN.006",
+      "id": "DistOptimizeRange.FN.004",
       "Name": "DistOptimizeRange",
       "Descr": "Maximizes distance per energy unit",
       "Type": "FUNC"
     },
     {
-      "id": "NavigationModule.MD.004",
+      "id": "NavigationModule.MD.002",
       "Name": "NavigationModule",
       "Descr": "Module responsible for navigation functionality",
       "Type": "MOD"
     },
     {
-      "id": "EnergyModule.MD.004",
+      "id": "EnergyModule.MD.002",
       "Name": "EnergyModule",
       "Descr": "Module responsible for energy functionality",
       "Type": "MOD"
     },
     {
-      "id": "SafetyModule.MD.004",
+      "id": "SafetyModule.MD.002",
       "Name": "SafetyModule",
       "Descr": "Module responsible for safety functionality",
       "Type": "MOD"
     },
     {
-      "id": "ComfortModule.MD.004",
+      "id": "ComfortModule.MD.002",
       "Name": "ComfortModule",
       "Descr": "Module responsible for comfort functionality",
       "Type": "MOD"
     },
     {
-      "id": "ConnectivityModule.MD.004",
+      "id": "ConnectivityModule.MD.002",
       "Name": "ConnectivityModule",
       "Descr": "Module responsible for connectivity functionality",
       "Type": "MOD"
@@ -391,121 +391,121 @@
       "Type": "MOD"
     },
     {
-      "id": "PerformanceRequirement.RQ.004",
+      "id": "PerformanceRequirement.RQ.002",
       "Name": "PerformanceRequirement",
       "Descr": "Requirement specifying performance constraints",
       "Type": "REQ"
     },
     {
-      "id": "ReliabilityRequirement.RQ.004",
+      "id": "ReliabilityRequirement.RQ.002",
       "Name": "ReliabilityRequirement",
       "Descr": "Requirement specifying reliability constraints",
       "Type": "REQ"
     },
     {
-      "id": "SafetyRequirement.RQ.004",
+      "id": "SafetyRequirement.RQ.002",
       "Name": "SafetyRequirement",
       "Descr": "Requirement specifying safety constraints",
       "Type": "REQ"
     },
     {
-      "id": "EfficiencyRequirement.RQ.004",
+      "id": "EfficiencyRequirement.RQ.002",
       "Name": "EfficiencyRequirement",
       "Descr": "Requirement specifying efficiency constraints",
       "Type": "REQ"
     },
     {
-      "id": "UsabilityRequirement.RQ.004",
+      "id": "UsabilityRequirement.RQ.002",
       "Name": "UsabilityRequirement",
       "Descr": "Requirement specifying usability constraints",
       "Type": "REQ"
     },
     {
-      "id": "MaintainabilityRequiremen.RQ.010",
+      "id": "MaintainabilityRequiremen.RQ.006",
       "Name": "MaintainabilityRequirement",
       "Descr": "Requirement specifying maintainability constraints",
       "Type": "REQ"
     },
     {
-      "id": "ScalabilityRequirement.RQ.004",
+      "id": "ScalabilityRequirement.RQ.002",
       "Name": "ScalabilityRequirement",
       "Descr": "Requirement specifying scalability constraints",
       "Type": "REQ"
     },
     {
-      "id": "SecurityRequirement.RQ.004",
+      "id": "SecurityRequirement.RQ.002",
       "Name": "SecurityRequirement",
       "Descr": "Requirement specifying security constraints",
       "Type": "REQ"
     },
     {
-      "id": "ComplianceRequirement.RQ.004",
+      "id": "ComplianceRequirement.RQ.002",
       "Name": "ComplianceRequirement",
       "Descr": "Requirement specifying compliance constraints",
       "Type": "REQ"
     },
     {
-      "id": "AccuracyRequirement.RQ.004",
+      "id": "AccuracyRequirement.RQ.002",
       "Name": "AccuracyRequirement",
       "Descr": "Requirement specifying accuracy constraints",
       "Type": "REQ"
     },
     {
-      "id": "PerformanceRequirement1.RQ.004",
+      "id": "PerformanceRequirement1.RQ.002",
       "Name": "PerformanceRequirement1",
       "Descr": "Requirement specifying performance constraints",
       "Type": "REQ"
     },
     {
-      "id": "ReliabilityRequirement1.RQ.004",
+      "id": "ReliabilityRequirement1.RQ.002",
       "Name": "ReliabilityRequirement1",
       "Descr": "Requirement specifying reliability constraints",
       "Type": "REQ"
     },
     {
-      "id": "SafetyRequirement1.RQ.004",
+      "id": "SafetyRequirement1.RQ.002",
       "Name": "SafetyRequirement1",
       "Descr": "Requirement specifying safety constraints",
       "Type": "REQ"
     },
     {
-      "id": "EfficiencyRequirement1.RQ.004",
+      "id": "EfficiencyRequirement1.RQ.002",
       "Name": "EfficiencyRequirement1",
       "Descr": "Requirement specifying efficiency constraints",
       "Type": "REQ"
     },
     {
-      "id": "UsabilityRequirement1.RQ.004",
+      "id": "UsabilityRequirement1.RQ.002",
       "Name": "UsabilityRequirement1",
       "Descr": "Requirement specifying usability constraints",
       "Type": "REQ"
     },
     {
-      "id": "MaintainabilityRequiremen.RQ.011",
+      "id": "MaintainabilityRequiremen.RQ.007",
       "Name": "MaintainabilityRequirement1",
       "Descr": "Requirement specifying maintainability constraints",
       "Type": "REQ"
     },
     {
-      "id": "ScalabilityRequirement1.RQ.004",
+      "id": "ScalabilityRequirement1.RQ.002",
       "Name": "ScalabilityRequirement1",
       "Descr": "Requirement specifying scalability constraints",
       "Type": "REQ"
     },
     {
-      "id": "SecurityRequirement1.RQ.004",
+      "id": "SecurityRequirement1.RQ.002",
       "Name": "SecurityRequirement1",
       "Descr": "Requirement specifying security constraints",
       "Type": "REQ"
     },
     {
-      "id": "ComplianceRequirement1.RQ.004",
+      "id": "ComplianceRequirement1.RQ.002",
       "Name": "ComplianceRequirement1",
       "Descr": "Requirement specifying compliance constraints",
       "Type": "REQ"
     },
     {
-      "id": "AccuracyRequirement1.RQ.004",
+      "id": "AccuracyRequirement1.RQ.002",
       "Name": "AccuracyRequirement1",
       "Descr": "Requirement specifying accuracy constraints",
       "Type": "REQ"
@@ -541,7 +541,7 @@
       "Type": "REQ"
     },
     {
-      "id": "MaintainabilityRequiremen.RQ.012",
+      "id": "MaintainabilityRequiremen.RQ.008",
       "Name": "MaintainabilityRequirement2",
       "Descr": "Requirement specifying maintainability constraints",
       "Type": "REQ"
@@ -601,7 +601,7 @@
       "Type": "REQ"
     },
     {
-      "id": "MaintainabilityRequiremen.RQ.013",
+      "id": "MaintainabilityRequiremen.RQ.009",
       "Name": "MaintainabilityRequirement3",
       "Descr": "Requirement specifying maintainability constraints",
       "Type": "REQ"
@@ -661,7 +661,7 @@
       "Type": "REQ"
     },
     {
-      "id": "MaintainabilityRequiremen.RQ.014",
+      "id": "MaintainabilityRequiremen.RQ.010",
       "Name": "MaintainabilityRequirement4",
       "Descr": "Requirement specifying maintainability constraints",
       "Type": "REQ"
@@ -691,139 +691,139 @@
       "Type": "REQ"
     },
     {
-      "id": "UnitTest.TS.004",
+      "id": "UnitTest.TS.002",
       "Name": "UnitTest",
       "Descr": "Test validating unit behavior",
       "Type": "TEST"
     },
     {
-      "id": "IntegrationTest.TS.004",
+      "id": "IntegrationTest.TS.002",
       "Name": "IntegrationTest",
       "Descr": "Test validating integration behavior",
       "Type": "TEST"
     },
     {
-      "id": "SystemTest.TS.004",
+      "id": "SystemTest.TS.002",
       "Name": "SystemTest",
       "Descr": "Test validating system behavior",
       "Type": "TEST"
     },
     {
-      "id": "PerformanceTest.TS.004",
+      "id": "PerformanceTest.TS.002",
       "Name": "PerformanceTest",
       "Descr": "Test validating performance behavior",
       "Type": "TEST"
     },
     {
-      "id": "SafetyTest.TS.004",
+      "id": "SafetyTest.TS.002",
       "Name": "SafetyTest",
       "Descr": "Test validating safety behavior",
       "Type": "TEST"
     },
     {
-      "id": "RegressionTest.TS.004",
+      "id": "RegressionTest.TS.002",
       "Name": "RegressionTest",
       "Descr": "Test validating regression behavior",
       "Type": "TEST"
     },
     {
-      "id": "AcceptanceTest.TS.004",
+      "id": "AcceptanceTest.TS.002",
       "Name": "AcceptanceTest",
       "Descr": "Test validating acceptance behavior",
       "Type": "TEST"
     },
     {
-      "id": "StressTest.TS.004",
+      "id": "StressTest.TS.002",
       "Name": "StressTest",
       "Descr": "Test validating stress behavior",
       "Type": "TEST"
     },
     {
-      "id": "UnitTest1.TS.004",
+      "id": "UnitTest1.TS.002",
       "Name": "UnitTest1",
       "Descr": "Test validating unit behavior",
       "Type": "TEST"
     },
     {
-      "id": "IntegrationTest1.TS.004",
+      "id": "IntegrationTest1.TS.002",
       "Name": "IntegrationTest1",
       "Descr": "Test validating integration behavior",
       "Type": "TEST"
     },
     {
-      "id": "SystemTest1.TS.004",
+      "id": "SystemTest1.TS.002",
       "Name": "SystemTest1",
       "Descr": "Test validating system behavior",
       "Type": "TEST"
     },
     {
-      "id": "PerformanceTest1.TS.004",
+      "id": "PerformanceTest1.TS.002",
       "Name": "PerformanceTest1",
       "Descr": "Test validating performance behavior",
       "Type": "TEST"
     },
     {
-      "id": "SafetyTest1.TS.004",
+      "id": "SafetyTest1.TS.002",
       "Name": "SafetyTest1",
       "Descr": "Test validating safety behavior",
       "Type": "TEST"
     },
     {
-      "id": "RegressionTest1.TS.004",
+      "id": "RegressionTest1.TS.002",
       "Name": "RegressionTest1",
       "Descr": "Test validating regression behavior",
       "Type": "TEST"
     },
     {
-      "id": "AcceptanceTest1.TS.004",
+      "id": "AcceptanceTest1.TS.002",
       "Name": "AcceptanceTest1",
       "Descr": "Test validating acceptance behavior",
       "Type": "TEST"
     },
     {
-      "id": "StressTest1.TS.004",
+      "id": "StressTest1.TS.002",
       "Name": "StressTest1",
       "Descr": "Test validating stress behavior",
       "Type": "TEST"
     },
     {
-      "id": "UnitTest2.TS.004",
+      "id": "UnitTest2.TS.002",
       "Name": "UnitTest2",
       "Descr": "Test validating unit behavior",
       "Type": "TEST"
     },
     {
-      "id": "IntegrationTest2.TS.004",
+      "id": "IntegrationTest2.TS.002",
       "Name": "IntegrationTest2",
       "Descr": "Test validating integration behavior",
       "Type": "TEST"
     },
     {
-      "id": "SystemTest2.TS.004",
+      "id": "SystemTest2.TS.002",
       "Name": "SystemTest2",
       "Descr": "Test validating system behavior",
       "Type": "TEST"
     },
     {
-      "id": "PerformanceTest2.TS.004",
+      "id": "PerformanceTest2.TS.002",
       "Name": "PerformanceTest2",
       "Descr": "Test validating performance behavior",
       "Type": "TEST"
     },
     {
-      "id": "SafetyTest2.TS.004",
+      "id": "SafetyTest2.TS.002",
       "Name": "SafetyTest2",
       "Descr": "Test validating safety behavior",
       "Type": "TEST"
     },
     {
-      "id": "RegressionTest2.TS.004",
+      "id": "RegressionTest2.TS.002",
       "Name": "RegressionTest2",
       "Descr": "Test validating regression behavior",
       "Type": "TEST"
     },
     {
-      "id": "AcceptanceTest2.TS.004",
+      "id": "AcceptanceTest2.TS.002",
       "Name": "AcceptanceTest2",
       "Descr": "Test validating acceptance behavior",
       "Type": "TEST"
@@ -1159,14 +1159,14 @@
       "Type": "TEST"
     },
     {
-      "id": "UserCredentials.SC.004",
+      "id": "UserCredentials.SC.002",
       "Name": "UserCredentials",
       "Descr": "Data structure definition for UserCredentials",
       "Type": "SCHEMA",
       "Struct": "username:str|password:str|token:str?"
     },
     {
-      "id": "SessionData.SC.004",
+      "id": "SessionData.SC.002",
       "Name": "SessionData",
       "Descr": "Data structure definition for SessionData",
       "Type": "SCHEMA",
@@ -1276,182 +1276,182 @@
     ],
     [
       "WeatherProtection.FC.006",
-      "WeathrProtectOccupants.FN.006",
+      "WeathrProtectOccupants.FN.004",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "IntegrateWithCityServices.UC.006",
+      "IntegrateWithCityServices.UC.004",
       "cp"
     ],
     [
-      "IntegrateWithCityServices.UC.006",
-      "UrbanInfrastructure.AC.006",
+      "IntegrateWithCityServices.UC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
-      "IntegrateWithCityServices.UC.006",
-      "CityIntegration.FC.006",
+      "IntegrateWithCityServices.UC.004",
+      "CityIntegration.FC.004",
       "cp"
     ],
     [
-      "CityIntegration.FC.006",
-      "CityConnectServices.FN.006",
+      "CityIntegration.FC.004",
+      "CityConnectServices.FN.004",
       "cp"
     ],
     [
-      "CityIntegration.FC.006",
-      "CityExchangeData.FN.006",
-      "cp"
-    ],
-    [
-      "UrbanMobilityVehicle.SY.006",
-      "MaintainHighwaySpeeds.UC.006",
-      "cp"
-    ],
-    [
-      "MaintainHighwaySpeeds.UC.006",
-      "PowertrainSystem.AC.006",
-      "cp"
-    ],
-    [
-      "MaintainHighwaySpeeds.UC.006",
-      "HighwayOperation.FC.006",
-      "cp"
-    ],
-    [
-      "HighwayOperation.FC.006",
-      "HighwayMaintainSpeed.FN.006",
-      "cp"
-    ],
-    [
-      "HighwayOperation.FC.006",
-      "HighwayManageSafety.FN.006",
+      "CityIntegration.FC.004",
+      "CityExchangeData.FN.004",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "NavigateUrbanEnvironment.UC.006",
+      "MaintainHighwaySpeeds.UC.004",
       "cp"
     ],
     [
-      "NavigateUrbanEnvironment.UC.006",
-      "UrbanNavigation.FC.006",
+      "MaintainHighwaySpeeds.UC.004",
+      "PowertrainSystem.AC.004",
       "cp"
     ],
     [
-      "UrbanNavigation.FC.006",
-      "NavReceiveDestination.FN.006",
+      "MaintainHighwaySpeeds.UC.004",
+      "HighwayOperation.FC.004",
       "cp"
     ],
     [
-      "UrbanNavigation.FC.006",
-      "NavCalculateRoute.FN.006",
+      "HighwayOperation.FC.004",
+      "HighwayMaintainSpeed.FN.004",
       "cp"
     ],
     [
-      "UrbanNavigation.FC.006",
-      "NavProvideDirections.FN.006",
-      "cp"
-    ],
-    [
-      "UrbanMobilityVehicle.SY.006",
-      "OptimizeEnergyUsage.UC.006",
-      "cp"
-    ],
-    [
-      "OptimizeEnergyUsage.UC.006",
-      "EnvironmentalSystems.AC.006",
-      "cp"
-    ],
-    [
-      "OptimizeEnergyUsage.UC.006",
-      "EnergyOptimization.FC.006",
-      "cp"
-    ],
-    [
-      "EnergyOptimization.FC.006",
-      "EnergyMonitorUsage.FN.006",
-      "cp"
-    ],
-    [
-      "EnergyOptimization.FC.006",
-      "EnergyOptimizeDrive.FN.006",
-      "cp"
-    ],
-    [
-      "EnergyOptimization.FC.006",
-      "EnergyReportStatus.FN.006",
+      "HighwayOperation.FC.004",
+      "HighwayManageSafety.FN.004",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "ParkInLimitedSpaces.UC.006",
+      "NavigateUrbanEnvironment.UC.004",
       "cp"
     ],
     [
-      "ParkInLimitedSpaces.UC.006",
-      "CompactParking.FC.006",
+      "NavigateUrbanEnvironment.UC.004",
+      "UrbanNavigation.FC.004",
       "cp"
     ],
     [
-      "CompactParking.FC.006",
-      "ParkIdentifySpaces.FN.006",
+      "UrbanNavigation.FC.004",
+      "NavReceiveDestination.FN.004",
       "cp"
     ],
     [
-      "CompactParking.FC.006",
-      "ParkAssistManeuver.FN.006",
+      "UrbanNavigation.FC.004",
+      "NavCalculateRoute.FN.004",
       "cp"
     ],
     [
-      "UrbanMobilityVehicle.SY.006",
-      "TransportEverydayItems.UC.006",
-      "cp"
-    ],
-    [
-      "TransportEverydayItems.UC.006",
-      "CargoManagementSystem.AC.006",
-      "cp"
-    ],
-    [
-      "TransportEverydayItems.UC.006",
-      "CargoManagement.FC.006",
-      "cp"
-    ],
-    [
-      "CargoManagement.FC.006",
-      "CargoConfigureSpace.FN.006",
-      "cp"
-    ],
-    [
-      "CargoManagement.FC.006",
-      "CargoSecureItems.FN.006",
+      "UrbanNavigation.FC.004",
+      "NavProvideDirections.FN.004",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "TravelExtendedDistance.UC.006",
+      "OptimizeEnergyUsage.UC.004",
       "cp"
     ],
     [
-      "TravelExtendedDistance.UC.006",
-      "UrbanCommuter.AC.006",
+      "OptimizeEnergyUsage.UC.004",
+      "EnvironmentalSystems.AC.004",
       "cp"
     ],
     [
-      "TravelExtendedDistance.UC.006",
-      "ExtendedTravel.FC.006",
+      "OptimizeEnergyUsage.UC.004",
+      "EnergyOptimization.FC.004",
       "cp"
     ],
     [
-      "ExtendedTravel.FC.006",
-      "DistMonitorCapacity.FN.006",
+      "EnergyOptimization.FC.004",
+      "EnergyMonitorUsage.FN.004",
       "cp"
     ],
     [
-      "ExtendedTravel.FC.006",
-      "DistOptimizeRange.FN.006",
+      "EnergyOptimization.FC.004",
+      "EnergyOptimizeDrive.FN.004",
+      "cp"
+    ],
+    [
+      "EnergyOptimization.FC.004",
+      "EnergyReportStatus.FN.004",
+      "cp"
+    ],
+    [
+      "UrbanMobilityVehicle.SY.006",
+      "ParkInLimitedSpaces.UC.004",
+      "cp"
+    ],
+    [
+      "ParkInLimitedSpaces.UC.004",
+      "CompactParking.FC.004",
+      "cp"
+    ],
+    [
+      "CompactParking.FC.004",
+      "ParkIdentifySpaces.FN.004",
+      "cp"
+    ],
+    [
+      "CompactParking.FC.004",
+      "ParkAssistManeuver.FN.004",
+      "cp"
+    ],
+    [
+      "UrbanMobilityVehicle.SY.006",
+      "TransportEverydayItems.UC.004",
+      "cp"
+    ],
+    [
+      "TransportEverydayItems.UC.004",
+      "CargoManagementSystem.AC.004",
+      "cp"
+    ],
+    [
+      "TransportEverydayItems.UC.004",
+      "CargoManagement.FC.004",
+      "cp"
+    ],
+    [
+      "CargoManagement.FC.004",
+      "CargoConfigureSpace.FN.004",
+      "cp"
+    ],
+    [
+      "CargoManagement.FC.004",
+      "CargoSecureItems.FN.004",
+      "cp"
+    ],
+    [
+      "UrbanMobilityVehicle.SY.006",
+      "TravelExtendedDistance.UC.004",
+      "cp"
+    ],
+    [
+      "TravelExtendedDistance.UC.004",
+      "UrbanCommuter.AC.004",
+      "cp"
+    ],
+    [
+      "TravelExtendedDistance.UC.004",
+      "ExtendedTravel.FC.004",
+      "cp"
+    ],
+    [
+      "ExtendedTravel.FC.004",
+      "DistMonitorCapacity.FN.004",
+      "cp"
+    ],
+    [
+      "ExtendedTravel.FC.004",
+      "DistOptimizeRange.FN.004",
       "cp"
     ],
     [
@@ -1460,57 +1460,57 @@
       "sf"
     ],
     [
-      "NavigateUrbanEnvironment.UC.006",
+      "NavigateUrbanEnvironment.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "NavigateUrbanEnvironment.UC.006",
+      "NavigateUrbanEnvironment.UC.004",
       "Passenger.AC.006",
       "cp"
     ],
     [
-      "NavigateUrbanEnvironment.UC.006",
-      "UrbanInfrastructure.AC.006",
+      "NavigateUrbanEnvironment.UC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
-      "OptimizeEnergyUsage.UC.006",
+      "OptimizeEnergyUsage.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "ParkInLimitedSpaces.UC.006",
+      "ParkInLimitedSpaces.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "ParkInLimitedSpaces.UC.006",
-      "UrbanInfrastructure.AC.006",
+      "ParkInLimitedSpaces.UC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
-      "IntegrateWithCityServices.UC.006",
+      "IntegrateWithCityServices.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
       "UrbanDriver.AC.006",
-      "NavReceiveDestination.FN.006",
+      "NavReceiveDestination.FN.004",
       "fl",
       "Destination input",
       "Address or location data"
     ],
     [
       "UrbanDriver.AC.006",
-      "EnergyMonitorUsage.FN.006",
+      "EnergyMonitorUsage.FN.004",
       "fl",
       "Driving behavior",
       "Acceleration patterns"
     ],
     [
       "UrbanDriver.AC.006",
-      "CargoConfigureSpace.FN.006",
+      "CargoConfigureSpace.FN.004",
       "fl",
       "Storage request",
       "Configuration command"
@@ -1524,7 +1524,7 @@
     ],
     [
       "UrbanDriver.AC.006",
-      "HighwayMaintainSpeed.FN.006",
+      "HighwayMaintainSpeed.FN.004",
       "fl",
       "Speed request",
       "Acceleration command"
@@ -1538,48 +1538,48 @@
     ],
     [
       "UrbanDriver.AC.006",
-      "CityConnectServices.FN.006",
+      "CityConnectServices.FN.004",
       "fl",
       "Service request",
       "Infrastructure query"
     ],
     [
-      "UrbanInfrastructure.AC.006",
-      "NavCalculateRoute.FN.006",
+      "UrbanInfrastructure.AC.004",
+      "NavCalculateRoute.FN.004",
       "fl",
       "Traffic data",
       "Real-time conditions"
     ],
     [
-      "UrbanInfrastructure.AC.006",
-      "ParkIdentifySpaces.FN.006",
+      "UrbanInfrastructure.AC.004",
+      "ParkIdentifySpaces.FN.004",
       "fl",
       "Parking data",
       "Available space info"
     ],
     [
-      "UrbanInfrastructure.AC.006",
-      "CityExchangeData.FN.006",
+      "UrbanInfrastructure.AC.004",
+      "CityExchangeData.FN.004",
       "fl",
       "Urban data",
       "City information"
     ],
     [
-      "EnvironmentalSystems.AC.006",
-      "EnergyReportStatus.FN.006",
+      "EnvironmentalSystems.AC.004",
+      "EnergyReportStatus.FN.004",
       "fl",
       "System status",
       "Efficiency feedback"
     ],
     [
-      "EnvironmentalSystems.AC.006",
-      "DistMonitorCapacity.FN.006",
+      "EnvironmentalSystems.AC.004",
+      "DistMonitorCapacity.FN.004",
       "fl",
       "Energy data",
       "Consumption metrics"
     ],
     [
-      "TransportEverydayItems.UC.006",
+      "TransportEverydayItems.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
@@ -1589,142 +1589,142 @@
       "cp"
     ],
     [
-      "TravelExtendedDistance.UC.006",
-      "EnvironmentalSystems.AC.006",
+      "TravelExtendedDistance.UC.004",
+      "EnvironmentalSystems.AC.004",
       "cp"
     ],
     [
-      "TravelExtendedDistance.UC.006",
-      "PowertrainSystem.AC.006",
+      "TravelExtendedDistance.UC.004",
+      "PowertrainSystem.AC.004",
       "cp"
     ],
     [
-      "MaintainHighwaySpeeds.UC.006",
+      "MaintainHighwaySpeeds.UC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "UrbanCommuter.AC.006",
-      "DistOptimizeRange.FN.006",
+      "UrbanCommuter.AC.004",
+      "DistOptimizeRange.FN.004",
       "fl",
       "Commute request",
       "Long-distance journey"
     ],
     [
       "WeatherProtectionSystem.AC.006",
-      "WeathrProtectOccupants.FN.006",
+      "WeathrProtectOccupants.FN.004",
       "fl",
       "System status",
       "Protection readiness"
     ],
     [
-      "CargoManagementSystem.AC.006",
-      "CargoSecureItems.FN.006",
+      "CargoManagementSystem.AC.004",
+      "CargoSecureItems.FN.004",
       "fl",
       "Cargo status",
       "Load capacity"
     ],
     [
-      "PowertrainSystem.AC.006",
-      "UrbanCommuter.AC.006",
+      "PowertrainSystem.AC.004",
+      "UrbanCommuter.AC.004",
       "fl",
       "Range assurance",
       "Distance confirmation"
     ],
     [
-      "PowertrainSystem.AC.006",
-      "HighwayManageSafety.FN.006",
+      "PowertrainSystem.AC.004",
+      "HighwayManageSafety.FN.004",
       "fl",
       "Speed data",
       "Vehicle velocity"
     ],
     [
-      "NavReceiveDestination.FN.006",
-      "NavCalculateRoute.FN.006",
+      "NavReceiveDestination.FN.004",
+      "NavCalculateRoute.FN.004",
       "fl",
       "Location data",
       "Structured destination"
     ],
     [
-      "NavReceiveDestination.FN.006",
+      "NavReceiveDestination.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "NavCalculateRoute.FN.006",
-      "NavProvideDirections.FN.006",
+      "NavCalculateRoute.FN.004",
+      "NavProvideDirections.FN.004",
       "fl",
       "Route plan",
       "Turn-by-turn directions"
     ],
     [
-      "NavProvideDirections.FN.006",
+      "NavProvideDirections.FN.004",
       "Passenger.AC.006",
       "fl",
       "Navigation guidance",
       "Visual/audio directions"
     ],
     [
-      "ParkIdentifySpaces.FN.006",
-      "ParkAssistManeuver.FN.006",
+      "ParkIdentifySpaces.FN.004",
+      "ParkAssistManeuver.FN.004",
       "fl",
       "Space location",
       "Position and dimensions"
     ],
     [
-      "ParkAssistManeuver.FN.006",
+      "ParkAssistManeuver.FN.004",
       "UrbanDriver.AC.006",
       "fl",
       "Parking guidance",
       "Steering instructions"
     ],
     [
-      "ParkAssistManeuver.FN.006",
+      "ParkAssistManeuver.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "EnergyMonitorUsage.FN.006",
-      "EnergyOptimizeDrive.FN.006",
+      "EnergyMonitorUsage.FN.004",
+      "EnergyOptimizeDrive.FN.004",
       "fl",
       "Usage metrics",
       "Energy consumption data"
     ],
     [
-      "EnergyOptimizeDrive.FN.006",
-      "EnvironmentalSystems.AC.006",
+      "EnergyOptimizeDrive.FN.004",
+      "EnvironmentalSystems.AC.004",
       "fl",
       "Efficiency commands",
       "System optimization"
     ],
     [
-      "EnergyOptimizeDrive.FN.006",
+      "EnergyOptimizeDrive.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "EnergyReportStatus.FN.006",
+      "EnergyReportStatus.FN.004",
       "UrbanDriver.AC.006",
       "fl",
       "Efficiency report",
       "Range and usage stats"
     ],
     [
-      "CargoConfigureSpace.FN.006",
-      "CargoManagementSystem.AC.006",
+      "CargoConfigureSpace.FN.004",
+      "CargoManagementSystem.AC.004",
       "fl",
       "Layout command",
       "Space configuration"
     ],
     [
-      "CargoSecureItems.FN.006",
+      "CargoSecureItems.FN.004",
       "UrbanDriver.AC.006",
       "fl",
       "Secured confirmation",
       "Cargo status report"
     ],
     [
-      "CargoSecureItems.FN.006",
+      "CargoSecureItems.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
@@ -1736,52 +1736,52 @@
       "HVAC control signals"
     ],
     [
-      "WeathrProtectOccupants.FN.006",
+      "WeathrProtectOccupants.FN.004",
       "Passenger.AC.006",
       "fl",
       "Comfort environment",
       "Protected cabin space"
     ],
     [
-      "WeathrProtectOccupants.FN.006",
+      "WeathrProtectOccupants.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "HighwayMaintainSpeed.FN.006",
-      "PowertrainSystem.AC.006",
+      "HighwayMaintainSpeed.FN.004",
+      "PowertrainSystem.AC.004",
       "fl",
       "Power command",
       "Performance request"
     ],
     [
-      "HighwayManageSafety.FN.006",
+      "HighwayManageSafety.FN.004",
       "UrbanDriver.AC.006",
       "fl",
       "Safety status",
       "Operation parameters"
     ],
     [
-      "HighwayManageSafety.FN.006",
+      "HighwayManageSafety.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "DistOptimizeRange.FN.006",
-      "EnvironmentalSystems.AC.006",
+      "DistOptimizeRange.FN.004",
+      "EnvironmentalSystems.AC.004",
       "fl",
       "Efficiency mode",
       "Range optimization"
     ],
     [
-      "DistMonitorCapacity.FN.006",
-      "PowertrainSystem.AC.006",
+      "DistMonitorCapacity.FN.004",
+      "PowertrainSystem.AC.004",
       "fl",
       "Range parameters",
       "Distance capability"
     ],
     [
-      "DistMonitorCapacity.FN.006",
+      "DistMonitorCapacity.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
@@ -1814,67 +1814,67 @@
       "Maintenance notification"
     ],
     [
-      "CityConnectServices.FN.006",
-      "UrbanInfrastructure.AC.006",
+      "CityConnectServices.FN.004",
+      "UrbanInfrastructure.AC.004",
       "fl",
       "Access request",
       "System connection"
     ],
     [
-      "CityExchangeData.FN.006",
+      "CityExchangeData.FN.004",
       "UrbanDriver.AC.006",
       "fl",
       "Service info",
       "Available resources"
     ],
     [
-      "CityExchangeData.FN.006",
+      "CityExchangeData.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "UrbanNavigation.FC.006",
+      "UrbanNavigation.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "UrbanNavigation.FC.006",
+      "UrbanNavigation.FC.004",
       "Passenger.AC.006",
       "cp"
     ],
     [
-      "UrbanNavigation.FC.006",
-      "UrbanInfrastructure.AC.006",
+      "UrbanNavigation.FC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
-      "CompactParking.FC.006",
+      "CompactParking.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "CompactParking.FC.006",
-      "UrbanInfrastructure.AC.006",
+      "CompactParking.FC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
-      "EnergyOptimization.FC.006",
+      "EnergyOptimization.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "EnergyOptimization.FC.006",
-      "EnvironmentalSystems.AC.006",
+      "EnergyOptimization.FC.004",
+      "EnvironmentalSystems.AC.004",
       "cp"
     ],
     [
-      "CargoManagement.FC.006",
+      "CargoManagement.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "CargoManagement.FC.006",
-      "CargoManagementSystem.AC.006",
+      "CargoManagement.FC.004",
+      "CargoManagementSystem.AC.004",
       "cp"
     ],
     [
@@ -1893,28 +1893,28 @@
       "cp"
     ],
     [
-      "HighwayOperation.FC.006",
+      "HighwayOperation.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "HighwayOperation.FC.006",
-      "PowertrainSystem.AC.006",
+      "HighwayOperation.FC.004",
+      "PowertrainSystem.AC.004",
       "cp"
     ],
     [
-      "ExtendedTravel.FC.006",
-      "EnvironmentalSystems.AC.006",
+      "ExtendedTravel.FC.004",
+      "EnvironmentalSystems.AC.004",
       "cp"
     ],
     [
-      "ExtendedTravel.FC.006",
-      "UrbanCommuter.AC.006",
+      "ExtendedTravel.FC.004",
+      "UrbanCommuter.AC.004",
       "cp"
     ],
     [
-      "ExtendedTravel.FC.006",
-      "PowertrainSystem.AC.006",
+      "ExtendedTravel.FC.004",
+      "PowertrainSystem.AC.004",
       "cp"
     ],
     [
@@ -1928,38 +1928,38 @@
       "cp"
     ],
     [
-      "CityIntegration.FC.006",
+      "CityIntegration.FC.004",
       "UrbanDriver.AC.006",
       "cp"
     ],
     [
-      "CityIntegration.FC.006",
-      "UrbanInfrastructure.AC.006",
+      "CityIntegration.FC.004",
+      "UrbanInfrastructure.AC.004",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "NavigationModule.MD.004",
+      "NavigationModule.MD.002",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "EnergyModule.MD.004",
+      "EnergyModule.MD.002",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "SafetyModule.MD.004",
+      "SafetyModule.MD.002",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "ComfortModule.MD.004",
+      "ComfortModule.MD.002",
       "cp"
     ],
     [
       "UrbanMobilityVehicle.SY.006",
-      "ConnectivityModule.MD.004",
+      "ConnectivityModule.MD.002",
       "cp"
     ],
     [
@@ -2014,57 +2014,57 @@
     ],
     [
       "StorageModule.MD.002",
-      "NavReceiveDestination.FN.006",
+      "NavReceiveDestination.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "EnergyOptimizeDrive.FN.006",
+      "EnergyOptimizeDrive.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "EnergyReportStatus.FN.006",
+      "EnergyReportStatus.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "WeathrProtectOccupants.FN.006",
+      "WeathrProtectOccupants.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "ParkAssistManeuver.FN.006",
+      "ParkAssistManeuver.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "DistMonitorCapacity.FN.006",
+      "DistMonitorCapacity.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "CargoConfigureSpace.FN.006",
+      "CargoConfigureSpace.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "CargoSecureItems.FN.006",
+      "CargoSecureItems.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "HighwayMaintainSpeed.FN.006",
+      "HighwayMaintainSpeed.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "EnergyMonitorUsage.FN.006",
+      "EnergyMonitorUsage.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "CityConnectServices.FN.006",
+      "CityConnectServices.FN.004",
       "al"
     ],
     [
@@ -2074,7 +2074,7 @@
     ],
     [
       "StorageModule.MD.002",
-      "NavCalculateRoute.FN.006",
+      "NavCalculateRoute.FN.004",
       "al"
     ],
     [
@@ -2089,12 +2089,12 @@
     ],
     [
       "StorageModule.MD.002",
-      "CityExchangeData.FN.006",
+      "CityExchangeData.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "NavProvideDirections.FN.006",
+      "NavProvideDirections.FN.004",
       "al"
     ],
     [
@@ -2104,21 +2104,21 @@
     ],
     [
       "StorageModule.MD.002",
-      "ParkIdentifySpaces.FN.006",
+      "ParkIdentifySpaces.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "DistOptimizeRange.FN.006",
+      "DistOptimizeRange.FN.004",
       "al"
     ],
     [
       "StorageModule.MD.002",
-      "HighwayManageSafety.FN.006",
+      "HighwayManageSafety.FN.004",
       "al"
     ],
     [
-      "NavCalculateRoute.FN.006",
+      "NavCalculateRoute.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
@@ -2133,42 +2133,42 @@
       "sf"
     ],
     [
-      "EnergyReportStatus.FN.006",
+      "EnergyReportStatus.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "NavProvideDirections.FN.006",
+      "NavProvideDirections.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "CargoConfigureSpace.FN.006",
+      "CargoConfigureSpace.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "HighwayMaintainSpeed.FN.006",
+      "HighwayMaintainSpeed.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "EnergyMonitorUsage.FN.006",
+      "EnergyMonitorUsage.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "ParkIdentifySpaces.FN.006",
+      "ParkIdentifySpaces.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "CityConnectServices.FN.006",
+      "CityConnectServices.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
     [
-      "DistOptimizeRange.FN.006",
+      "DistOptimizeRange.FN.004",
       "SystemAnalysis.RQ.006",
       "sf"
     ],
@@ -2178,122 +2178,122 @@
       "sf"
     ],
     [
-      "PerformanceRequirement.RQ.004",
-      "UnitTest.TS.004",
+      "PerformanceRequirement.RQ.002",
+      "UnitTest.TS.002",
       "vf"
     ],
     [
       "ScalabilityRequirement4.RQ.002",
-      "IntegrationTest.TS.004",
+      "IntegrationTest.TS.002",
       "vf"
     ],
     [
       "SystemAnalysis.RQ.006",
-      "SystemTest.TS.004",
+      "SystemTest.TS.002",
       "vf"
     ],
     [
       "ReliabilityRequirement4.RQ.002",
-      "PerformanceTest.TS.004",
+      "PerformanceTest.TS.002",
       "vf"
     ],
     [
       "SafetyRequirement2.RQ.002",
-      "SafetyTest.TS.004",
+      "SafetyTest.TS.002",
       "vf"
     ],
     [
       "UsabilityRequirement4.RQ.002",
-      "RegressionTest.TS.004",
+      "RegressionTest.TS.002",
       "vf"
     ],
     [
-      "ScalabilityRequirement.RQ.004",
-      "AcceptanceTest.TS.004",
+      "ScalabilityRequirement.RQ.002",
+      "AcceptanceTest.TS.002",
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.010",
-      "StressTest.TS.004",
+      "MaintainabilityRequiremen.RQ.006",
+      "StressTest.TS.002",
       "vf"
     ],
     [
       "SecurityRequirement3.RQ.002",
-      "UnitTest1.TS.004",
+      "UnitTest1.TS.002",
       "vf"
     ],
     [
       "AccuracyRequirement2.RQ.002",
-      "IntegrationTest1.TS.004",
+      "IntegrationTest1.TS.002",
       "vf"
     ],
     [
       "ReliabilityRequirement3.RQ.002",
-      "SystemTest1.TS.004",
+      "SystemTest1.TS.002",
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.014",
-      "PerformanceTest1.TS.004",
+      "MaintainabilityRequiremen.RQ.010",
+      "PerformanceTest1.TS.002",
       "vf"
     ],
     [
       "SecurityRequirement2.RQ.002",
-      "SafetyTest1.TS.004",
+      "SafetyTest1.TS.002",
       "vf"
     ],
     [
-      "PerformanceRequirement1.RQ.004",
-      "RegressionTest1.TS.004",
+      "PerformanceRequirement1.RQ.002",
+      "RegressionTest1.TS.002",
       "vf"
     ],
     [
       "EfficiencyRequirement4.RQ.002",
-      "AcceptanceTest1.TS.004",
+      "AcceptanceTest1.TS.002",
       "vf"
     ],
     [
       "SafetyRequirement3.RQ.002",
-      "StressTest1.TS.004",
+      "StressTest1.TS.002",
       "vf"
     ],
     [
       "EfficiencyRequirement3.RQ.002",
-      "UnitTest2.TS.004",
+      "UnitTest2.TS.002",
       "vf"
     ],
     [
-      "ComplianceRequirement.RQ.004",
-      "IntegrationTest2.TS.004",
+      "ComplianceRequirement.RQ.002",
+      "IntegrationTest2.TS.002",
       "vf"
     ],
     [
-      "AccuracyRequirement.RQ.004",
-      "SystemTest2.TS.004",
+      "AccuracyRequirement.RQ.002",
+      "SystemTest2.TS.002",
       "vf"
     ],
     [
       "ComplianceRequirement2.RQ.002",
-      "PerformanceTest2.TS.004",
+      "PerformanceTest2.TS.002",
       "vf"
     ],
     [
       "PerformanceRequirement3.RQ.002",
-      "SafetyTest2.TS.004",
+      "SafetyTest2.TS.002",
       "vf"
     ],
     [
       "ScalabilityRequirement3.RQ.002",
-      "RegressionTest2.TS.004",
+      "RegressionTest2.TS.002",
       "vf"
     ],
     [
-      "SafetyRequirement1.RQ.004",
-      "AcceptanceTest2.TS.004",
+      "SafetyRequirement1.RQ.002",
+      "AcceptanceTest2.TS.002",
       "vf"
     ],
     [
-      "EfficiencyRequirement.RQ.004",
+      "EfficiencyRequirement.RQ.002",
       "StressTest2.TS.002",
       "vf"
     ],
@@ -2303,7 +2303,7 @@
       "vf"
     ],
     [
-      "SecurityRequirement.RQ.004",
+      "SecurityRequirement.RQ.002",
       "IntegrationTest3.TS.002",
       "vf"
     ],
@@ -2318,17 +2318,17 @@
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.013",
+      "MaintainabilityRequiremen.RQ.009",
       "SafetyTest3.TS.002",
       "vf"
     ],
     [
-      "AccuracyRequirement1.RQ.004",
+      "AccuracyRequirement1.RQ.002",
       "RegressionTest3.TS.002",
       "vf"
     ],
     [
-      "EfficiencyRequirement1.RQ.004",
+      "EfficiencyRequirement1.RQ.002",
       "AcceptanceTest3.TS.002",
       "vf"
     ],
@@ -2338,17 +2338,17 @@
       "vf"
     ],
     [
-      "UsabilityRequirement.RQ.004",
+      "UsabilityRequirement.RQ.002",
       "UnitTest4.TS.002",
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.012",
+      "MaintainabilityRequiremen.RQ.008",
       "IntegrationTest4.TS.002",
       "vf"
     ],
     [
-      "UsabilityRequirement1.RQ.004",
+      "UsabilityRequirement1.RQ.002",
       "SystemTest4.TS.002",
       "vf"
     ],
@@ -2358,7 +2358,7 @@
       "vf"
     ],
     [
-      "ReliabilityRequirement1.RQ.004",
+      "ReliabilityRequirement1.RQ.002",
       "SafetyTest4.TS.002",
       "vf"
     ],
@@ -2368,7 +2368,7 @@
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.011",
+      "MaintainabilityRequiremen.RQ.007",
       "AcceptanceTest4.TS.002",
       "vf"
     ],
@@ -2383,7 +2383,7 @@
       "vf"
     ],
     [
-      "ScalabilityRequirement1.RQ.004",
+      "ScalabilityRequirement1.RQ.002",
       "IntegrationTest5.TS.002",
       "vf"
     ],
@@ -2393,7 +2393,7 @@
       "vf"
     ],
     [
-      "ReliabilityRequirement.RQ.004",
+      "ReliabilityRequirement.RQ.002",
       "PerformanceTest5.TS.002",
       "vf"
     ],
@@ -2403,7 +2403,7 @@
       "vf"
     ],
     [
-      "ComplianceRequirement1.RQ.004",
+      "ComplianceRequirement1.RQ.002",
       "RegressionTest5.TS.002",
       "vf"
     ],
@@ -2423,12 +2423,12 @@
       "vf"
     ],
     [
-      "SafetyRequirement.RQ.004",
+      "SafetyRequirement.RQ.002",
       "IntegrationTest6.TS.002",
       "vf"
     ],
     [
-      "SecurityRequirement1.RQ.004",
+      "SecurityRequirement1.RQ.002",
       "SystemTest6.TS.002",
       "vf"
     ],
@@ -2438,102 +2438,102 @@
       "vf"
     ],
     [
-      "PerformanceRequirement.RQ.004",
+      "PerformanceRequirement.RQ.002",
       "SafetyTest6.TS.002",
       "vf"
     ],
     [
-      "ReliabilityRequirement.RQ.004",
+      "ReliabilityRequirement.RQ.002",
       "RegressionTest6.TS.002",
       "vf"
     ],
     [
-      "SafetyRequirement.RQ.004",
+      "SafetyRequirement.RQ.002",
       "AcceptanceTest6.TS.002",
       "vf"
     ],
     [
-      "EfficiencyRequirement.RQ.004",
+      "EfficiencyRequirement.RQ.002",
       "StressTest6.TS.002",
       "vf"
     ],
     [
-      "UsabilityRequirement.RQ.004",
+      "UsabilityRequirement.RQ.002",
       "UnitTest7.TS.002",
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.010",
+      "MaintainabilityRequiremen.RQ.006",
       "IntegrationTest7.TS.002",
       "vf"
     ],
     [
-      "ScalabilityRequirement.RQ.004",
+      "ScalabilityRequirement.RQ.002",
       "SystemTest7.TS.002",
       "vf"
     ],
     [
-      "SecurityRequirement.RQ.004",
+      "SecurityRequirement.RQ.002",
       "PerformanceTest7.TS.002",
       "vf"
     ],
     [
-      "ComplianceRequirement.RQ.004",
+      "ComplianceRequirement.RQ.002",
       "SafetyTest7.TS.002",
       "vf"
     ],
     [
-      "AccuracyRequirement.RQ.004",
+      "AccuracyRequirement.RQ.002",
       "RegressionTest7.TS.002",
       "vf"
     ],
     [
-      "PerformanceRequirement1.RQ.004",
+      "PerformanceRequirement1.RQ.002",
       "AcceptanceTest7.TS.002",
       "vf"
     ],
     [
-      "ReliabilityRequirement1.RQ.004",
+      "ReliabilityRequirement1.RQ.002",
       "StressTest7.TS.002",
       "vf"
     ],
     [
-      "SafetyRequirement1.RQ.004",
+      "SafetyRequirement1.RQ.002",
       "UnitTest8.TS.002",
       "vf"
     ],
     [
-      "EfficiencyRequirement1.RQ.004",
+      "EfficiencyRequirement1.RQ.002",
       "IntegrationTest8.TS.002",
       "vf"
     ],
     [
-      "UsabilityRequirement1.RQ.004",
+      "UsabilityRequirement1.RQ.002",
       "SystemTest8.TS.002",
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.011",
+      "MaintainabilityRequiremen.RQ.007",
       "PerformanceTest8.TS.002",
       "vf"
     ],
     [
-      "ScalabilityRequirement1.RQ.004",
+      "ScalabilityRequirement1.RQ.002",
       "SafetyTest8.TS.002",
       "vf"
     ],
     [
-      "SecurityRequirement1.RQ.004",
+      "SecurityRequirement1.RQ.002",
       "RegressionTest8.TS.002",
       "vf"
     ],
     [
-      "ComplianceRequirement1.RQ.004",
+      "ComplianceRequirement1.RQ.002",
       "AcceptanceTest8.TS.002",
       "vf"
     ],
     [
-      "AccuracyRequirement1.RQ.004",
+      "AccuracyRequirement1.RQ.002",
       "StressTest8.TS.002",
       "vf"
     ],
@@ -2563,7 +2563,7 @@
       "vf"
     ],
     [
-      "MaintainabilityRequiremen.RQ.012",
+      "MaintainabilityRequiremen.RQ.008",
       "RegressionTest9.TS.002",
       "vf"
     ]

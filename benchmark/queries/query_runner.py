@@ -76,7 +76,8 @@ class QueryRunner:
             "B": "Minimal JSON with abbreviated keys",
             "C": "Hybrid JSON with nesting optimization",
             "D": "GraphV3+ Markdown format",
-            "E": "GraphV3+ Compact format"
+            "E": "GraphV3+ Compact format",
+            "F": "Python+Markdown pseudo-code format"
         }
 
         prompt = f"""I have a systems engineering graph in {format_descriptions[format_name]}.
@@ -271,13 +272,13 @@ Please analyze the graph and answer the query. Be specific and reference actual 
         Run all queries across specified formats.
 
         Args:
-            formats: List of format identifiers (default: A, D, E - B and C removed)
+            formats: List of format identifiers (default: A, D, E, F - B and C removed)
 
         Returns:
             List of result dictionaries
         """
         if formats is None:
-            formats = ['A', 'D', 'E']
+            formats = ['A', 'D', 'E', 'F']
 
         total_tests = len(self.queries) * len(formats)
         current_test = 0
